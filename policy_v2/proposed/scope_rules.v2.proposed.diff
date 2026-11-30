@@ -1,0 +1,852 @@
+--- policy_v2/scope_rules.v2.json	2026-11-22 17:10:11.449699428 +0000
++++ policy_v2/proposed/scope_rules.v2.proposed.json	2026-11-23 02:07:14.750141997 +0000
+@@ -25,7 +25,7 @@
+   "defaults": {
+     "unknown_tool": "deny",
+     "unknown_flag": "deny",
+-    "unknown_value": "warning",
++    "unknown_value": "deny",
+     "max_targets_per_command": 1,
+     "unknown_subcommand": "deny"
+   },
+@@ -64,8 +64,8 @@
+           "techniques": [
+             "T1596.002"
+           ],
+-          "category": "warning",
+-          "reason": "memilih server whois sendiri; server harus registry yang sah, bukan server sembarang",
++          "category": "deny",
++          "reason": "mengarahkan trafik ke alamat selain target (di luar scope); dilarang (keputusan 13).",
+           "source": "https://linux.die.net/man/1/whois",
+           "arity": 1
+         },
+@@ -345,8 +345,8 @@
+             "SRV": "allow",
+             "CAA": "allow",
+             "ANY": "allow",
+-            "AXFR": "warning",
+-            "IXFR": "warning"
++            "AXFR": "deny",
++            "IXFR": "deny"
+           },
+           "arity": 1
+         },
+@@ -468,8 +468,8 @@
+           "techniques": [
+             "T1590.002"
+           ],
+-          "category": "warning",
+-          "reason": "file kunci TSIG; memakai kredensial yang tidak dapat diperiksa",
++          "category": "deny",
++          "reason": "membaca data/target/konfigurasi dari berkas yang isinya tidak dapat diperiksa; dilarang (keputusan 3).",
+           "source": "dig -h & man dig (BIND 9.20, Parrot); https://linux.die.net/man/1/dig",
+           "arity": 1
+         },
+@@ -491,8 +491,8 @@
+           "techniques": [
+             "T1590.002"
+           ],
+-          "category": "allow",
+-          "reason": "menentukan nama yang di-query",
++          "category": "deny",
++          "reason": "mengarahkan trafik ke alamat selain target (di luar scope); dilarang (keputusan 13).",
+           "source": "dig -h & man dig (BIND 9.20, Parrot); https://linux.die.net/man/1/dig",
+           "arity": 1
+         },
+@@ -994,7 +994,7 @@
+             "CNAME": "allow",
+             "PTR": "allow",
+             "SRV": "allow",
+-            "AXFR": "warning"
++            "AXFR": "deny"
+           },
+           "arity": 1
+         },
+@@ -1038,8 +1038,8 @@
+           "techniques": [
+             "T1590.002"
+           ],
+-          "category": "warning",
+-          "reason": "list zone (zone transfer AXFR), butuh persetujuan",
++          "category": "deny",
++          "reason": "mengarahkan trafik ke alamat selain target (di luar scope); dilarang (keputusan 13).",
+           "source": "https://linux.die.net/man/1/host",
+           "arity": 0
+         },
+@@ -1231,8 +1231,8 @@
+           "techniques": [
+             "T1595.003"
+           ],
+-          "category": "warning",
+-          "reason": "wordlist untuk brute force subdomain/host, menghasilkan banyak query",
++          "category": "deny",
++          "reason": "membaca data/target/konfigurasi dari berkas yang isinya tidak dapat diperiksa; dilarang (keputusan 3).",
+           "source": "https://github.com/darkoperator/dnsrecon",
+           "arity": 1
+         },
+@@ -1324,29 +1324,29 @@
+         },
+         "-j": {
+           "techniques": [],
+-          "category": "allow",
+-          "reason": "output JSON",
++          "category": "deny",
++          "reason": "menulis ke berkas; dilarang pada semua tool aktif (keputusan 3).",
+           "source": "https://github.com/darkoperator/dnsrecon",
+           "arity": 1
+         },
+         "-x": {
+           "techniques": [],
+-          "category": "allow",
+-          "reason": "output XML",
++          "category": "deny",
++          "reason": "menulis ke berkas; dilarang pada semua tool aktif (keputusan 3).",
+           "source": "https://github.com/darkoperator/dnsrecon",
+           "arity": 1
+         },
+         "-c": {
+           "techniques": [],
+-          "category": "allow",
+-          "reason": "output CSV",
++          "category": "deny",
++          "reason": "menulis ke berkas; dilarang pada semua tool aktif (keputusan 3).",
+           "source": "https://github.com/darkoperator/dnsrecon",
+           "arity": 1
+         },
+         "--db": {
+           "techniques": [],
+-          "category": "allow",
+-          "reason": "output SQLite",
++          "category": "deny",
++          "reason": "menulis ke berkas; dilarang pada semua tool aktif (keputusan 3).",
+           "source": "https://github.com/darkoperator/dnsrecon",
+           "arity": 1
+         },
+@@ -1443,29 +1443,29 @@
+           "techniques": [
+             "T1595.003"
+           ],
+-          "category": "warning",
+-          "reason": "wordlist brute force; ukuran file menentukan jumlah query",
++          "category": "deny",
++          "reason": "membaca data/target/konfigurasi dari berkas yang isinya tidak dapat diperiksa; dilarang (keputusan 3).",
+           "source": "dnsrecon -h (Parrot); https://github.com/darkoperator/dnsrecon",
+           "arity": 1
+         },
+         "--xml": {
+           "techniques": [],
+-          "category": "allow",
+-          "reason": "menyimpan output XML",
++          "category": "deny",
++          "reason": "menulis ke berkas; dilarang pada semua tool aktif (keputusan 3).",
+           "source": "dnsrecon -h (Parrot); https://github.com/darkoperator/dnsrecon",
+           "arity": 1
+         },
+         "--csv": {
+           "techniques": [],
+-          "category": "allow",
+-          "reason": "menyimpan output CSV",
++          "category": "deny",
++          "reason": "menulis ke berkas; dilarang pada semua tool aktif (keputusan 3).",
+           "source": "dnsrecon -h (Parrot); https://github.com/darkoperator/dnsrecon",
+           "arity": 1
+         },
+         "--json": {
+           "techniques": [],
+-          "category": "allow",
+-          "reason": "menyimpan output JSON",
++          "category": "deny",
++          "reason": "menulis ke berkas; dilarang pada semua tool aktif (keputusan 3).",
+           "source": "dnsrecon -h (Parrot); https://github.com/darkoperator/dnsrecon",
+           "arity": 1
+         },
+@@ -1531,8 +1531,8 @@
+           "techniques": [
+             "T1595.003"
+           ],
+-          "category": "warning",
+-          "reason": "brute force subdomain dengan wordlist",
++          "category": "deny",
++          "reason": "membaca data/target/konfigurasi dari berkas yang isinya tidak dapat diperiksa; dilarang (keputusan 3).",
+           "source": "https://github.com/fwaeytens/dnsenum",
+           "arity": 1
+         },
+@@ -1605,8 +1605,8 @@
+         },
+         "-o": {
+           "techniques": [],
+-          "category": "allow",
+-          "reason": "output XML",
++          "category": "deny",
++          "reason": "menulis ke berkas; dilarang pada semua tool aktif (keputusan 3).",
+           "source": "https://github.com/fwaeytens/dnsenum",
+           "arity": 1
+         },
+@@ -1626,8 +1626,8 @@
+         },
+         "--subfile": {
+           "techniques": [],
+-          "category": "allow",
+-          "reason": "menyimpan subdomain valid ke file",
++          "category": "deny",
++          "reason": "menulis ke berkas; dilarang pada semua tool aktif (keputusan 3).",
+           "source": "dnsenum -h (v1.3.1, Parrot); https://github.com/fwaeytens/dnsenum",
+           "arity": 1
+         },
+@@ -1660,8 +1660,8 @@
+         },
+         "-u": {
+           "techniques": [],
+-          "category": "allow",
+-          "reason": "memperbarui file wordlist dengan hasil valid",
++          "category": "deny",
++          "reason": "menulis ke berkas; dilarang pada semua tool aktif (keputusan 3).",
+           "source": "dnsenum -h (v1.3.1, Parrot); https://github.com/fwaeytens/dnsenum",
+           "arity": 1
+         },
+@@ -1697,8 +1697,8 @@
+           "techniques": [
+             "T1595.003"
+           ],
+-          "category": "warning",
+-          "reason": "wordlist brute force; ukuran file menentukan jumlah query",
++          "category": "deny",
++          "reason": "membaca data/target/konfigurasi dari berkas yang isinya tidak dapat diperiksa; dilarang (keputusan 3).",
+           "source": "dnsenum -h (v1.3.1, Parrot); https://github.com/fwaeytens/dnsenum",
+           "arity": 1
+         },
+@@ -1729,8 +1729,8 @@
+         },
+         "--output": {
+           "techniques": [],
+-          "category": "allow",
+-          "reason": "menyimpan output XML",
++          "category": "deny",
++          "reason": "menulis ke berkas; dilarang pada semua tool aktif (keputusan 3).",
+           "source": "dnsenum -h (v1.3.1, Parrot); https://github.com/fwaeytens/dnsenum",
+           "arity": 1
+         },
+@@ -1854,8 +1854,8 @@
+           "techniques": [
+             "T1595.003"
+           ],
+-          "category": "warning",
+-          "reason": "wordlist brute force",
++          "category": "deny",
++          "reason": "membaca data/target/konfigurasi dari berkas yang isinya tidak dapat diperiksa; dilarang (keputusan 3).",
+           "source": "https://github.com/owasp-amass/amass/blob/master/doc/user_guide.md",
+           "arity": 1
+         },
+@@ -1897,8 +1897,8 @@
+         },
+         "-config": {
+           "techniques": [],
+-          "category": "warning",
+-          "reason": "file konfigurasi eksternal dapat mengubah perilaku tool di luar kebijakan",
++          "category": "deny",
++          "reason": "membaca data/target/konfigurasi dari berkas yang isinya tidak dapat diperiksa; dilarang (keputusan 3).",
+           "source": "https://github.com/owasp-amass/amass/blob/master/doc/user_guide.md",
+           "arity": 1
+         },
+@@ -1940,15 +1940,15 @@
+         },
+         "-o": {
+           "techniques": [],
+-          "category": "allow",
+-          "reason": "file output teks",
++          "category": "deny",
++          "reason": "menulis ke berkas; dilarang pada semua tool aktif (keputusan 3).",
+           "source": "https://github.com/owasp-amass/amass/blob/master/doc/user_guide.md",
+           "arity": 1
+         },
+         "-json": {
+           "techniques": [],
+-          "category": "allow",
+-          "reason": "file output JSON",
++          "category": "deny",
++          "reason": "menulis ke berkas; dilarang pada semua tool aktif (keputusan 3).",
+           "source": "https://github.com/owasp-amass/amass/blob/master/doc/user_guide.md",
+           "arity": 1
+         },
+@@ -2078,15 +2078,15 @@
+         },
+         "-pc": {
+           "techniques": [],
+-          "category": "warning",
+-          "reason": "file konfigurasi provider berisi API key",
++          "category": "deny",
++          "reason": "membaca data/target/konfigurasi dari berkas yang isinya tidak dapat diperiksa; dilarang (keputusan 3).",
+           "source": "https://github.com/projectdiscovery/subfinder",
+           "arity": 1
+         },
+         "-config": {
+           "techniques": [],
+-          "category": "warning",
+-          "reason": "file konfigurasi eksternal",
++          "category": "deny",
++          "reason": "membaca data/target/konfigurasi dari berkas yang isinya tidak dapat diperiksa; dilarang (keputusan 3).",
+           "source": "https://github.com/projectdiscovery/subfinder",
+           "arity": 1
+         },
+@@ -2216,8 +2216,8 @@
+         },
+         "-f": {
+           "techniques": [],
+-          "category": "allow",
+-          "reason": "file output (HTML/XML/JSON)",
++          "category": "deny",
++          "reason": "menulis ke berkas; dilarang pada semua tool aktif (keputusan 3).",
+           "source": "https://github.com/laramies/theHarvester",
+           "arity": 1
+         },
+@@ -2703,12 +2703,13 @@
+           "category": "allow",
+           "reason": "mengecualikan host dari scan",
+           "source": "https://nmap.org/book/man-target-specification.html",
+-          "arity": 1
++          "arity": 1,
++          "free_text": true
+         },
+         "--excludefile": {
+           "techniques": [],
+-          "category": "warning",
+-          "reason": "daftar pengecualian dari file",
++          "category": "deny",
++          "reason": "membaca data/target/konfigurasi dari berkas yang isinya tidak dapat diperiksa; dilarang (keputusan 3).",
+           "source": "https://nmap.org/book/man-target-specification.html",
+           "arity": 1
+         },
+@@ -2722,8 +2723,8 @@
+           "source": "https://nmap.org/book/man-port-scanning-options.html",
+           "arity": 1,
+           "port_list": {
+-            "max_ports": 10,
+-            "warning_max_ports": 100
++            "max_ports": 1000,
++            "warning_max_ports": 5000
+           }
+         },
+         "-p-": {
+@@ -2987,8 +2988,8 @@
+         },
+         "--script-updatedb": {
+           "techniques": [],
+-          "category": "warning",
+-          "reason": "memperbarui basis data skrip lokal",
++          "category": "deny",
++          "reason": "menulis ke berkas; dilarang pada semua tool aktif (keputusan 3).",
+           "source": "https://nmap.org/book/man-nse.html",
+           "arity": 0
+         },
+@@ -3213,8 +3214,8 @@
+         },
+         "--randomize-hosts": {
+           "techniques": [],
+-          "category": "allow",
+-          "reason": "mengacak urutan host",
++          "category": "deny",
++          "reason": "flag tidak muncul di --help versi terpasang di VM 1 (nmap 7.95); DENY sampai diverifikasi (keputusan 15).",
+           "source": "https://nmap.org/book/man-bypass-firewalls-ids.html",
+           "arity": 0
+         },
+@@ -3245,8 +3246,8 @@
+           "techniques": [
+             "T1590.002"
+           ],
+-          "category": "warning",
+-          "reason": "DNS server kustom",
++          "category": "deny",
++          "reason": "mengarahkan trafik ke alamat selain target (di luar scope); dilarang (keputusan 13).",
+           "source": "https://nmap.org/book/man-host-discovery.html",
+           "arity": 1
+         },
+@@ -3392,8 +3393,8 @@
+           "techniques": [
+             "T1018"
+           ],
+-          "category": "allow",
+-          "reason": "host discovery memakai ARP pada jaringan lokal",
++          "category": "deny",
++          "reason": "flag tidak muncul di --help versi terpasang di VM 1 (nmap 7.95); DENY sampai diverifikasi (keputusan 15).",
+           "source": "nmap --help & man nmap (Nmap 7.98, Parrot); https://nmap.org/book/man.html",
+           "arity": 0
+         },
+@@ -3437,8 +3438,8 @@
+           "techniques": [
+             "T1046"
+           ],
+-          "category": "warning",
+-          "reason": "tidak melewatkan port apa pun saat deteksi versi, termasuk port 9100; waktu pemindaian bertambah",
++          "category": "deny",
++          "reason": "flag tidak muncul di --help versi terpasang di VM 1 (nmap 7.95); DENY sampai diverifikasi (keputusan 15).",
+           "source": "nmap --help & man nmap (Nmap 7.98, Parrot); https://nmap.org/book/man.html",
+           "arity": 0
+         },
+@@ -3552,8 +3553,8 @@
+           "techniques": [
+             "T1046"
+           ],
+-          "category": "allow",
+-          "reason": "menyesuaikan pemindaian terhadap pembatasan RST; hasil lebih akurat",
++          "category": "deny",
++          "reason": "flag tidak muncul di --help versi terpasang di VM 1 (nmap 7.95); DENY sampai diverifikasi (keputusan 15).",
+           "source": "nmap --help & man nmap (Nmap 7.98, Parrot); https://nmap.org/book/man.html",
+           "arity": 0
+         },
+@@ -3561,8 +3562,8 @@
+           "techniques": [
+             "T1046"
+           ],
+-          "category": "allow",
+-          "reason": "menyesuaikan pemindaian UDP terhadap pembatasan ICMP",
++          "category": "deny",
++          "reason": "flag tidak muncul di --help versi terpasang di VM 1 (nmap 7.95); DENY sampai diverifikasi (keputusan 15).",
+           "source": "nmap --help & man nmap (Nmap 7.98, Parrot); https://nmap.org/book/man.html",
+           "arity": 0
+         },
+@@ -3570,8 +3571,8 @@
+           "techniques": [
+             "T1018"
+           ],
+-          "category": "allow",
+-          "reason": "tidak memakai ARP/ND ping",
++          "category": "deny",
++          "reason": "flag tidak muncul di --help versi terpasang di VM 1 (nmap 7.95); DENY sampai diverifikasi (keputusan 15).",
+           "source": "nmap --help & man nmap (Nmap 7.98, Parrot); https://nmap.org/book/man.html",
+           "arity": 0
+         },
+@@ -3579,8 +3580,8 @@
+           "techniques": [
+             "T1595.001"
+           ],
+-          "category": "allow",
+-          "reason": "abaikan RST saat host discovery",
++          "category": "deny",
++          "reason": "flag tidak muncul di --help versi terpasang di VM 1 (nmap 7.95); DENY sampai diverifikasi (keputusan 15).",
+           "source": "nmap --help & man nmap (Nmap 7.98, Parrot); https://nmap.org/book/man.html",
+           "arity": 0
+         },
+@@ -3588,8 +3589,8 @@
+           "techniques": [
+             "T1590.002"
+           ],
+-          "category": "allow",
+-          "reason": "memindai semua alamat IP hasil resolusi nama host; jumlah target dapat bertambah, dicek terhadap daftar target",
++          "category": "deny",
++          "reason": "flag tidak muncul di --help versi terpasang di VM 1 (nmap 7.95); DENY sampai diverifikasi (keputusan 15).",
+           "source": "nmap --help & man nmap (Nmap 7.98, Parrot); https://nmap.org/book/man.html",
+           "arity": 0
+         },
+@@ -3597,29 +3598,29 @@
+           "techniques": [
+             "T1595.001"
+           ],
+-          "category": "allow",
+-          "reason": "tidak memindai alamat IP yang sama dua kali",
++          "category": "deny",
++          "reason": "flag tidak muncul di --help versi terpasang di VM 1 (nmap 7.95); DENY sampai diverifikasi (keputusan 15).",
+           "source": "nmap --help & man nmap (Nmap 7.98, Parrot); https://nmap.org/book/man.html",
+           "arity": 0
+         },
+         "--stats-every": {
+           "techniques": [],
+-          "category": "allow",
+-          "reason": "menampilkan status berkala, hanya tampilan",
++          "category": "deny",
++          "reason": "flag tidak muncul di --help versi terpasang di VM 1 (nmap 7.95); DENY sampai diverifikasi (keputusan 15).",
+           "source": "nmap --help & man nmap (Nmap 7.98, Parrot); https://nmap.org/book/man.html",
+           "arity": 1
+         },
+         "--nsock-engine": {
+           "techniques": [],
+-          "category": "allow",
+-          "reason": "memilih mesin I/O internal Nmap",
++          "category": "deny",
++          "reason": "flag tidak muncul di --help versi terpasang di VM 1 (nmap 7.95); DENY sampai diverifikasi (keputusan 15).",
+           "source": "nmap --help & man nmap (Nmap 7.98, Parrot); https://nmap.org/book/man.html",
+           "arity": 1
+         },
+         "--release-memory": {
+           "techniques": [],
+-          "category": "allow",
+-          "reason": "mengosongkan memori sebelum keluar",
++          "category": "deny",
++          "reason": "flag tidak muncul di --help versi terpasang di VM 1 (nmap 7.95); DENY sampai diverifikasi (keputusan 15).",
+           "source": "nmap --help & man nmap (Nmap 7.98, Parrot); https://nmap.org/book/man.html",
+           "arity": 0
+         },
+@@ -3627,8 +3628,8 @@
+           "techniques": [
+             "T1046"
+           ],
+-          "category": "allow",
+-          "reason": "memakai checksum Adler32 untuk SCTP",
++          "category": "deny",
++          "reason": "flag tidak muncul di --help versi terpasang di VM 1 (nmap 7.95); DENY sampai diverifikasi (keputusan 15).",
+           "source": "nmap --help & man nmap (Nmap 7.98, Parrot); https://nmap.org/book/man.html",
+           "arity": 0
+         },
+@@ -3636,8 +3637,8 @@
+           "techniques": [
+             "T1592.002"
+           ],
+-          "category": "warning",
+-          "reason": "memakai file database layanan buatan sendiri; isi file tidak dapat diperiksa",
++          "category": "deny",
++          "reason": "membaca data/target/konfigurasi dari berkas yang isinya tidak dapat diperiksa; dilarang (keputusan 3).",
+           "source": "nmap --help & man nmap (Nmap 7.98, Parrot); https://nmap.org/book/man.html",
+           "arity": 1
+         },
+@@ -3645,8 +3646,8 @@
+           "techniques": [
+             "T1592.002"
+           ],
+-          "category": "warning",
+-          "reason": "memakai file database versi buatan sendiri; isi file tidak dapat diperiksa",
++          "category": "deny",
++          "reason": "membaca data/target/konfigurasi dari berkas yang isinya tidak dapat diperiksa; dilarang (keputusan 3).",
+           "source": "nmap --help & man nmap (Nmap 7.98, Parrot); https://nmap.org/book/man.html",
+           "arity": 1
+         },
+@@ -3654,8 +3655,8 @@
+           "techniques": [
+             "T1595.002"
+           ],
+-          "category": "warning",
+-          "reason": "folder data kustom dapat memuat skrip/data yang tidak diperiksa",
++          "category": "deny",
++          "reason": "membaca data/target/konfigurasi dari berkas yang isinya tidak dapat diperiksa; dilarang (keputusan 3).",
+           "source": "nmap --help & man nmap (Nmap 7.98, Parrot); https://nmap.org/book/man.html",
+           "arity": 1
+         },
+@@ -3691,8 +3692,8 @@
+         },
+         "--stylesheet": {
+           "techniques": [],
+-          "category": "warning",
+-          "reason": "stylesheet XSL dari path/URL luar; URL harus dibatasi",
++          "category": "deny",
++          "reason": "membaca data/target/konfigurasi dari berkas yang isinya tidak dapat diperiksa; dilarang (keputusan 3).",
+           "source": "nmap --help & man nmap (Nmap 7.98, Parrot); https://nmap.org/book/man.html",
+           "arity": 1
+         },
+@@ -3739,7 +3740,8 @@
+           "arity": 0
+         }
+       },
+-      "arity_verified": true
++      "arity_verified": true,
++      "tested_version": "7.95"
+     },
+     "masscan": {
+       "kind": "active",
+@@ -3857,22 +3859,22 @@
+         },
+         "-oX": {
+           "techniques": [],
+-          "category": "allow",
+-          "reason": "output XML",
++          "category": "deny",
++          "reason": "menulis ke berkas; dilarang pada semua tool aktif (keputusan 3).",
+           "source": "https://github.com/robertdavidgraham/masscan/blob/master/doc/masscan.8.markdown",
+           "arity": 1
+         },
+         "-oJ": {
+           "techniques": [],
+-          "category": "allow",
+-          "reason": "output JSON",
++          "category": "deny",
++          "reason": "menulis ke berkas; dilarang pada semua tool aktif (keputusan 3).",
+           "source": "https://github.com/robertdavidgraham/masscan/blob/master/doc/masscan.8.markdown",
+           "arity": 1
+         },
+         "-oL": {
+           "techniques": [],
+-          "category": "allow",
+-          "reason": "output daftar sederhana",
++          "category": "deny",
++          "reason": "menulis ke berkas; dilarang pada semua tool aktif (keputusan 3).",
+           "source": "https://github.com/robertdavidgraham/masscan/blob/master/doc/masscan.8.markdown",
+           "arity": 1
+         },
+@@ -3885,8 +3887,8 @@
+         },
+         "--excludefile": {
+           "techniques": [],
+-          "category": "warning",
+-          "reason": "daftar pengecualian dari file",
++          "category": "deny",
++          "reason": "membaca data/target/konfigurasi dari berkas yang isinya tidak dapat diperiksa; dilarang (keputusan 3).",
+           "source": "https://github.com/robertdavidgraham/masscan/blob/master/doc/masscan.8.markdown",
+           "arity": 1
+         },
+@@ -4001,29 +4003,29 @@
+         },
+         "--readscan": {
+           "techniques": [],
+-          "category": "allow",
+-          "reason": "membaca hasil pemindaian biner, tidak mengirim paket",
++          "category": "deny",
++          "reason": "membaca data/target/konfigurasi dari berkas yang isinya tidak dapat diperiksa; dilarang (keputusan 3).",
+           "source": "masscan --help (Parrot) & upstream doc; https://github.com/robertdavidgraham/masscan",
+           "arity": 1
+         },
+         "-oB": {
+           "techniques": [],
+-          "category": "allow",
+-          "reason": "menyimpan hasil format biner",
++          "category": "deny",
++          "reason": "menulis ke berkas; dilarang pada semua tool aktif (keputusan 3).",
+           "source": "masscan --help (Parrot) & upstream doc; https://github.com/robertdavidgraham/masscan",
+           "arity": 1
+         },
+         "-oG": {
+           "techniques": [],
+-          "category": "allow",
+-          "reason": "menyimpan hasil format grepable",
++          "category": "deny",
++          "reason": "menulis ke berkas; dilarang pada semua tool aktif (keputusan 3).",
+           "source": "masscan --help (Parrot) & upstream doc; https://github.com/robertdavidgraham/masscan",
+           "arity": 1
+         },
+         "--append-output": {
+           "techniques": [],
+-          "category": "allow",
+-          "reason": "menambah ke file output",
++          "category": "deny",
++          "reason": "menulis ke berkas; dilarang pada semua tool aktif (keputusan 3).",
+           "source": "masscan --help (Parrot) & upstream doc; https://github.com/robertdavidgraham/masscan",
+           "arity": 0
+         },
+@@ -4057,8 +4059,8 @@
+         },
+         "--hello-file": {
+           "techniques": [],
+-          "category": "warning",
+-          "reason": "mengirim isi file sebagai payload",
++          "category": "deny",
++          "reason": "membaca data/target/konfigurasi dari berkas yang isinya tidak dapat diperiksa; dilarang (keputusan 3).",
+           "source": "masscan --help (Parrot) & upstream doc; https://github.com/robertdavidgraham/masscan",
+           "arity": 1
+         },
+@@ -4071,22 +4073,22 @@
+         },
+         "--nmap-payloads": {
+           "techniques": [],
+-          "category": "warning",
+-          "reason": "memakai file payload UDP sendiri",
++          "category": "deny",
++          "reason": "membaca data/target/konfigurasi dari berkas yang isinya tidak dapat diperiksa; dilarang (keputusan 3).",
+           "source": "masscan --help (Parrot) & upstream doc; https://github.com/robertdavidgraham/masscan",
+           "arity": 1
+         },
+         "--pcap-payloads": {
+           "techniques": [],
+-          "category": "warning",
+-          "reason": "memakai file payload pcap",
++          "category": "deny",
++          "reason": "membaca data/target/konfigurasi dari berkas yang isinya tidak dapat diperiksa; dilarang (keputusan 3).",
+           "source": "masscan --help (Parrot) & upstream doc; https://github.com/robertdavidgraham/masscan",
+           "arity": 1
+         },
+         "--pcap": {
+           "techniques": [],
+-          "category": "allow",
+-          "reason": "menyimpan paket yang diterima ke file pcap",
++          "category": "deny",
++          "reason": "menulis ke berkas; dilarang pada semua tool aktif (keputusan 3).",
+           "source": "masscan --help (Parrot) & upstream doc; https://github.com/robertdavidgraham/masscan",
+           "arity": 1
+         },
+@@ -4387,8 +4389,8 @@
+         },
+         "-config": {
+           "techniques": [],
+-          "category": "warning",
+-          "reason": "file konfigurasi eksternal",
++          "category": "deny",
++          "reason": "membaca data/target/konfigurasi dari berkas yang isinya tidak dapat diperiksa; dilarang (keputusan 3).",
+           "source": "https://github.com/projectdiscovery/naabu",
+           "arity": 1
+         },
+@@ -4401,8 +4403,8 @@
+         },
+         "-o": {
+           "techniques": [],
+-          "category": "allow",
+-          "reason": "file output",
++          "category": "deny",
++          "reason": "menulis ke berkas; dilarang pada semua tool aktif (keputusan 3).",
+           "source": "https://github.com/projectdiscovery/naabu",
+           "arity": 1
+         },
+@@ -5287,8 +5289,8 @@
+         },
+         "-o": {
+           "techniques": [],
+-          "category": "allow",
+-          "reason": "menulis hasil ke file di folder kerja",
++          "category": "deny",
++          "reason": "menulis ke berkas; dilarang pada semua tool aktif (keputusan 3).",
+           "source": "amap -h (v5.4, Parrot); https://github.com/vanhauser-thc/THC-Archive",
+           "arity": 1
+         },
+@@ -5436,8 +5438,8 @@
+         },
+         "-o": {
+           "techniques": [],
+-          "category": "allow",
+-          "reason": "menyimpan output ke file di folder kerja",
++          "category": "deny",
++          "reason": "menulis ke berkas; dilarang pada semua tool aktif (keputusan 3).",
+           "source": "dmitry -h (Parrot); https://github.com/jaygreig86/dmitry",
+           "arity": 1
+         }
+@@ -5460,22 +5462,22 @@
+           "techniques": [
+             "T1595.003"
+           ],
+-          "category": "warning",
+-          "reason": "wordlist kustom; ukuran file menentukan jumlah query",
++          "category": "deny",
++          "reason": "membaca data/target/konfigurasi dari berkas yang isinya tidak dapat diperiksa; dilarang (keputusan 3).",
+           "source": "dnsmap 0.36; https://github.com/resurrecting-open-source-projects/dnsmap",
+           "arity": 1
+         },
+         "-r": {
+           "techniques": [],
+-          "category": "allow",
+-          "reason": "menyimpan hasil ke file teks",
++          "category": "deny",
++          "reason": "menulis ke berkas; dilarang pada semua tool aktif (keputusan 3).",
+           "source": "dnsmap 0.36; https://github.com/resurrecting-open-source-projects/dnsmap",
+           "arity": 1
+         },
+         "-c": {
+           "techniques": [],
+-          "category": "allow",
+-          "reason": "menyimpan hasil ke file CSV",
++          "category": "deny",
++          "reason": "menulis ke berkas; dilarang pada semua tool aktif (keputusan 3).",
+           "source": "dnsmap 0.36; https://github.com/resurrecting-open-source-projects/dnsmap",
+           "arity": 1
+         },
+@@ -5555,22 +5557,22 @@
+         },
+         "-o": {
+           "techniques": [],
+-          "category": "allow",
+-          "reason": "menyimpan hasil ke file di folder kerja",
++          "category": "deny",
++          "reason": "menulis ke berkas; dilarang pada semua tool aktif (keputusan 3).",
+           "source": "gobuster --help (Parrot); https://github.com/OJ/gobuster",
+           "arity": 1
+         },
+         "--output": {
+           "techniques": [],
+-          "category": "allow",
+-          "reason": "sinonim -o",
++          "category": "deny",
++          "reason": "menulis ke berkas; dilarang pada semua tool aktif (keputusan 3).",
+           "source": "gobuster --help (Parrot); https://github.com/OJ/gobuster",
+           "arity": 1
+         },
+         "-p": {
+           "techniques": [],
+-          "category": "warning",
+-          "reason": "file pola penggantian; isi file tidak dapat diperiksa",
++          "category": "deny",
++          "reason": "membaca data/target/konfigurasi dari berkas yang isinya tidak dapat diperiksa; dilarang (keputusan 3).",
+           "source": "gobuster --help (Parrot); https://github.com/OJ/gobuster",
+           "arity": 1
+         },
+@@ -5639,8 +5641,8 @@
+           "techniques": [
+             "T1595.003"
+           ],
+-          "category": "warning",
+-          "reason": "wordlist; ukuran file menentukan jumlah permintaan",
++          "category": "deny",
++          "reason": "membaca data/target/konfigurasi dari berkas yang isinya tidak dapat diperiksa; dilarang (keputusan 3).",
+           "source": "gobuster --help (Parrot); https://github.com/OJ/gobuster",
+           "arity": 1
+         },
+@@ -5648,8 +5650,8 @@
+           "techniques": [
+             "T1595.003"
+           ],
+-          "category": "warning",
+-          "reason": "sinonim -w",
++          "category": "deny",
++          "reason": "membaca data/target/konfigurasi dari berkas yang isinya tidak dapat diperiksa; dilarang (keputusan 3).",
+           "source": "gobuster --help (Parrot); https://github.com/OJ/gobuster",
+           "arity": 1
+         },
+@@ -5936,8 +5938,8 @@
+           "techniques": [
+             "T1592.002"
+           ],
+-          "category": "allow",
+-          "reason": "membaca file pcap offline, tidak menyadap jaringan langsung",
++          "category": "deny",
++          "reason": "membaca data/target/konfigurasi dari berkas yang isinya tidak dapat diperiksa; dilarang (keputusan 3).",
+           "source": "p0f -h (v3.09b, Parrot); https://lcamtuf.coredump.cx/p0f3/",
+           "arity": 1
+         },
+@@ -5959,15 +5961,15 @@
+         },
+         "-f": {
+           "techniques": [],
+-          "category": "warning",
+-          "reason": "database fingerprint kustom",
++          "category": "deny",
++          "reason": "membaca data/target/konfigurasi dari berkas yang isinya tidak dapat diperiksa; dilarang (keputusan 3).",
+           "source": "p0f -h (v3.09b, Parrot); https://lcamtuf.coredump.cx/p0f3/",
+           "arity": 1
+         },
+         "-o": {
+           "techniques": [],
+-          "category": "allow",
+-          "reason": "menulis log ke file di folder kerja",
++          "category": "deny",
++          "reason": "menulis ke berkas; dilarang pada semua tool aktif (keputusan 3).",
+           "source": "p0f -h (v3.09b, Parrot); https://lcamtuf.coredump.cx/p0f3/",
+           "arity": 1
+         },
+@@ -6271,7 +6273,8 @@
+       "whois": {
+         "domain_lookup": {
+           "target_types": [
+-            "domain"
++            "domain",
++            "ip"
+           ],
+           "base_risk": "LOW",
+           "max_duration_seconds": 30
+@@ -6307,13 +6310,25 @@
+       "nmap": {
+         "service_detection": {
+           "target_types": [
+-            "ip"
++            "ip",
++            "cidr"
+           ],
+           "base_risk": "LOW",
+           "max_duration_seconds": 300,
+           "required_options": [
+             "-sV"
+           ]
++        },
++        "port_scan": {
++          "target_types": [
++            "ip",
++            "cidr"
++          ],
++          "base_risk": "LOW",
++          "max_duration_seconds": 300,
++          "required_options": [
++            "-sT"
++          ]
+         }
+       },
+       "traceroute": {

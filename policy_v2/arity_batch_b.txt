@@ -1,0 +1,825 @@
+# Arity evidence, batch B (VM 1, Parrot) — tools: dnsrecon dnsenum amass subfinder assetfinder theHarvester crtsh shodan censys masscan naabu netcat mtr amap dmitry dnsmap gobuster netdiscover p0f
+
+Generated: 2026-11-30T11:37:47+07:00 on parrot by a read-only script (policy_v2/collect_arity_batch_b.sh).
+Method: type -P / readlink -f, version flag, one help flag (stdin closed, 5 s timeout), man text. No target was passed.
+Raw help is capped at 60 lines per tool.
+
+==================================================================
+## dnsrecon — installed
+path:      /bin/dnsrecon
+real path: /usr/share/dnsrecon/dnsrecon.py
+package:   dnsrecon
+version:   DNSRecon version 1.2.0 https://www.darkoperator.com   (flag: --version)
+man page:  yes
+help flag: --help
+--- raw 'dnsrecon --help' (first 60 lines) ---
+usage: dnsrecon [-h] [-d DOMAIN] [-n NS_SERVER] [-r RANGE] [-D DICTIONARY]
+                [-f] [-a] [-s] [-b] [-y] [-k] [-w] [-z] [--threads THREADS]
+                [--lifetime LIFETIME] [--tcp] [--db DB] [-x XML] [-c CSV]
+                [-j JSON] [--iw] [--disable_check_recursion]
+                [--disable_check_bindversion] [-V] [-v] [-t TYPE]
+
+options:
+  -h, --help            show this help message and exit
+  -d, --domain DOMAIN   Target domain.
+  -n, --name_server NS_SERVER
+                        Domain server to use. If none is given, the SOA of the target will be used. Multiple servers can be specified using a comma separated list.
+  -r, --range RANGE     IP range for reverse lookup brute force in formats   (first-last) or in (range/bitmask).
+  -D, --dictionary DICTIONARY
+                        Dictionary file of subdomain and hostnames to use for brute force.
+  -f                    Filter out of brute force domain lookup, records that resolve to the wildcard defined IP address when saving records.
+  -a                    Perform AXFR with standard enumeration.
+  -s                    Perform a reverse lookup of IPv4 ranges in the SPF record with standard enumeration.
+  -b                    Perform Bing enumeration with standard enumeration.
+  -y                    Perform Yandex enumeration with standard enumeration.
+  -k                    Perform crt.sh enumeration with standard enumeration.
+  -w                    Perform deep whois record analysis and reverse lookup of IP ranges found through Whois when doing a standard enumeration.
+  -z                    Performs a DNSSEC zone walk with standard enumeration.
+  --threads THREADS     Number of threads to use in reverse lookups, forward lookups, brute force and SRV record enumeration.
+  --lifetime LIFETIME   Time to wait for a server to respond to a query. default is 3.0
+  --tcp                 Use TCP protocol to make queries.
+  --db DB               SQLite 3 file to save found records.
+  -x, --xml XML         XML file to save found records.
+  -c, --csv CSV         Save output to a comma separated value file.
+  -j, --json JSON       save output to a JSON file.
+  --iw                  Continue brute forcing a domain even if a wildcard record is discovered.
+  --disable_check_recursion
+                        Disables check for recursion on name servers
+  --disable_check_bindversion
+                        Disables check for BIND version on name servers
+  -V, --version         Show DNSrecon version
+  -v, --verbose         Enable verbose
+  -t, --type TYPE       Type of enumeration to perform.
+                        Possible types:
+                            std:      SOA, NS, A, AAAA, MX and SRV.
+                            rvl:      Reverse lookup of a given CIDR or IP range.
+                            brt:      Brute force domains and hosts using a given dictionary.
+                            srv:      SRV records.
+                            axfr:     Test all NS servers for a zone transfer.
+                            bing:     Perform Bing search for subdomains and hosts.
+                            yand:     Perform Yandex search for subdomains and hosts.
+                            crt:      Perform crt.sh search for subdomains and hosts.
+                            snoop:    Perform cache snooping against all NS servers for a given domain, testing
+                                      all with file containing the domains, file given with -D option.
+                        
+                            tld:      Remove the TLD of given domain and test against all TLDs registered in IANA.
+                            zonewalk: Perform a DNSSEC zone walk using NSEC records.
+--- flags found in man text ---
+--csv --db --dictionary --disable_check_bindversion --disable_check_recursion --domain --help --iw --json --lifetime --name_server --range --tcp --threads --typ
+e --xml -D -V -a -b -c -d -f -h -j -k -n -r -s -t -v -w -x -y -z 
+
+==================================================================
+## dnsenum — installed
+path:      /bin/dnsenum
+real path: /usr/bin/dnsenum
+package:   dnsenum
+version:   Unknown option: version
+dnsenum VERSION:1.3.1
+Usage: dnsenum [Options] <domain>   (flag: --version)
+man page:  yes
+help flag: --help
+--- raw 'dnsenum --help' (first 60 lines) ---
+dnsenum VERSION:1.3.1
+Usage: dnsenum [Options] <domain>
+[Options]:
+Note: If no -f tag supplied will default to /usr/share/dnsenum/dns.txt or
+the dns.txt file in the same directory as dnsenum
+GENERAL OPTIONS:
+  --dnsserver 	<server>
+			Use this DNS server for A, NS and MX queries.
+  --enum		Shortcut option equivalent to --threads 5 -s 15 -w.
+  -h, --help		Print this help message.
+  --noreverse		Skip the reverse lookup operations.
+  --nocolor		Disable ANSIColor output.
+  --private		Show and save private ips at the end of the file domain_ips.txt.
+  --subfile <file>	Write all valid subdomains to this file.
+  -t, --timeout <value>	The tcp and udp timeout values in seconds (default: 10s).
+  --threads <value>	The number of threads that will perform different queries.
+  -v, --verbose		Be verbose: show all the progress and all the error messages.
+GOOGLE SCRAPING OPTIONS:
+  -p, --pages <value>	The number of google search pages to process when scraping names,
+			the default is 5 pages, the -s switch must be specified.
+  -s, --scrap <value>	The maximum number of subdomains that will be scraped from Google (default 15).
+BRUTE FORCE OPTIONS:
+  -f, --file <file>	Read subdomains from this file to perform brute force. (Takes priority over default dns.txt)
+  -u, --update	<a|g|r|z>
+			Update the file specified with the -f switch with valid subdomains.
+	a (all)		Update using all results.
+	g		Update using only google scraping results.
+	r		Update using only reverse lookup results.
+	z		Update using only zonetransfer results.
+  -r, --recursion	Recursion on subdomains, brute force all discovered subdomains that have an NS record.
+WHOIS NETRANGE OPTIONS:
+  -d, --delay <value>	The maximum value of seconds to wait between whois queries, the value is defined randomly, default: 3s.
+  -w, --whois		Perform the whois queries on c class network ranges.
+			 **Warning**: this can generate very large netranges and it will take lot of time to perform reverse lookups.
+REVERSE LOOKUP OPTIONS:
+  -e, --exclude	<regexp>
+			Exclude PTR records that match the regexp expression from reverse lookup results, useful on invalid hostnames.
+OUTPUT OPTIONS:
+  -o --output <file>	Output in XML format. Can be imported in MagicTree (www.gremwell.com)
+--- flags found in man text ---
+--delay --dnsserver --enum --exclude --file --help --nocolor --noreverse --pages --private --recursion --scrap --subfile --threads --timeout --update --verbose 
+--whois -d -e -f -h -p -r -s -t -u -v -w -www 
+
+==================================================================
+## amass — NOT INSTALLED
+
+==================================================================
+## subfinder — installed
+path:      /bin/subfinder
+real path: /usr/bin/subfinder
+package:   subfinder
+version:   [[34mINF[0m] Current Version: v2.12.0
+[[34mINF[0m] Subfinder Config Directory: /home/dio/.config/subfinder   (flag: --version)
+man page:  no
+help flag: --help
+--- raw 'subfinder --help' (first 60 lines) ---
+Subfinder is a subdomain discovery tool that discovers subdomains for websites by using passive online sources.
+
+Usage:
+  subfinder [flags]
+
+Flags:
+INPUT:
+   -d, -domain string[]  domains to find subdomains for
+   -dL, -list string     file containing list of domains for subdomain discovery
+
+SOURCE:
+   -s, -sources string[]           specific sources to use for discovery (-s crtsh,github). Use -ls to display all available sources.
+   -recursive                      use only sources that can handle subdomains recursively rather than both recursive and non-recursive sources
+   -all                            use all sources for enumeration (slow)
+   -es, -exclude-sources string[]  sources to exclude from enumeration (-es alienvault,zoomeyeapi)
+
+FILTER:
+   -m, -match string[]   subdomain or list of subdomain to match (file or comma separated)
+   -f, -filter string[]   subdomain or list of subdomain to filter (file or comma separated)
+
+RATE-LIMIT:
+   -rl, -rate-limit int      maximum number of http requests to send per second (global)
+   -rls, -rate-limits value  maximum number of http requests to send per second for providers in key=value format (-rls hackertarget=10/m) (default ["github=30/m", "fullhunt=60/m", "pugrecon=10/s", "robtex=18446744073709551615/ms", "securitytrails=1/s", "shodan=1/s", "virustotal=4/m", "hackertarget=2/s", "waybackarchive=15/m", "whoisxmlapi=50/s", "securitytrails=2/s", "sitedossier=8/m", "netlas=1/s", "github=83/m", "hudsonrock=5/s"])
+   -t int                    number of concurrent goroutines for resolving (-active only) (default 10)
+
+UPDATE:
+   -up, -update                 update subfinder to latest version
+   -duc, -disable-update-check  disable automatic subfinder update check
+
+OUTPUT:
+   -o, -output string       file to write output to
+   -oJ, -json               write output in JSONL(ines) format
+   -oD, -output-dir string  directory to write output (-dL only)
+   -cs, -collect-sources    include all sources in the output (-json only)
+   -oI, -ip                 include host IP in output (-active only)
+
+CONFIGURATION:
+   -config string                flag config file (default "/home/dio/.config/subfinder/config.yaml")
+   -pc, -provider-config string  provider config file (default "/home/dio/.config/subfinder/provider-config.yaml")
+   -r string[]                   comma separated list of resolvers to use
+   -rL, -rlist string            file containing list of resolvers to use
+   -nW, -active                  display active subdomains only
+   -proxy string                 http proxy to use with subfinder
+   -ei, -exclude-ip              exclude IPs from the list of domains
+
+DEBUG:
+   -silent             show only subdomains in output
+   -version            show version of subfinder
+   -v                  show verbose output
+   -nc, -no-color      disable color in output
+   -ls, -list-sources  list all available sources
+   -stats              report source statistics
+
+OPTIMIZATION:
+   -timeout int   seconds to wait before timing out (default 30)
+   -max-time int  minutes to wait for enumeration results (default 10)
+
+
+==================================================================
+## assetfinder — NOT INSTALLED
+
+==================================================================
+## theHarvester — NOT INSTALLED
+
+==================================================================
+## crtsh — NOT INSTALLED
+
+==================================================================
+## shodan — installed
+path:      /bin/shodan
+real path: /usr/bin/shodan
+package:   python3-shodan
+version:   Usage: shodan [OPTIONS] COMMAND [ARGS]...
+Try 'shodan -h' for help.   (flag: --version)
+man page:  no
+help flag: --help
+--- raw 'shodan --help' (first 60 lines) ---
+Usage: shodan [OPTIONS] COMMAND [ARGS]...
+
+Options:
+  -h, --help  Show this message and exit.
+
+Commands:
+  alert       Manage the network alerts for your account
+  convert     Convert the given input data file into a different format.
+  count       Returns the number of results for a search
+  data        Bulk data access to Shodan
+  domain      View all available information for a domain
+  download    Download search results and save them in a compressed JSON...
+  honeyscore  Check whether the IP is a honeypot or not.
+  host        View all available information for an IP address
+  info        Shows general information about your account
+  init        Initialize the Shodan command-line
+  myip        Print your external IP address
+  org         Manage your organization's access to Shodan
+  parse       Extract information out of compressed JSON files.
+  radar       Real-Time Map of some results as Shodan finds them.
+  scan        Scan an IP/ netblock using Shodan.
+  search      Search the Shodan database
+  stats       Provide summary information about a search query
+  stream      Stream data in real-time.
+  trends      Search Shodan historical database
+  version     Print version of this tool.
+--- raw 'shodan host --help' (first 60 lines) ---
+Usage: shodan host [OPTIONS] <ip address>
+
+  View all available information for an IP address
+
+Options:
+  --format [pretty|tsv]  The output format for the host information. Possible
+                         values are: pretty, tsv.
+  --history              Show the complete history of the host.
+  -O, --filename TEXT    Save the host information in the given file (append
+                         if file exists).
+  -S, --save             Save the host information in the a file named after
+                         the IP (append if file exists).
+  -h, --help             Show this message and exit.
+--- raw 'shodan search --help' (first 60 lines) ---
+Usage: shodan search [OPTIONS] <search query>
+
+  Search the Shodan database
+
+Options:
+  --color / --no-color
+  --fields TEXT         List of properties to show in the search results.
+  --limit INTEGER       The number of search results that should be returned.
+                        Maximum: 1000
+  --separator TEXT      The separator between the properties of the search
+                        results.
+  -h, --help            Show this message and exit.
+--- raw 'shodan count --help' (first 60 lines) ---
+Usage: shodan count [OPTIONS] <search query>
+
+  Returns the number of results for a search
+
+Options:
+  -h, --help  Show this message and exit.
+--- raw 'shodan stats --help' (first 60 lines) ---
+Usage: shodan stats [OPTIONS] <search query>
+
+  Provide summary information about a search query
+
+Options:
+  --limit INTEGER      The number of results to return.
+  --facets TEXT        List of facets to get statistics for.
+  -O, --filename TEXT  Save the results in a CSV file of the provided name.
+  -h, --help           Show this message and exit.
+--- raw 'shodan scan --help' (first 60 lines) ---
+Usage: shodan scan [OPTIONS] COMMAND [ARGS]...
+
+  Scan an IP/ netblock using Shodan.
+
+Options:
+  -h, --help  Show this message and exit.
+
+Commands:
+  internet   Scan the Internet for a specific port and protocol using the...
+  list       Show recently launched scans
+  protocols  List the protocols that you can scan with using Shodan.
+  status     Check the status of an on-demand scan.
+  submit     Scan an IP/ netblock using Shodan.
+--- raw 'shodan myip --help' (first 60 lines) ---
+Usage: shodan myip [OPTIONS]
+
+  Print your external IP address
+
+Options:
+  -6, --ipv6  Try to use IPv6 instead of IPv4
+  -h, --help  Show this message and exit.
+--- raw 'shodan domain --help' (first 60 lines) ---
+Usage: shodan domain [OPTIONS] <domain>
+
+  View all available information for a domain
+
+Options:
+  -D, --details    Lookup host information for any IPs in the domain results
+  -S, --save       Save the information in the a file named after the domain
+                   (append if file exists).
+  -H, --history    Include historical DNS data in the results
+  -T, --type TEXT  Only returns DNS records of the provided type
+  -h, --help       Show this message and exit.
+
+==================================================================
+## censys — NOT INSTALLED
+
+==================================================================
+## masscan — installed
+path:      /bin/masscan
+real path: /usr/bin/masscan
+package:   masscan
+version:   
+Masscan version 1.3.2 ( https://github.com/robertdavidgraham/masscan )
+Compiled on: Jul 25 2024 16:44:22   (flag: --version)
+man page:  yes
+help flag: --help
+--- raw 'masscan --help' (first 60 lines) ---
+MASSCAN is a fast port scanner. The primary input parameters are the
+IP addresses/ranges you want to scan, and the port numbers. An example
+is the following, which scans the 10.x.x.x network for web servers:
+ masscan 10.0.0.0/8 -p80
+The program auto-detects network interface/adapter settings. If this
+fails, you'll have to set these manually. The following is an
+example of all the parameters that are needed:
+ --adapter-ip 192.168.10.123
+ --adapter-mac 00-11-22-33-44-55
+ --router-mac 66-55-44-33-22-11
+Parameters can be set either via the command-line or config-file. The
+names are the same for both. Thus, the above adapter settings would
+appear as follows in a configuration file:
+ adapter-ip = 192.168.10.123
+ adapter-mac = 00-11-22-33-44-55
+ router-mac = 66-55-44-33-22-11
+All single-dash parameters have a spelled out double-dash equivalent,
+so '-p80' is the same as '--ports 80' (or 'ports = 80' in config file).
+To use the config file, type:
+ masscan -c <filename>
+To generate a config-file from the current settings, use the --echo
+option. This stops the program from actually running, and just echoes
+the current configuration instead. This is a useful way to generate
+your first config file, or see a list of parameters you didn't know
+about. I suggest you try it now:
+ masscan -p1234 --echo
+--- flags found in man text ---
+--adapter --adapter-ip --adapter-mac --adapter-port --adapter-xxx --append-output --banners --conf --dport --echo --exclude --excludefile --http-user-agent --if
+list --interactive --nmap --nmap-payloads --offline --open-only --output-filename --output-format --packet-trace --pcap --pcap-payloads --pfring --ping --ports 
+--range --rate --readscan --regress --resume --resume-count --resume-index --retries --rotate --rotate-dir --rotate-offset --router-mac --seed --shard --shards 
+--ttl --wait -A -c -e -i -j -oB -oG -oJ -oL -oX -p -p0-65535 -p80 -pU -sL 
+
+==================================================================
+## naabu — NOT INSTALLED
+
+==================================================================
+## netcat — installed
+path:      /bin/netcat
+real path: /usr/bin/nc.openbsd
+package:   netcat-openbsd
+version:   netcat: invalid option -- '-'
+usage: nc [-46CDdFhklNnrStUuvZz] [-I length] [-i interval] [-M ttl]
+	  [-m minttl] [-O length] [-P proxy_username] [-p source_port]   (flag: --version)
+man page:  yes
+help flag: --help
+--- raw 'netcat --help' (first 60 lines) ---
+netcat: invalid option -- '-'
+usage: nc [-46CDdFhklNnrStUuvZz] [-I length] [-i interval] [-M ttl]
+	  [-m minttl] [-O length] [-P proxy_username] [-p source_port]
+	  [-q seconds] [-s sourceaddr] [-T keyword] [-V rtable] [-W recvlimit]
+	  [-w timeout] [-X proxy_protocol] [-x proxy_address[:port]]
+	  [destination] [port]
+--- flags found in man text ---
+-4 -6 -C -D -F -I -M -N -O -P -Pruser -S -T -U -V -W -X -Xconnect -Z -b -c -d -e -f -h -i -k -l -lU -lsuU -m -n -p -q -r -s -t -u -uz -v -w -x -x10 -z -zv 
+
+==================================================================
+## mtr — NOT INSTALLED
+
+==================================================================
+## amap — installed
+path:      /bin/amap
+real path: /usr/bin/amap
+package:   amap
+version:   amap: invalid option -- '-'
+Error: unknown option -?
+amap v5.4 (c) 2011 by van Hauser <vh@thc.org> www.thc.org/thc-amap   (flag: --version)
+man page:  yes
+help flag: --help
+--- raw 'amap --help' (first 60 lines) ---
+amap v5.4 (c) 2011 by van Hauser <vh@thc.org> www.thc.org/thc-amap
+Syntax: amap [-A|-B|-P|-W] [-1buSRHUdqv] [[-m] -o <file>] [-D <file>] [-t/-T sec] [-c cons] [-C retries] [-p proto] [-i <file>] [target port [port] ...]
+Modes:
+  -A         Map applications: send triggers and analyse responses (default)
+  -B         Just grab banners, do not send triggers
+  -P         No banner or application stuff - be a (full connect) port scanner
+Options:
+  -1         Only send triggers to a port until 1st identification. Speeeeed!
+  -6         Use IPv6 instead of IPv4
+  -b         Print ascii banner of responses
+  -i FILE    Nmap machine readable outputfile to read ports from
+  -u         Ports specified on commandline are UDP (default is TCP)
+  -R         Do NOT identify RPC service
+  -H         Do NOT send application triggers marked as potentially harmful
+  -U         Do NOT dump unrecognised responses (better for scripting)
+  -d         Dump all responses
+  -v         Verbose mode, use twice (or more!) for debug (not recommended :-)
+  -q         Do not report closed ports, and do not print them as unidentified
+  -o FILE [-m] Write output to file FILE, -m creates machine readable output
+  -c CONS    Amount of parallel connections to make (default 32, max 256)
+  -C RETRIES Number of reconnects on connect timeouts (see -T) (default 3)
+  -T SEC     Connect timeout on connection attempts in seconds (default 5)
+  -t SEC     Response wait timeout in seconds (default 5)
+  -p PROTO   Only send triggers for this protocol (e.g. ftp)
+  TARGET PORT   The target address and port(s) to scan (additional to -i)
+amap is a tool to identify application protocols on target ports.
+Note: this version was NOT compiled with SSL support!
+Usage hint: Options "-bqv" are recommended, add "-1" for fast/rush checks.
+--- flags found in man text ---
+-1 -6 -A -B -C -D -H -P -R -S -T -U -W -b -c -d -h -i -m -o -oM -p -q -t -u -v 
+
+==================================================================
+## dmitry — installed
+path:      /bin/dmitry
+real path: /usr/bin/dmitry
+package:   dmitry
+version:   dmitry: invalid option -- '-'
+Deepmagic Information Gathering Tool
+"There be some deep magic going on"   (flag: --version)
+man page:  yes
+help flag: --help
+--- raw 'dmitry --help' (first 60 lines) ---
+dmitry: invalid option -- '-'
+Deepmagic Information Gathering Tool
+"There be some deep magic going on"
+
+Usage: dmitry [-winsepfb] [-t 0-9] [-o %host.txt] host
+  -o	 Save output to %host.txt or to file specified by -o file
+  -i	 Perform a whois lookup on the IP address of a host
+  -w	 Perform a whois lookup on the domain name of a host
+  -n	 Retrieve Netcraft.com information on a host
+  -s	 Perform a search for possible subdomains
+  -e	 Perform a search for possible email addresses
+  -p	 Perform a TCP port scan on a host
+* -f	 Perform a TCP port scan on a host showing output reporting filtered ports
+* -b	 Read in the banner received from the scanned port
+* -t 0-9 Set the TTL in seconds when scanning a TCP port ( Default 2 )
+*Requires the -p flagged to be passed
+--- flags found in man text ---
+-b -e -f -i -n -o -p -pb -pf -s -t -w -winseo -winsepfbo -winsepo 
+
+==================================================================
+## dnsmap — installed
+path:      /bin/dnsmap
+real path: /usr/bin/dnsmap
+package:   dnsmap
+version:   (not probed: first argument of dnsmap is a domain)
+man page:  yes
+help flag: none (no-argument usage text)
+--- raw 'dnsmap' with no arguments (first 60 lines) ---
+dnsmap 0.36 - DNS Network Mapper
+
+usage: dnsmap <target-domain> [options]
+
+options:
+-w <wordlist-file>
+-r <regular-results-file>
+-c <csv-results-file>
+-d <delay-millisecs>
+-i <ips-to-ignore> (useful if you're obtaining false positives)
+
+e.g.:
+dnsmap example.com
+dnsmap example.com -w yourwordlist.txt -r /tmp/domainbf_results.txt
+dnsmap example.com -r /tmp/ -d 3000
+dnsmap example.com -r ./domainbf_results.txt
+
+
+==================================================================
+## gobuster — installed
+path:      /bin/gobuster
+real path: /usr/bin/gobuster
+package:   gobuster
+version:   gobuster version 3.8.2
+Build info:
+go	go1.27.4   (flag: --version)
+man page:  no
+help flag: --help
+--- raw 'gobuster --help' (first 60 lines) ---
+NAME:
+   gobuster - the tool you love
+
+USAGE:
+   gobuster command [command options]
+
+VERSION:
+   3.8.2
+
+AUTHORS:
+   Christian Mehlmauer (@firefart)
+   OJ Reeves (@TheColonial)
+
+COMMANDS:
+   dir      Uses directory/file enumeration mode
+   vhost    Uses VHOST enumeration mode (you most probably want to use the IP address as the URL parameter)
+   dns      Uses DNS subdomain enumeration mode
+   fuzz     Uses fuzzing mode. Replaces the keyword FUZZ in the URL, Headers and the request body
+   tftp     Uses TFTP enumeration mode
+   s3       Uses aws bucket enumeration mode
+   gcs      Uses gcs bucket enumeration mode
+   help, h  Shows a list of commands or help for one command
+
+GLOBAL OPTIONS:
+   --help, -h     show help
+   --version, -v  print the version
+--- raw 'gobuster dns --help' (first 60 lines) ---
+NAME:
+   gobuster dns - Uses DNS subdomain enumeration mode
+
+USAGE:
+   gobuster dns [command options] [arguments...]
+
+OPTIONS:
+   --domain value, --do value            The target domain
+   --check-cname, -c                     Also check CNAME records (default: false)
+   --timeout value, --to value           DNS resolver timeout (default: 1s)
+   --wildcard, --wc                      Force continued operation when wildcard found (default: false)
+   --no-fqdn, --nf                       Do not automatically add a trailing dot to the domain, so the resolver uses the DNS search domain (default: false)
+   --resolver value                      Use custom DNS server (format server.com or server.com:port)
+   --protocol value                      Use either 'udp' or 'tcp' as protocol on the custom resolver (default: "udp")
+   --wordlist value, -w value            Path to the wordlist. Set to - to use STDIN.
+   --delay value, -d value               Time each thread waits between requests (e.g. 1500ms) (default: 0s)
+   --threads value, -t value             Number of concurrent threads (default: 10)
+   --wordlist-offset value, --wo value   Resume from a given position in the wordlist (default: 0)
+   --output value, -o value              Output file to write results to (defaults to stdout)
+   --quiet, -q                           Don't print the banner and other noise (default: false)
+   --no-progress, --np                   Don't display progress (default: false)
+   --no-error, --ne                      Don't display errors (default: false)
+   --pattern value, -p value             File containing replacement patterns
+   --discover-pattern value, --pd value  File containing replacement patterns applied to successful guesses
+   --no-color, --nc                      Disable color output (default: false)
+   --debug                               enable debug output (default: false)
+   --help, -h                            show help
+--- raw 'gobuster dir --help' (first 60 lines) ---
+NAME:
+   gobuster dir - Uses directory/file enumeration mode
+
+USAGE:
+   gobuster dir [command options] [arguments...]
+
+OPTIONS:
+   --url value, -u value                                    The target URL
+   --cookies value, -c value                                Cookies to use for the requests
+   --username value, -U value                               Username for Basic Auth
+   --password value, -P value                               Password for Basic Auth
+   --follow-redirect, -r                                    Follow redirects (default: false)
+   --headers value, -H value [ --headers value, -H value ]  Specify HTTP headers, -H 'Header1: val1' -H 'Header2: val2'
+   --no-canonicalize-headers, --nch                         Do not canonicalize HTTP header names. If set header names are sent as is (default: false)
+   --method value, -m value                                 the password to the p12 file (default: "GET")
+   --useragent value, -a value                              Set the User-Agent string (default: "gobuster/3.8.2")
+   --random-agent, --rua                                    Use a random User-Agent string (default: false)
+   --proxy value                                            Proxy to use for requests [http(s)://host:port] or [socks5://host:port]
+   --timeout value, --to value                              HTTP Timeout (default: 10s)
+   --no-tls-validation, -k                                  Skip TLS certificate verification (default: false)
+   --retry                                                  Should retry on request timeout (default: false)
+   --retry-attempts value, --ra value                       Times to retry on request timeout (default: 3)
+   --client-cert-pem value, --ccp value                     public key in PEM format for optional TLS client certificates]
+   --client-cert-pem-key value, --ccpk value                private key in PEM format for optional TLS client certificates (this key needs to have no password)
+   --client-cert-p12 value, --ccp12 value                   a p12 file to use for options TLS client certificates
+   --client-cert-p12-password value, --ccp12p value         the password to the p12 file
+   --tls-renegotiation                                      Enable TLS renegotiation (default: false)
+   --interface value, --iface value                         specify network interface to use. Can't be used with local-ip
+   --local-ip value                                         specify local ip of network interface to use. Can't be used with interface
+   --wordlist value, -w value                               Path to the wordlist. Set to - to use STDIN.
+   --delay value, -d value                                  Time each thread waits between requests (e.g. 1500ms) (default: 0s)
+   --threads value, -t value                                Number of concurrent threads (default: 10)
+   --wordlist-offset value, --wo value                      Resume from a given position in the wordlist (default: 0)
+   --output value, -o value                                 Output file to write results to (defaults to stdout)
+   --quiet, -q                                              Don't print the banner and other noise (default: false)
+   --no-progress, --np                                      Don't display progress (default: false)
+   --no-error, --ne                                         Don't display errors (default: false)
+   --pattern value, -p value                                File containing replacement patterns
+   --discover-pattern value, --pd value                     File containing replacement patterns applied to successful guesses
+   --no-color, --nc                                         Disable color output (default: false)
+   --debug                                                  enable debug output (default: false)
+   --status-codes value, -s value                           Positive status codes (will be overwritten with status-codes-blacklist if set). Can also handle ranges like 200,300-400,404
+   --status-codes-blacklist value, -b value                 Negative status codes (will override status-codes if set). Can also handle ranges like 200,300-400,404. (default: "404")
+   --extensions value, -x value                             File extension(s) to search for
+   --extensions-file value, -X value                        Read file extension(s) to search from the file
+   --expanded, -e                                           Expanded mode, print full URLs (default: false)
+   --no-status, -n                                          Don't print status codes (default: false)
+   --hide-length, --hl                                      Hide the length of the body in the output (default: false)
+   --add-slash, -f                                          Append / to each request (default: false)
+   --discover-backup, --db                                  Upon finding a file search for backup files by appending multiple backup extensions (default: false)
+   --exclude-length value, --xl value                       exclude the following content lengths (completely ignores the status). You can separate multiple lengths by comma and it also supports ranges like 203-206
+   --force                                                  Continue even if the prechecks fail. Please only use this if you know what you are doing, it can lead to unexpected results. (default: false)
+   --help, -h                                               show help
+--- raw 'gobuster vhost --help' (first 60 lines) ---
+NAME:
+   gobuster vhost - Uses VHOST enumeration mode (you most probably want to use the IP address as the URL parameter)
+
+USAGE:
+   gobuster vhost [command options] [arguments...]
+
+OPTIONS:
+   --url value, -u value                                    The target URL
+   --cookies value, -c value                                Cookies to use for the requests
+   --username value, -U value                               Username for Basic Auth
+   --password value, -P value                               Password for Basic Auth
+   --follow-redirect, -r                                    Follow redirects (default: false)
+   --headers value, -H value [ --headers value, -H value ]  Specify HTTP headers, -H 'Header1: val1' -H 'Header2: val2'
+   --no-canonicalize-headers, --nch                         Do not canonicalize HTTP header names. If set header names are sent as is (default: false)
+   --method value, -m value                                 the password to the p12 file (default: "GET")
+   --useragent value, -a value                              Set the User-Agent string (default: "gobuster/3.8.2")
+   --random-agent, --rua                                    Use a random User-Agent string (default: false)
+   --proxy value                                            Proxy to use for requests [http(s)://host:port] or [socks5://host:port]
+   --timeout value, --to value                              HTTP Timeout (default: 10s)
+   --no-tls-validation, -k                                  Skip TLS certificate verification (default: false)
+   --retry                                                  Should retry on request timeout (default: false)
+   --retry-attempts value, --ra value                       Times to retry on request timeout (default: 3)
+   --client-cert-pem value, --ccp value                     public key in PEM format for optional TLS client certificates]
+   --client-cert-pem-key value, --ccpk value                private key in PEM format for optional TLS client certificates (this key needs to have no password)
+   --client-cert-p12 value, --ccp12 value                   a p12 file to use for options TLS client certificates
+   --client-cert-p12-password value, --ccp12p value         the password to the p12 file
+   --tls-renegotiation                                      Enable TLS renegotiation (default: false)
+   --interface value, --iface value                         specify network interface to use. Can't be used with local-ip
+   --local-ip value                                         specify local ip of network interface to use. Can't be used with interface
+   --wordlist value, -w value                               Path to the wordlist. Set to - to use STDIN.
+   --delay value, -d value                                  Time each thread waits between requests (e.g. 1500ms) (default: 0s)
+   --threads value, -t value                                Number of concurrent threads (default: 10)
+   --wordlist-offset value, --wo value                      Resume from a given position in the wordlist (default: 0)
+   --output value, -o value                                 Output file to write results to (defaults to stdout)
+   --quiet, -q                                              Don't print the banner and other noise (default: false)
+   --no-progress, --np                                      Don't display progress (default: false)
+   --no-error, --ne                                         Don't display errors (default: false)
+   --pattern value, -p value                                File containing replacement patterns
+   --discover-pattern value, --pd value                     File containing replacement patterns applied to successful guesses
+   --no-color, --nc                                         Disable color output (default: false)
+   --debug                                                  enable debug output (default: false)
+   --append-domain, --ad                                    Append main domain from URL to words from wordlist. Otherwise the fully qualified domains need to be specified in the wordlist. (default: false)
+   --exclude-length value, --xl value                       exclude the following content lengths. You can separate multiple lengths by comma and it also supports ranges like 203-206
+   --exclude-status value, --xs value                       exclude the following status codes. Can also handle ranges like 200,300-400,404.
+   --domain value, --do value                               the domain to append when using an IP address as URL. If left empty and you specify a domain based URL the hostname from the URL is extracted
+   --force                                                  Force execution even when result is not guaranteed. (default: false)
+   --exclude-hostname-length, --xh                          Automatically adjust exclude-length based on dynamic hostname length in responses (default: false)
+   --help, -h                                               show help
+--- raw 'gobuster fuzz --help' (first 60 lines) ---
+NAME:
+   gobuster fuzz - Uses fuzzing mode. Replaces the keyword FUZZ in the URL, Headers and the request body
+
+USAGE:
+   gobuster fuzz [command options] [arguments...]
+
+OPTIONS:
+   --url value, -u value                                    The target URL
+   --cookies value, -c value                                Cookies to use for the requests
+   --username value, -U value                               Username for Basic Auth
+   --password value, -P value                               Password for Basic Auth
+   --follow-redirect, -r                                    Follow redirects (default: false)
+   --headers value, -H value [ --headers value, -H value ]  Specify HTTP headers, -H 'Header1: val1' -H 'Header2: val2'
+   --no-canonicalize-headers, --nch                         Do not canonicalize HTTP header names. If set header names are sent as is (default: false)
+   --method value, -m value                                 the password to the p12 file (default: "GET")
+   --useragent value, -a value                              Set the User-Agent string (default: "gobuster/3.8.2")
+   --random-agent, --rua                                    Use a random User-Agent string (default: false)
+   --proxy value                                            Proxy to use for requests [http(s)://host:port] or [socks5://host:port]
+   --timeout value, --to value                              HTTP Timeout (default: 10s)
+   --no-tls-validation, -k                                  Skip TLS certificate verification (default: false)
+   --retry                                                  Should retry on request timeout (default: false)
+   --retry-attempts value, --ra value                       Times to retry on request timeout (default: 3)
+   --client-cert-pem value, --ccp value                     public key in PEM format for optional TLS client certificates]
+   --client-cert-pem-key value, --ccpk value                private key in PEM format for optional TLS client certificates (this key needs to have no password)
+   --client-cert-p12 value, --ccp12 value                   a p12 file to use for options TLS client certificates
+   --client-cert-p12-password value, --ccp12p value         the password to the p12 file
+   --tls-renegotiation                                      Enable TLS renegotiation (default: false)
+   --interface value, --iface value                         specify network interface to use. Can't be used with local-ip
+   --local-ip value                                         specify local ip of network interface to use. Can't be used with interface
+   --wordlist value, -w value                               Path to the wordlist. Set to - to use STDIN.
+   --delay value, -d value                                  Time each thread waits between requests (e.g. 1500ms) (default: 0s)
+   --threads value, -t value                                Number of concurrent threads (default: 10)
+   --wordlist-offset value, --wo value                      Resume from a given position in the wordlist (default: 0)
+   --output value, -o value                                 Output file to write results to (defaults to stdout)
+   --quiet, -q                                              Don't print the banner and other noise (default: false)
+   --no-progress, --np                                      Don't display progress (default: false)
+   --no-error, --ne                                         Don't display errors (default: false)
+   --pattern value, -p value                                File containing replacement patterns
+   --discover-pattern value, --pd value                     File containing replacement patterns applied to successful guesses
+   --no-color, --nc                                         Disable color output (default: false)
+   --debug                                                  enable debug output (default: false)
+   --exclude-statuscodes value, -b value                    Excluded status codes. Can also handle ranges like 200,300-400,404.
+   --exclude-length value, --xl value                       exclude the following content lengths (completely ignores the status). You can separate multiple lengths by comma and it also supports ranges like 203-206
+   --body value, -B value                                   Request body
+   --help, -h                                               show help
+--- raw 'gobuster s3 --help' (first 60 lines) ---
+NAME:
+   gobuster s3 - Uses aws bucket enumeration mode
+
+USAGE:
+   gobuster s3 [command options] [arguments...]
+
+OPTIONS:
+   --max-files value, -m value                       max files to list when listing buckets (default: 5)
+   --show-files, -s                                  show files from found buckets (default: true)
+   --wordlist value, -w value                        Path to the wordlist. Set to - to use STDIN.
+   --delay value, -d value                           Time each thread waits between requests (e.g. 1500ms) (default: 0s)
+   --threads value, -t value                         Number of concurrent threads (default: 10)
+   --wordlist-offset value, --wo value               Resume from a given position in the wordlist (default: 0)
+   --output value, -o value                          Output file to write results to (defaults to stdout)
+   --quiet, -q                                       Don't print the banner and other noise (default: false)
+   --no-progress, --np                               Don't display progress (default: false)
+   --no-error, --ne                                  Don't display errors (default: false)
+   --pattern value, -p value                         File containing replacement patterns
+   --discover-pattern value, --pd value              File containing replacement patterns applied to successful guesses
+   --no-color, --nc                                  Disable color output (default: false)
+   --debug                                           enable debug output (default: false)
+   --useragent value, -a value                       Set the User-Agent string (default: "gobuster/3.8.2")
+   --random-agent, --rua                             Use a random User-Agent string (default: false)
+   --proxy value                                     Proxy to use for requests [http(s)://host:port] or [socks5://host:port]
+   --timeout value, --to value                       HTTP Timeout (default: 10s)
+   --no-tls-validation, -k                           Skip TLS certificate verification (default: false)
+   --retry                                           Should retry on request timeout (default: false)
+   --retry-attempts value, --ra value                Times to retry on request timeout (default: 3)
+   --client-cert-pem value, --ccp value              public key in PEM format for optional TLS client certificates]
+   --client-cert-pem-key value, --ccpk value         private key in PEM format for optional TLS client certificates (this key needs to have no password)
+   --client-cert-p12 value, --ccp12 value            a p12 file to use for options TLS client certificates
+   --client-cert-p12-password value, --ccp12p value  the password to the p12 file
+   --tls-renegotiation                               Enable TLS renegotiation (default: false)
+   --interface value, --iface value                  specify network interface to use. Can't be used with local-ip
+   --local-ip value                                  specify local ip of network interface to use. Can't be used with interface
+   --help, -h                                        show help
+
+==================================================================
+## netdiscover — installed
+path:      /sbin/netdiscover
+real path: /usr/sbin/netdiscover
+package:   netdiscover
+version:   netdiscover: invalid option -- '-'
+
+Netdiscover 0.11 [Active/passive ARP reconnaissance tool]   (flag: --version)
+man page:  yes
+help flag: --help
+--- raw 'netdiscover --help' (first 60 lines) ---
+netdiscover: invalid option -- '-'
+
+Netdiscover 0.11 [Active/passive ARP reconnaissance tool]
+Written by: Jaime Penalba <jpenalbae@gmail.com>
+
+Usage: netdiscover [-i device] [-r range | -l file | -p] [-m file] [-F filter] [-s time] [-c count] [-n node] [-dfPLNS]
+  -i device: your network device
+  -r range: scan a given range instead of auto scan. 192.168.6.0/24,/16,/8
+  -l file: scan the list of ranges contained into the given file
+  -p passive mode: do not send anything, only sniff
+  -m file: scan a list of known MACs and host names
+  -F filter: customize pcap filter expression (default: "arp")
+  -s time: time to sleep between each ARP request (milliseconds)
+  -c count: number of times to send each ARP request (for nets with packet loss)
+  -n node: last source IP octet used for scanning (from 2 to 253)
+  -d ignore home config files for autoscan and fast mode
+  -R assume user is root or has the required capabilities without running any checks
+  -f enable fastmode scan, saves a lot of time, recommended for auto
+  -P print results in a format suitable for parsing by another program and stop after active scan
+  -L similar to -P but continue listening after the active scan is completed
+  -N Do not print header. Only valid when -P or -L is enabled.
+  -S enable sleep time suppression between each request (hardcore mode)
+
+If -r, -l or -p are not enabled, netdiscover will scan for common LAN addresses.
+--- flags found in man text ---
+-F -L -N -P -R -S -c -d -f -i -l -m -n -p -r -s 
+
+==================================================================
+## p0f — installed
+path:      /sbin/p0f
+real path: /usr/sbin/p0f
+package:   p0f
+version:   --- p0f 3.09b by Michal Zalewski <lcamtuf@coredump.cx> ---
+
+p0f: invalid option -- '-'   (flag: --version)
+man page:  yes
+help flag: --help
+--- raw 'p0f --help' (first 60 lines) ---
+--- p0f 3.09b by Michal Zalewski <lcamtuf@coredump.cx> ---
+
+p0f: invalid option -- '-'
+Usage: p0f [ ...options... ] [ 'filter rule' ]
+
+Network interface options:
+
+  -i iface  - listen on the specified network interface
+  -r file   - read offline pcap data from a given file
+  -p        - put the listening interface in promiscuous mode
+  -L        - list all available interfaces
+
+Operating mode and output settings:
+
+  -f file   - read fingerprint database from 'file' (/etc/p0f/p0f.fp)
+  -o file   - write information to the specified log file
+  -s name   - answer to API queries at a named unix socket
+  -u user   - switch to the specified unprivileged account and chroot
+  -d        - fork into background (requires -o or -s)
+
+Performance-related options:
+
+  -S limit  - limit number of parallel API connections (20)
+  -t c,h    - set connection / host cache age limits (30s,120m)
+  -m c,h    - cap the number of active connections / hosts (1000,10000)
+
+Optional filter expressions (man tcpdump) can be specified in the command
+line to prevent p0f from looking at incidental network traffic.
+
+Problems? You can reach the author at <lcamtuf@coredump.cx>.
+--- flags found in man text ---
+-L -S -c -d -f -i -m -o -p -pdL -qKU -r -rf -s -t -u -w 
+
+# end of batch B evidence

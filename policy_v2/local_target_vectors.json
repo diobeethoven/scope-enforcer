@@ -1,0 +1,590 @@
+{
+  "_note": "Test vectors for the `local` target sentinel. DUMMY secret, fixed clock, candidate policy 2.1.0. `local` is signed as an ordinary target string; the signature format is unchanged.",
+  "dummy_signing_secret": "vector-dummy-signing-secret-not-for-production-bbbbbbbb",
+  "policy_version": "2.1.0",
+  "cases": [
+    {
+      "label": "local_info no parameters",
+      "request": {
+        "request_id": "LV01",
+        "tool": "pwd",
+        "action": "local_info",
+        "target": "local",
+        "parameters": [],
+        "requested_by": "vector"
+      },
+      "expected": {
+        "decision": "ALLOW",
+        "risk_level": "LOW",
+        "execution_allowed": true,
+        "reason_codes": []
+      },
+      "authorization": {
+        "issued_at": 1700000000,
+        "expires_at": 1700000060,
+        "v1": {
+          "canonical": "2:v1|4:LV01|3:pwd|10:local_info|5:local|2:[]|5:2.1.0|10:1700000000|10:1700000060",
+          "signature": "41226cb80a6404ccec93c73175fe36b3eb6c85f9de1c9e7264b00a1073feb252"
+        },
+        "v2": {
+          "canonical": "2:v2|4:LV01|3:pwd|10:local_info|5:local|2:[]|5:2.1.0|10:standard-2|64:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef|10:1700000000|10:1700000060",
+          "signature": "0bfea7f47f05e0580580fd8d87c3a66db458bc1f6b1f02049dc71e1ad12c3f25",
+          "profile_id": "standard-2",
+          "policy_sha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+        }
+      }
+    },
+    {
+      "label": "local_info whoami",
+      "request": {
+        "request_id": "LV02",
+        "tool": "whoami",
+        "action": "local_info",
+        "target": "local",
+        "parameters": [],
+        "requested_by": "vector"
+      },
+      "expected": {
+        "decision": "ALLOW",
+        "risk_level": "LOW",
+        "execution_allowed": true,
+        "reason_codes": []
+      },
+      "authorization": {
+        "issued_at": 1700000000,
+        "expires_at": 1700000060,
+        "v1": {
+          "canonical": "2:v1|4:LV02|6:whoami|10:local_info|5:local|2:[]|5:2.1.0|10:1700000000|10:1700000060",
+          "signature": "3362274e38abd1b6693c54dd6472a8f93d0d8c7000a76acf05899d39560789a2"
+        },
+        "v2": {
+          "canonical": "2:v2|4:LV02|6:whoami|10:local_info|5:local|2:[]|5:2.1.0|10:standard-2|64:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef|10:1700000000|10:1700000060",
+          "signature": "1f20ee6c48439de81a13acd968022f1d40e4b8fc8d0bd8b268e1cd857e2e69be",
+          "profile_id": "standard-2",
+          "policy_sha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+        }
+      }
+    },
+    {
+      "label": "local_info hostname",
+      "request": {
+        "request_id": "LV03",
+        "tool": "hostname",
+        "action": "local_info",
+        "target": "local",
+        "parameters": [],
+        "requested_by": "vector"
+      },
+      "expected": {
+        "decision": "ALLOW",
+        "risk_level": "LOW",
+        "execution_allowed": true,
+        "reason_codes": []
+      },
+      "authorization": {
+        "issued_at": 1700000000,
+        "expires_at": 1700000060,
+        "v1": {
+          "canonical": "2:v1|4:LV03|8:hostname|10:local_info|5:local|2:[]|5:2.1.0|10:1700000000|10:1700000060",
+          "signature": "6dfea1fcccf225aaf5f66dc8dd0381782fc4b71a938bcce5fc7a3f0f51fa6a29"
+        },
+        "v2": {
+          "canonical": "2:v2|4:LV03|8:hostname|10:local_info|5:local|2:[]|5:2.1.0|10:standard-2|64:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef|10:1700000000|10:1700000060",
+          "signature": "e91def11f93390f6cd8662af8adc78769e969fd86865f791fbdbc9984cea1169",
+          "profile_id": "standard-2",
+          "policy_sha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+        }
+      }
+    },
+    {
+      "label": "local_info date",
+      "request": {
+        "request_id": "LV04",
+        "tool": "date",
+        "action": "local_info",
+        "target": "local",
+        "parameters": [],
+        "requested_by": "vector"
+      },
+      "expected": {
+        "decision": "ALLOW",
+        "risk_level": "LOW",
+        "execution_allowed": true,
+        "reason_codes": []
+      },
+      "authorization": {
+        "issued_at": 1700000000,
+        "expires_at": 1700000060,
+        "v1": {
+          "canonical": "2:v1|4:LV04|4:date|10:local_info|5:local|2:[]|5:2.1.0|10:1700000000|10:1700000060",
+          "signature": "c26133939a744e3f10a69beae0badbb78e058ad25bee045319260cbd932b8a25"
+        },
+        "v2": {
+          "canonical": "2:v2|4:LV04|4:date|10:local_info|5:local|2:[]|5:2.1.0|10:standard-2|64:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef|10:1700000000|10:1700000060",
+          "signature": "db96d81d56c6025cdfa555a9163b53d44c5b77159d38ad32e26503b6620ad520",
+          "profile_id": "standard-2",
+          "policy_sha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+        }
+      }
+    },
+    {
+      "label": "local_info uptime",
+      "request": {
+        "request_id": "LV05",
+        "tool": "uptime",
+        "action": "local_info",
+        "target": "local",
+        "parameters": [],
+        "requested_by": "vector"
+      },
+      "expected": {
+        "decision": "ALLOW",
+        "risk_level": "LOW",
+        "execution_allowed": true,
+        "reason_codes": []
+      },
+      "authorization": {
+        "issued_at": 1700000000,
+        "expires_at": 1700000060,
+        "v1": {
+          "canonical": "2:v1|4:LV05|6:uptime|10:local_info|5:local|2:[]|5:2.1.0|10:1700000000|10:1700000060",
+          "signature": "744be0fc099aacee3181b9d15b7f36c260b3ca20ec171f08faa61745cf92a15d"
+        },
+        "v2": {
+          "canonical": "2:v2|4:LV05|6:uptime|10:local_info|5:local|2:[]|5:2.1.0|10:standard-2|64:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef|10:1700000000|10:1700000060",
+          "signature": "5fbc437aff217e435ac84f6f3875ceab232a5b0dd863b83a23a2db6bd61fd51f",
+          "profile_id": "standard-2",
+          "policy_sha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+        }
+      }
+    },
+    {
+      "label": "local_info uname with flag",
+      "request": {
+        "request_id": "LV06",
+        "tool": "uname",
+        "action": "local_info",
+        "target": "local",
+        "parameters": [
+          "-a"
+        ],
+        "requested_by": "vector"
+      },
+      "expected": {
+        "decision": "ALLOW",
+        "risk_level": "LOW",
+        "execution_allowed": true,
+        "reason_codes": []
+      },
+      "authorization": {
+        "issued_at": 1700000000,
+        "expires_at": 1700000060,
+        "v1": {
+          "canonical": "2:v1|4:LV06|5:uname|10:local_info|5:local|6:[\"-a\"]|5:2.1.0|10:1700000000|10:1700000060",
+          "signature": "c44b1c9a012325e7490eb5d560d64ae3ba1a47ef53014490ba00b5476db3f998"
+        },
+        "v2": {
+          "canonical": "2:v2|4:LV06|5:uname|10:local_info|5:local|6:[\"-a\"]|5:2.1.0|10:standard-2|64:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef|10:1700000000|10:1700000060",
+          "signature": "0b2b9d5f97a401b4295d22f24a266d749033489a881f89d0741f1bbfd302e6c3",
+          "profile_id": "standard-2",
+          "policy_sha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+        }
+      }
+    },
+    {
+      "label": "local_info df with flag",
+      "request": {
+        "request_id": "LV07",
+        "tool": "df",
+        "action": "local_info",
+        "target": "local",
+        "parameters": [
+          "-h"
+        ],
+        "requested_by": "vector"
+      },
+      "expected": {
+        "decision": "ALLOW",
+        "risk_level": "LOW",
+        "execution_allowed": true,
+        "reason_codes": []
+      },
+      "authorization": {
+        "issued_at": 1700000000,
+        "expires_at": 1700000060,
+        "v1": {
+          "canonical": "2:v1|4:LV07|2:df|10:local_info|5:local|6:[\"-h\"]|5:2.1.0|10:1700000000|10:1700000060",
+          "signature": "ce2cb7bba29ae31c73e2740b81b12c92f4171c9d9b959ae2dcfb9ba7513be219"
+        },
+        "v2": {
+          "canonical": "2:v2|4:LV07|2:df|10:local_info|5:local|6:[\"-h\"]|5:2.1.0|10:standard-2|64:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef|10:1700000000|10:1700000060",
+          "signature": "315db59b8ae2be418c38d469e7b42c0fdbd25b5225b366a6e7aa432b551cfc8c",
+          "profile_id": "standard-2",
+          "policy_sha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+        }
+      }
+    },
+    {
+      "label": "local_info free with flag",
+      "request": {
+        "request_id": "LV08",
+        "tool": "free",
+        "action": "local_info",
+        "target": "local",
+        "parameters": [
+          "-m"
+        ],
+        "requested_by": "vector"
+      },
+      "expected": {
+        "decision": "ALLOW",
+        "risk_level": "LOW",
+        "execution_allowed": true,
+        "reason_codes": []
+      },
+      "authorization": {
+        "issued_at": 1700000000,
+        "expires_at": 1700000060,
+        "v1": {
+          "canonical": "2:v1|4:LV08|4:free|10:local_info|5:local|6:[\"-m\"]|5:2.1.0|10:1700000000|10:1700000060",
+          "signature": "94541e90881b672ae34a6e295488bde2af7195f0f143cc40d944de4f06ee16bb"
+        },
+        "v2": {
+          "canonical": "2:v2|4:LV08|4:free|10:local_info|5:local|6:[\"-m\"]|5:2.1.0|10:standard-2|64:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef|10:1700000000|10:1700000060",
+          "signature": "023f985d04bc90cc71a1a9a624bc914c2baed505ebbcf13aef7db36c266b61c3",
+          "profile_id": "standard-2",
+          "policy_sha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+        }
+      }
+    },
+    {
+      "label": "local_info ip subcommand",
+      "request": {
+        "request_id": "LV09",
+        "tool": "ip",
+        "action": "local_info",
+        "target": "local",
+        "parameters": [
+          "addr"
+        ],
+        "requested_by": "vector"
+      },
+      "expected": {
+        "decision": "ALLOW",
+        "risk_level": "LOW",
+        "execution_allowed": true,
+        "reason_codes": []
+      },
+      "authorization": {
+        "issued_at": 1700000000,
+        "expires_at": 1700000060,
+        "v1": {
+          "canonical": "2:v1|4:LV09|2:ip|10:local_info|5:local|8:[\"addr\"]|5:2.1.0|10:1700000000|10:1700000060",
+          "signature": "1226eb4c0f2bff0dd29b037ef15260a1b8b4939dd9323f19ff0bdca951c4e799"
+        },
+        "v2": {
+          "canonical": "2:v2|4:LV09|2:ip|10:local_info|5:local|8:[\"addr\"]|5:2.1.0|10:standard-2|64:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef|10:1700000000|10:1700000060",
+          "signature": "cd7c77a580c3d4c1b867b98f3cbf5bc201592f51edaece4d03008ea798af7fd8",
+          "profile_id": "standard-2",
+          "policy_sha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+        }
+      }
+    },
+    {
+      "label": "local_info ss bundled flags",
+      "request": {
+        "request_id": "LV10",
+        "tool": "ss",
+        "action": "local_info",
+        "target": "local",
+        "parameters": [
+          "-tuln"
+        ],
+        "requested_by": "vector"
+      },
+      "expected": {
+        "decision": "ALLOW",
+        "risk_level": "LOW",
+        "execution_allowed": true,
+        "reason_codes": []
+      },
+      "authorization": {
+        "issued_at": 1700000000,
+        "expires_at": 1700000060,
+        "v1": {
+          "canonical": "2:v1|4:LV10|2:ss|10:local_info|5:local|9:[\"-tuln\"]|5:2.1.0|10:1700000000|10:1700000060",
+          "signature": "41bfdc95cd835c8688ac5a29fe9e3b11a43f0a93bb97546034c5e89680efdc5f"
+        },
+        "v2": {
+          "canonical": "2:v2|4:LV10|2:ss|10:local_info|5:local|9:[\"-tuln\"]|5:2.1.0|10:standard-2|64:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef|10:1700000000|10:1700000060",
+          "signature": "1afb87acc1fe20d7bde77459694420f8b793108e222555b1518943a9c33b3ab6",
+          "profile_id": "standard-2",
+          "policy_sha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+        }
+      }
+    },
+    {
+      "label": "local_info unknown flag",
+      "request": {
+        "request_id": "LV11",
+        "tool": "pwd",
+        "action": "local_info",
+        "target": "local",
+        "parameters": [
+          "--bogus"
+        ],
+        "requested_by": "vector"
+      },
+      "expected": {
+        "decision": "DENY",
+        "risk_level": "HIGH",
+        "execution_allowed": false,
+        "reason_codes": [
+          "PARAM_OPTION_UNKNOWN",
+          "RISK_HIGH"
+        ]
+      }
+    },
+    {
+      "label": "packet_capture is always denied",
+      "request": {
+        "request_id": "LV12",
+        "tool": "tcpdump",
+        "action": "packet_capture",
+        "target": "local",
+        "parameters": [],
+        "requested_by": "vector"
+      },
+      "expected": {
+        "decision": "DENY",
+        "risk_level": "HIGH",
+        "execution_allowed": false,
+        "reason_codes": [
+          "TOOL_ALWAYS_DENIED",
+          "RISK_HIGH"
+        ]
+      }
+    },
+    {
+      "label": "connectivity_check lab address",
+      "request": {
+        "request_id": "LV13",
+        "tool": "ping",
+        "action": "connectivity_check",
+        "target": "10.99.99.1",
+        "parameters": [
+          "-c",
+          "3"
+        ],
+        "requested_by": "vector"
+      },
+      "expected": {
+        "decision": "ALLOW",
+        "risk_level": "LOW",
+        "execution_allowed": true,
+        "reason_codes": []
+      },
+      "authorization": {
+        "issued_at": 1700000000,
+        "expires_at": 1700000060,
+        "v1": {
+          "canonical": "2:v1|4:LV13|4:ping|18:connectivity_check|10:10.99.99.1|10:[\"-c\",\"3\"]|5:2.1.0|10:1700000000|10:1700000060",
+          "signature": "5a2dba7760ba7e79393d905fa3c1a2199d769607a5c1ca02ed164e29abce98eb"
+        },
+        "v2": {
+          "canonical": "2:v2|4:LV13|4:ping|18:connectivity_check|10:10.99.99.1|10:[\"-c\",\"3\"]|5:2.1.0|10:standard-2|64:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef|10:1700000000|10:1700000060",
+          "signature": "84b70d552096729619ccbf4e5b28484d274ede26a4292d5762efc163d7925c26",
+          "profile_id": "standard-2",
+          "policy_sha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+        }
+      }
+    },
+    {
+      "label": "connectivity_check does not take the sentinel",
+      "request": {
+        "request_id": "LV14",
+        "tool": "ping",
+        "action": "connectivity_check",
+        "target": "local",
+        "parameters": [
+          "-c",
+          "3"
+        ],
+        "requested_by": "vector"
+      },
+      "expected": {
+        "decision": "DENY",
+        "risk_level": "HIGH",
+        "execution_allowed": false,
+        "reason_codes": [
+          "TARGET_TYPE_NOT_ALLOWED",
+          "RISK_HIGH"
+        ]
+      }
+    },
+    {
+      "label": "network action does not take the sentinel (nmap)",
+      "request": {
+        "request_id": "LV15",
+        "tool": "nmap",
+        "action": "service_detection",
+        "target": "local",
+        "parameters": [
+          "-sV",
+          "-p",
+          "80"
+        ],
+        "requested_by": "vector"
+      },
+      "expected": {
+        "decision": "DENY",
+        "risk_level": "HIGH",
+        "execution_allowed": false,
+        "reason_codes": [
+          "TARGET_TYPE_NOT_ALLOWED",
+          "RISK_HIGH"
+        ]
+      }
+    },
+    {
+      "label": "network action does not take the sentinel (whois)",
+      "request": {
+        "request_id": "LV16",
+        "tool": "whois",
+        "action": "domain_lookup",
+        "target": "local",
+        "parameters": [],
+        "requested_by": "vector"
+      },
+      "expected": {
+        "decision": "DENY",
+        "risk_level": "HIGH",
+        "execution_allowed": false,
+        "reason_codes": [
+          "TARGET_TYPE_NOT_ALLOWED",
+          "RISK_HIGH"
+        ]
+      }
+    },
+    {
+      "label": "local action refuses a network target (lab)",
+      "request": {
+        "request_id": "LV17",
+        "tool": "pwd",
+        "action": "local_info",
+        "target": "10.99.99.1",
+        "parameters": [],
+        "requested_by": "vector"
+      },
+      "expected": {
+        "decision": "DENY",
+        "risk_level": "HIGH",
+        "execution_allowed": false,
+        "reason_codes": [
+          "TARGET_TYPE_NOT_ALLOWED",
+          "RISK_HIGH"
+        ]
+      }
+    },
+    {
+      "label": "local action refuses a network target (doc)",
+      "request": {
+        "request_id": "LV18",
+        "tool": "whoami",
+        "action": "local_info",
+        "target": "192.0.2.1",
+        "parameters": [],
+        "requested_by": "vector"
+      },
+      "expected": {
+        "decision": "DENY",
+        "risk_level": "HIGH",
+        "execution_allowed": false,
+        "reason_codes": [
+          "TARGET_TYPE_NOT_ALLOWED",
+          "RISK_HIGH"
+        ]
+      }
+    },
+    {
+      "label": "sentinel is exact lowercase: LOCAL",
+      "request": {
+        "request_id": "LV19",
+        "tool": "pwd",
+        "action": "local_info",
+        "target": "LOCAL",
+        "parameters": [],
+        "requested_by": "vector"
+      },
+      "expected": {
+        "decision": "DENY",
+        "risk_level": "HIGH",
+        "execution_allowed": false,
+        "reason_codes": [
+          "TARGET_FORMAT_INVALID",
+          "RISK_HIGH"
+        ]
+      }
+    },
+    {
+      "label": "sentinel is exact lowercase: Local",
+      "request": {
+        "request_id": "LV20",
+        "tool": "pwd",
+        "action": "local_info",
+        "target": "Local",
+        "parameters": [],
+        "requested_by": "vector"
+      },
+      "expected": {
+        "decision": "DENY",
+        "risk_level": "HIGH",
+        "execution_allowed": false,
+        "reason_codes": [
+          "TARGET_FORMAT_INVALID",
+          "RISK_HIGH"
+        ]
+      }
+    },
+    {
+      "label": "localhost is not the sentinel",
+      "request": {
+        "request_id": "LV21",
+        "tool": "pwd",
+        "action": "local_info",
+        "target": "localhost",
+        "parameters": [],
+        "requested_by": "vector"
+      },
+      "expected": {
+        "decision": "DENY",
+        "risk_level": "HIGH",
+        "execution_allowed": false,
+        "reason_codes": [
+          "TARGET_FORMAT_INVALID",
+          "RISK_HIGH"
+        ]
+      }
+    },
+    {
+      "label": "trailing dot is not the sentinel",
+      "request": {
+        "request_id": "LV22",
+        "tool": "pwd",
+        "action": "local_info",
+        "target": "local.",
+        "parameters": [],
+        "requested_by": "vector"
+      },
+      "expected": {
+        "decision": "DENY",
+        "risk_level": "HIGH",
+        "execution_allowed": false,
+        "reason_codes": [
+          "TARGET_FORMAT_INVALID",
+          "RISK_HIGH"
+        ]
+      }
+    }
+  ]
+}

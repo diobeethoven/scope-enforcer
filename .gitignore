@@ -1,0 +1,11 @@
+# Secret & konfigurasi lokal
+.env
+
+# Python
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Log runtime
+app/storage/history_log.jsonl

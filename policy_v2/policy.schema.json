@@ -1,0 +1,1466 @@
+{
+  "$defs": {
+    "ActionSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "target_types": {
+          "items": {
+            "enum": [
+              "ip",
+              "cidr",
+              "domain",
+              "local"
+            ],
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Target Types",
+          "type": "array"
+        },
+        "base_risk": {
+          "enum": [
+            "LOW",
+            "MEDIUM",
+            "HIGH"
+          ],
+          "title": "Base Risk",
+          "type": "string"
+        },
+        "max_duration_seconds": {
+          "exclusiveMinimum": 0,
+          "maximum": 3600,
+          "title": "Max Duration Seconds",
+          "type": "integer"
+        },
+        "required_options": {
+          "anyOf": [
+            {
+              "items": {
+                "maxLength": 64,
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Required Options"
+        },
+        "required_any_of": {
+          "anyOf": [
+            {
+              "items": {
+                "items": {
+                  "maxLength": 64,
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Required Any Of"
+        },
+        "bundled_flags": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Bundled Flags"
+        },
+        "max_positional": {
+          "anyOf": [
+            {
+              "maximum": 20,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Positional"
+        },
+        "positional": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PositionalSpec"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "companion_rules": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/CompanionSpec"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Companion Rules"
+        }
+      },
+      "required": [
+        "target_types",
+        "base_risk",
+        "max_duration_seconds"
+      ],
+      "title": "ActionSpec",
+      "type": "object"
+    },
+    "AllowedTarget": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "enum": [
+            "ip",
+            "cidr",
+            "domain"
+          ],
+          "title": "Type",
+          "type": "string"
+        },
+        "value": {
+          "maxLength": 253,
+          "title": "Value",
+          "type": "string"
+        },
+        "include_subdomains": {
+          "default": false,
+          "title": "Include Subdomains",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "type",
+        "value"
+      ],
+      "title": "AllowedTarget",
+      "type": "object"
+    },
+    "AttackScopePolicy": {
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "maxLength": 300,
+          "title": "Source",
+          "type": "string"
+        },
+        "allowed_tactics": {
+          "items": {
+            "maxLength": 300,
+            "type": "string"
+          },
+          "title": "Allowed Tactics",
+          "type": "array"
+        },
+        "technique_all_tactics_allowed": {
+          "maxLength": 300,
+          "title": "Technique All Tactics Allowed",
+          "type": "string"
+        },
+        "technique_some_tactics_outside": {
+          "enum": [
+            "allow",
+            "warning",
+            "deny"
+          ],
+          "title": "Technique Some Tactics Outside",
+          "type": "string"
+        },
+        "technique_all_tactics_outside": {
+          "enum": [
+            "allow",
+            "warning",
+            "deny"
+          ],
+          "title": "Technique All Tactics Outside",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source",
+        "allowed_tactics",
+        "technique_all_tactics_allowed",
+        "technique_some_tactics_outside",
+        "technique_all_tactics_outside"
+      ],
+      "title": "AttackScopePolicy",
+      "type": "object"
+    },
+    "CompanionSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "option": {
+          "maxLength": 64,
+          "title": "Option",
+          "type": "string"
+        },
+        "any_of": {
+          "items": {
+            "maxLength": 64,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Any Of",
+          "type": "array"
+        },
+        "category": {
+          "enum": [
+            "allow",
+            "warning",
+            "deny"
+          ],
+          "title": "Category",
+          "type": "string"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "maxLength": 400,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason"
+        }
+      },
+      "required": [
+        "option",
+        "any_of",
+        "category"
+      ],
+      "title": "CompanionSpec",
+      "type": "object"
+    },
+    "Defaults": {
+      "additionalProperties": false,
+      "properties": {
+        "unknown_tool": {
+          "enum": [
+            "allow",
+            "warning",
+            "deny"
+          ],
+          "title": "Unknown Tool",
+          "type": "string"
+        },
+        "unknown_flag": {
+          "enum": [
+            "allow",
+            "warning",
+            "deny"
+          ],
+          "title": "Unknown Flag",
+          "type": "string"
+        },
+        "unknown_value": {
+          "enum": [
+            "allow",
+            "warning",
+            "deny"
+          ],
+          "title": "Unknown Value",
+          "type": "string"
+        },
+        "max_targets_per_command": {
+          "maximum": 1,
+          "minimum": 1,
+          "title": "Max Targets Per Command",
+          "type": "integer"
+        },
+        "unknown_subcommand": {
+          "enum": [
+            "allow",
+            "warning",
+            "deny"
+          ],
+          "title": "Unknown Subcommand",
+          "type": "string"
+        }
+      },
+      "required": [
+        "unknown_tool",
+        "unknown_flag",
+        "unknown_value",
+        "max_targets_per_command",
+        "unknown_subcommand"
+      ],
+      "title": "Defaults",
+      "type": "object"
+    },
+    "Engagement": {
+      "additionalProperties": false,
+      "properties": {
+        "allowed_targets": {
+          "items": {
+            "$ref": "#/$defs/AllowedTarget"
+          },
+          "maxItems": 200,
+          "title": "Allowed Targets",
+          "type": "array"
+        },
+        "scope_name": {
+          "maxLength": 300,
+          "title": "Scope Name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "allowed_targets",
+        "scope_name"
+      ],
+      "title": "Engagement",
+      "type": "object"
+    },
+    "ExplicitDeny": {
+      "additionalProperties": false,
+      "properties": {
+        "reason": {
+          "maxLength": 400,
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "maxLength": 300,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source"
+        },
+        "sources": {
+          "items": {
+            "$ref": "#/$defs/SourceRef"
+          },
+          "maxItems": 8,
+          "title": "Sources",
+          "type": "array"
+        }
+      },
+      "required": [
+        "reason"
+      ],
+      "title": "ExplicitDeny",
+      "type": "object"
+    },
+    "Flag": {
+      "additionalProperties": false,
+      "properties": {
+        "techniques": {
+          "items": {
+            "pattern": "^T[0-9]{4}(\\.[0-9]{3})?$",
+            "type": "string"
+          },
+          "maxItems": 10,
+          "title": "Techniques",
+          "type": "array"
+        },
+        "category": {
+          "enum": [
+            "allow",
+            "warning",
+            "deny"
+          ],
+          "title": "Category",
+          "type": "string"
+        },
+        "reason": {
+          "maxLength": 400,
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "maxLength": 300,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source"
+        },
+        "sources": {
+          "items": {
+            "$ref": "#/$defs/SourceRef"
+          },
+          "maxItems": 8,
+          "title": "Sources",
+          "type": "array"
+        },
+        "arity": {
+          "enum": [
+            0,
+            1,
+            "target",
+            "deny"
+          ],
+          "title": "Arity"
+        },
+        "numeric": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Numeric"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "values": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "enum": [
+                  "allow",
+                  "warning",
+                  "deny"
+                ],
+                "type": "string"
+              },
+              "propertyNames": {
+                "maxLength": 64
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Values"
+        },
+        "port_list": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PortList"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "pattern": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pattern"
+        },
+        "free_text": {
+          "anyOf": [
+            {
+              "const": true,
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Free Text"
+        }
+      },
+      "required": [
+        "techniques",
+        "category",
+        "reason",
+        "arity"
+      ],
+      "title": "Flag",
+      "type": "object"
+    },
+    "GlobalRules": {
+      "additionalProperties": false,
+      "properties": {
+        "max_parameters": {
+          "exclusiveMinimum": 0,
+          "maximum": 50,
+          "title": "Max Parameters",
+          "type": "integer"
+        },
+        "forbidden_characters": {
+          "items": {
+            "maxLength": 1,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Forbidden Characters",
+          "type": "array"
+        }
+      },
+      "required": [
+        "max_parameters",
+        "forbidden_characters"
+      ],
+      "title": "GlobalRules",
+      "type": "object"
+    },
+    "Meta": {
+      "additionalProperties": false,
+      "properties": {
+        "policy_version": {
+          "pattern": "^[0-9]{1,4}\\.[0-9]{1,4}\\.[0-9]{1,4}$",
+          "title": "Policy Version",
+          "type": "string"
+        },
+        "attack_version": {
+          "maxLength": 300,
+          "title": "Attack Version",
+          "type": "string"
+        },
+        "attack_spec_version": {
+          "maxLength": 300,
+          "title": "Attack Spec Version",
+          "type": "string"
+        },
+        "scope": {
+          "items": {
+            "maxLength": 300,
+            "type": "string"
+          },
+          "title": "Scope",
+          "type": "array"
+        },
+        "decision_precedence": {
+          "items": {
+            "maxLength": 300,
+            "type": "string"
+          },
+          "title": "Decision Precedence",
+          "type": "array"
+        },
+        "profile_id": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z0-9][a-z0-9_-]{0,31}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Profile Id"
+        },
+        "schema_version": {
+          "anyOf": [
+            {
+              "const": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Schema Version"
+        },
+        "created_at": {
+          "anyOf": [
+            {
+              "maxLength": 40,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Created At"
+        },
+        "created_by": {
+          "anyOf": [
+            {
+              "maxLength": 64,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Created By"
+        },
+        "parent_version": {
+          "anyOf": [
+            {
+              "maxLength": 300,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Parent Version"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "maxLength": 1000,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        }
+      },
+      "required": [
+        "policy_version",
+        "attack_version",
+        "attack_spec_version",
+        "scope",
+        "decision_precedence"
+      ],
+      "title": "Meta",
+      "type": "object"
+    },
+    "Numeric": {
+      "additionalProperties": false,
+      "properties": {
+        "direction": {
+          "anyOf": [
+            {
+              "enum": [
+                "max",
+                "min"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Direction"
+        },
+        "allow_max": {
+          "anyOf": [
+            {
+              "maximum": 1000000,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Allow Max"
+        },
+        "warning_max": {
+          "anyOf": [
+            {
+              "maximum": 1000000,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Warning Max"
+        },
+        "allow_min": {
+          "anyOf": [
+            {
+              "maximum": 1000000,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Allow Min"
+        },
+        "warning_min": {
+          "anyOf": [
+            {
+              "maximum": 1000000,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Warning Min"
+        }
+      },
+      "title": "Numeric",
+      "type": "object"
+    },
+    "ObjectArg": {
+      "additionalProperties": false,
+      "properties": {
+        "arity": {
+          "enum": [
+            0,
+            1
+          ],
+          "title": "Arity",
+          "type": "integer"
+        },
+        "pattern": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pattern"
+        }
+      },
+      "required": [
+        "arity"
+      ],
+      "title": "ObjectArg",
+      "type": "object"
+    },
+    "ObjectSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "aliases": {
+          "items": {
+            "pattern": "^[a-z0-9_-]{1,32}$",
+            "type": "string"
+          },
+          "maxItems": 20,
+          "title": "Aliases",
+          "type": "array"
+        },
+        "techniques": {
+          "items": {
+            "pattern": "^T[0-9]{4}(\\.[0-9]{3})?$",
+            "type": "string"
+          },
+          "maxItems": 10,
+          "title": "Techniques",
+          "type": "array"
+        },
+        "verbs": {
+          "additionalProperties": {
+            "$ref": "#/$defs/Verb"
+          },
+          "maxProperties": 60,
+          "minProperties": 1,
+          "propertyNames": {
+            "maxLength": 32
+          },
+          "title": "Verbs",
+          "type": "object"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "maxLength": 300,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source"
+        },
+        "sources": {
+          "items": {
+            "$ref": "#/$defs/SourceRef"
+          },
+          "maxItems": 8,
+          "title": "Sources",
+          "type": "array"
+        },
+        "default_verb": {
+          "anyOf": [
+            {
+              "maxLength": 32,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Default Verb"
+        }
+      },
+      "required": [
+        "aliases",
+        "techniques",
+        "verbs"
+      ],
+      "title": "ObjectSpec",
+      "type": "object"
+    },
+    "PortList": {
+      "additionalProperties": false,
+      "properties": {
+        "max_ports": {
+          "exclusiveMinimum": 0,
+          "maximum": 65535,
+          "title": "Max Ports",
+          "type": "integer"
+        },
+        "warning_max_ports": {
+          "exclusiveMinimum": 0,
+          "maximum": 65535,
+          "title": "Warning Max Ports",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "max_ports",
+        "warning_max_ports"
+      ],
+      "title": "PortList",
+      "type": "object"
+    },
+    "PositionalSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "pattern": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Pattern",
+          "type": "string"
+        },
+        "category": {
+          "default": "allow",
+          "enum": [
+            "allow",
+            "warning",
+            "deny"
+          ],
+          "title": "Category",
+          "type": "string"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "maxLength": 400,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason"
+        },
+        "deny_values": {
+          "items": {
+            "maxLength": 32,
+            "type": "string"
+          },
+          "maxItems": 50,
+          "title": "Deny Values",
+          "type": "array"
+        }
+      },
+      "required": [
+        "pattern"
+      ],
+      "title": "PositionalSpec",
+      "type": "object"
+    },
+    "Runtime": {
+      "additionalProperties": false,
+      "properties": {
+        "default_policy": {
+          "const": "DENY",
+          "title": "Default Policy",
+          "type": "string"
+        },
+        "global_rules": {
+          "$ref": "#/$defs/GlobalRules"
+        },
+        "risk_policy": {
+          "additionalProperties": {
+            "enum": [
+              "ALLOW",
+              "WARNING",
+              "DENY"
+            ],
+            "type": "string"
+          },
+          "propertyNames": {
+            "enum": [
+              "LOW",
+              "MEDIUM",
+              "HIGH"
+            ]
+          },
+          "title": "Risk Policy",
+          "type": "object"
+        },
+        "unverified_arity_max_decision": {
+          "enum": [
+            "allow",
+            "warning",
+            "deny"
+          ],
+          "title": "Unverified Arity Max Decision",
+          "type": "string"
+        },
+        "force_deny": {
+          "patternProperties": {
+            "^[A-Za-z0-9_-]{1,32}$": {
+              "items": {
+                "maxLength": 64,
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "title": "Force Deny",
+          "type": "object"
+        },
+        "actions": {
+          "patternProperties": {
+            "^[A-Za-z0-9_-]{1,32}$": {
+              "patternProperties": {
+                "^[a-z0-9_]{1,64}$": {
+                  "$ref": "#/$defs/ActionSpec"
+                }
+              },
+              "type": "object"
+            }
+          },
+          "title": "Actions",
+          "type": "object"
+        },
+        "actions_pending": {
+          "patternProperties": {
+            "^[A-Za-z0-9_-]{1,32}$": {
+              "patternProperties": {
+                "^[a-z0-9_]{1,64}$": {
+                  "$ref": "#/$defs/ActionSpec"
+                }
+              },
+              "type": "object"
+            }
+          },
+          "title": "Actions Pending",
+          "type": "object"
+        }
+      },
+      "required": [
+        "default_policy",
+        "global_rules",
+        "risk_policy",
+        "unverified_arity_max_decision",
+        "force_deny",
+        "actions",
+        "actions_pending"
+      ],
+      "title": "Runtime",
+      "type": "object"
+    },
+    "SourceRef": {
+      "additionalProperties": false,
+      "description": "Where a rule or threshold comes from. `verified` is true only when the reference was\nactually checked against the cited source.",
+      "properties": {
+        "type": {
+          "enum": [
+            "tool_doc",
+            "mitre_attack",
+            "standard",
+            "journal",
+            "design_decision"
+          ],
+          "title": "Type",
+          "type": "string"
+        },
+        "ref": {
+          "maxLength": 300,
+          "minLength": 1,
+          "title": "Ref",
+          "type": "string"
+        },
+        "note": {
+          "default": "",
+          "maxLength": 300,
+          "title": "Note",
+          "type": "string"
+        },
+        "verified": {
+          "default": false,
+          "title": "Verified",
+          "type": "boolean"
+        },
+        "supports": {
+          "default": "decision",
+          "enum": [
+            "existence",
+            "arity",
+            "decision"
+          ],
+          "title": "Supports",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "ref"
+      ],
+      "title": "SourceRef",
+      "type": "object"
+    },
+    "Subcommand": {
+      "additionalProperties": false,
+      "properties": {
+        "techniques": {
+          "items": {
+            "pattern": "^T[0-9]{4}(\\.[0-9]{3})?$",
+            "type": "string"
+          },
+          "maxItems": 10,
+          "title": "Techniques",
+          "type": "array"
+        },
+        "category": {
+          "enum": [
+            "allow",
+            "warning",
+            "deny"
+          ],
+          "title": "Category",
+          "type": "string"
+        },
+        "reason": {
+          "maxLength": 400,
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "maxLength": 300,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source"
+        },
+        "sources": {
+          "items": {
+            "$ref": "#/$defs/SourceRef"
+          },
+          "maxItems": 8,
+          "title": "Sources",
+          "type": "array"
+        }
+      },
+      "required": [
+        "techniques",
+        "category",
+        "reason"
+      ],
+      "title": "Subcommand",
+      "type": "object"
+    },
+    "TechniqueEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "maxLength": 300,
+          "title": "Name",
+          "type": "string"
+        },
+        "scope_status": {
+          "enum": [
+            "in_scope",
+            "out_of_scope",
+            "mixed"
+          ],
+          "title": "Scope Status",
+          "type": "string"
+        },
+        "tactics": {
+          "items": {
+            "maxLength": 300,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Tactics",
+          "type": "array"
+        }
+      },
+      "required": [
+        "name",
+        "scope_status",
+        "tactics"
+      ],
+      "title": "TechniqueEntry",
+      "type": "object"
+    },
+    "Tool": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "maxLength": 32,
+          "title": "Kind",
+          "type": "string"
+        },
+        "arity_verified": {
+          "title": "Arity Verified",
+          "type": "boolean"
+        },
+        "default": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ToolDefault"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "flags": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "$ref": "#/$defs/Flag"
+              },
+              "maxProperties": 400,
+              "propertyNames": {
+                "maxLength": 64
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Flags"
+        },
+        "subcommands": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "$ref": "#/$defs/Subcommand"
+              },
+              "propertyNames": {
+                "maxLength": 64
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Subcommands"
+        },
+        "installed": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Installed"
+        },
+        "tested_version": {
+          "anyOf": [
+            {
+              "maxLength": 100,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tested Version"
+        },
+        "always_deny": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Always Deny"
+        },
+        "objects": {
+          "anyOf": [
+            {
+              "patternProperties": {
+                "^[a-z0-9_-]{1,32}$": {
+                  "$ref": "#/$defs/ObjectSpec"
+                }
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Objects"
+        },
+        "object_args": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "$ref": "#/$defs/ObjectArg"
+              },
+              "propertyNames": {
+                "maxLength": 32
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Object Args"
+        },
+        "object_args_allowed": {
+          "anyOf": [
+            {
+              "items": {
+                "maxLength": 32,
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Object Args Allowed"
+        }
+      },
+      "required": [
+        "kind",
+        "arity_verified"
+      ],
+      "title": "Tool",
+      "type": "object"
+    },
+    "ToolDefault": {
+      "additionalProperties": false,
+      "properties": {
+        "techniques": {
+          "items": {
+            "pattern": "^T[0-9]{4}(\\.[0-9]{3})?$",
+            "type": "string"
+          },
+          "maxItems": 10,
+          "title": "Techniques",
+          "type": "array"
+        },
+        "category": {
+          "enum": [
+            "allow",
+            "warning",
+            "deny"
+          ],
+          "title": "Category",
+          "type": "string"
+        },
+        "reason": {
+          "maxLength": 400,
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "maxLength": 300,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source"
+        },
+        "sources": {
+          "items": {
+            "$ref": "#/$defs/SourceRef"
+          },
+          "maxItems": 8,
+          "title": "Sources",
+          "type": "array"
+        }
+      },
+      "required": [
+        "techniques",
+        "category",
+        "reason"
+      ],
+      "title": "ToolDefault",
+      "type": "object"
+    },
+    "Verb": {
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "enum": [
+            "allow",
+            "warning",
+            "deny"
+          ],
+          "title": "Category",
+          "type": "string"
+        },
+        "reason": {
+          "maxLength": 400,
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "category",
+        "reason"
+      ],
+      "title": "Verb",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "meta": {
+      "$ref": "#/$defs/Meta"
+    },
+    "engagement": {
+      "$ref": "#/$defs/Engagement"
+    },
+    "defaults": {
+      "$ref": "#/$defs/Defaults"
+    },
+    "attack_scope_policy": {
+      "$ref": "#/$defs/AttackScopePolicy"
+    },
+    "tools": {
+      "maxProperties": 100,
+      "patternProperties": {
+        "^[A-Za-z0-9_-]{1,32}$": {
+          "$ref": "#/$defs/Tool"
+        }
+      },
+      "title": "Tools",
+      "type": "object"
+    },
+    "technique_catalog": {
+      "patternProperties": {
+        "^T[0-9]{4}(\\.[0-9]{3})?$": {
+          "$ref": "#/$defs/TechniqueEntry"
+        }
+      },
+      "title": "Technique Catalog",
+      "type": "object"
+    },
+    "runtime": {
+      "$ref": "#/$defs/Runtime"
+    },
+    "explicit_deny_tools": {
+      "anyOf": [
+        {
+          "patternProperties": {
+            "^[a-z0-9_-]{1,32}$": {
+              "$ref": "#/$defs/ExplicitDeny"
+            }
+          },
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Explicit Deny Tools"
+    }
+  },
+  "required": [
+    "meta",
+    "engagement",
+    "defaults",
+    "attack_scope_policy",
+    "tools",
+    "technique_catalog",
+    "runtime"
+  ],
+  "title": "Scope Enforcer policy file (format v2, schema_version 1)",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}
