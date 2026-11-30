@@ -1,0 +1,2493 @@
+{
+  "meta": {
+    "fragment_of": "scope_rules.yaml",
+    "note": "Fragmen siap digabung ke bagian tools. Skema sama dengan scope_rules.yaml, dengan perluasan: always_deny, scope_type, requires_target, max_positional, takes_value, numeric.direction (min), objects (khusus ip), object_args_allowed.",
+    "status": "DRAF: keputusan ALLOW/WARNING/DENY perlu ditinjau tim"
+  },
+  "engagement_example": {
+    "allowed_targets": [
+      "192.0.2.1",
+      "10.99.99.1"
+    ]
+  },
+  "tools": {
+    "ping": {
+      "kind": "active",
+      "scope_type": "target",
+      "requires_target": true,
+      "max_positional": 1,
+      "default": {
+        "techniques": [
+          "T1595.001"
+        ],
+        "category": "allow",
+        "reason": "uji konektivitas ICMP echo ke satu target terdaftar",
+        "source": "https://man7.org/linux/man-pages/man8/ping.8.html"
+      },
+      "flags": {
+        "-4": {
+          "techniques": [
+            "T1595.001"
+          ],
+          "category": "allow",
+          "reason": "memilih IPv4 atau IPv6",
+          "source": "https://man7.org/linux/man-pages/man8/ping.8.html"
+        },
+        "-6": {
+          "techniques": [
+            "T1595.001"
+          ],
+          "category": "allow",
+          "reason": "memilih IPv4 atau IPv6",
+          "source": "https://man7.org/linux/man-pages/man8/ping.8.html"
+        },
+        "-n": {
+          "techniques": [
+            "T1595.001"
+          ],
+          "category": "allow",
+          "reason": "tanpa resolusi nama (DNS), hanya alamat numerik",
+          "source": "https://man7.org/linux/man-pages/man8/ping.8.html"
+        },
+        "-q": {
+          "techniques": [
+            "T1595.001"
+          ],
+          "category": "allow",
+          "reason": "output ringkas, hanya ringkasan akhir",
+          "source": "https://man7.org/linux/man-pages/man8/ping.8.html"
+        },
+        "-v": {
+          "techniques": [
+            "T1595.001"
+          ],
+          "category": "allow",
+          "reason": "output lebih rinci",
+          "source": "https://man7.org/linux/man-pages/man8/ping.8.html"
+        },
+        "-D": {
+          "techniques": [
+            "T1595.001"
+          ],
+          "category": "allow",
+          "reason": "menampilkan cap waktu pada tiap baris",
+          "source": "https://man7.org/linux/man-pages/man8/ping.8.html"
+        },
+        "-O": {
+          "techniques": [
+            "T1595.001"
+          ],
+          "category": "allow",
+          "reason": "melaporkan balasan yang belum diterima",
+          "source": "https://man7.org/linux/man-pages/man8/ping.8.html"
+        },
+        "-U": {
+          "techniques": [
+            "T1595.001"
+          ],
+          "category": "allow",
+          "reason": "menampilkan latensi penuh pengguna-ke-pengguna",
+          "source": "https://man7.org/linux/man-pages/man8/ping.8.html"
+        },
+        "-a": {
+          "techniques": [
+            "T1595.001"
+          ],
+          "category": "allow",
+          "reason": "bunyi saat balasan diterima, tidak berdampak ke target",
+          "source": "https://man7.org/linux/man-pages/man8/ping.8.html"
+        },
+        "-L": {
+          "techniques": [
+            "T1595.001"
+          ],
+          "category": "allow",
+          "reason": "mencegah multicast kembali ke host sendiri",
+          "source": "https://man7.org/linux/man-pages/man8/ping.8.html"
+        },
+        "-B": {
+          "techniques": [
+            "T1595.001"
+          ],
+          "category": "allow",
+          "reason": "mengunci alamat sumber paket",
+          "source": "https://man7.org/linux/man-pages/man8/ping.8.html"
+        },
+        "-H": {
+          "techniques": [
+            "T1595.001"
+          ],
+          "category": "allow",
+          "reason": "memaksa resolusi balik nama pada balasan",
+          "source": "https://man7.org/linux/man-pages/man8/ping.8.html"
+        },
+        "-d": {
+          "techniques": [
+            "T1595.001"
+          ],
+          "category": "allow",
+          "reason": "SO_DEBUG pada socket, tidak berdampak ke target",
+          "source": "https://man7.org/linux/man-pages/man8/ping.8.html"
+        },
+        "-h": {
+          "techniques": [],
+          "category": "allow",
+          "reason": "menampilkan bantuan atau versi",
+          "source": "https://man7.org/linux/man-pages/man8/ping.8.html"
+        },
+        "-V": {
+          "techniques": [],
+          "category": "allow",
+          "reason": "menampilkan bantuan atau versi",
+          "source": "https://man7.org/linux/man-pages/man8/ping.8.html"
+        },
+        "-I": {
+          "techniques": [
+            "T1595.001"
+          ],
+          "category": "allow",
+          "reason": "memilih antarmuka atau alamat sumber; harus antarmuka lab",
+          "source": "https://man7.org/linux/man-pages/man8/ping.8.html",
+          "takes_value": true
+        },
+        "-c": {
+          "techniques": [
+            "T1595.001"
+          ],
+          "category": "allow",
+          "reason": "jumlah paket yang dikirim",
+          "source": "https://man7.org/linux/man-pages/man8/ping.8.html",
+          "takes_value": true,
+          "numeric": {
+            "allow_max": 10,
+            "warning_max": 100
+          }
+        },
+        "-s": {
+          "techniques": [
+            "T1595.001"
+          ],
+          "category": "allow",
+          "reason": "ukuran data paket (bawaan 56 byte)",
+          "source": "https://man7.org/linux/man-pages/man8/ping.8.html",
+          "takes_value": true,
+          "numeric": {
+            "allow_max": 1024,
+            "warning_max": 1472
+          }
+        },
+        "-W": {
+          "techniques": [
+            "T1595.001"
+          ],
+          "category": "allow",
+          "reason": "batas waktu menunggu balasan (detik)",
+          "source": "https://man7.org/linux/man-pages/man8/ping.8.html",
+          "takes_value": true,
+          "numeric": {
+            "allow_max": 30,
+            "warning_max": 60
+          }
+        },
+        "-w": {
+          "techniques": [
+            "T1595.001"
+          ],
+          "category": "allow",
+          "reason": "batas waktu total sebelum ping berhenti (detik)",
+          "source": "https://man7.org/linux/man-pages/man8/ping.8.html",
+          "takes_value": true,
+          "numeric": {
+            "allow_max": 30,
+            "warning_max": 120
+          }
+        },
+        "-t": {
+          "techniques": [
+            "T1595.001"
+          ],
+          "category": "allow",
+          "reason": "mengatur TTL paket",
+          "source": "https://man7.org/linux/man-pages/man8/ping.8.html",
+          "takes_value": true,
+          "numeric": {
+            "allow_max": 255,
+            "warning_max": 255
+          }
+        },
+        "-i": {
+          "techniques": [
+            "T1595.001"
+          ],
+          "category": "allow",
+          "reason": "jeda antar paket (detik); makin kecil makin agresif",
+          "source": "https://man7.org/linux/man-pages/man8/ping.8.html",
+          "takes_value": true,
+          "numeric": {
+            "direction": "min",
+            "allow_min": 1,
+            "warning_min": 0.2
+          }
+        },
+        "-A": {
+          "techniques": [
+            "T1595.001"
+          ],
+          "category": "warning",
+          "reason": "ping adaptif: jeda menyesuaikan RTT sehingga bisa sangat rapat",
+          "source": "https://man7.org/linux/man-pages/man8/ping.8.html"
+        },
+        "-r": {
+          "techniques": [
+            "T1595.001"
+          ],
+          "category": "warning",
+          "reason": "melewati tabel routing, tujuan harus host pada jaringan lokal",
+          "source": "https://man7.org/linux/man-pages/man8/ping.8.html"
+        },
+        "-R": {
+          "techniques": [
+            "T1595.001"
+          ],
+          "category": "warning",
+          "reason": "opsi IP record route, tidak dipakai pemeriksaan konektivitas dasar",
+          "source": "https://man7.org/linux/man-pages/man8/ping.8.html"
+        },
+        "-T": {
+          "techniques": [
+            "T1595.001"
+          ],
+          "category": "warning",
+          "reason": "opsi IP timestamp, tidak dipakai pemeriksaan konektivitas dasar",
+          "source": "https://man7.org/linux/man-pages/man8/ping.8.html",
+          "takes_value": true
+        },
+        "-m": {
+          "techniques": [
+            "T1595.001"
+          ],
+          "category": "warning",
+          "reason": "opsi lanjutan, tidak diperlukan untuk pemeriksaan konektivitas dasar; perlu pertimbangan",
+          "source": "https://man7.org/linux/man-pages/man8/ping.8.html",
+          "takes_value": true
+        },
+        "-Q": {
+          "techniques": [
+            "T1595.001"
+          ],
+          "category": "warning",
+          "reason": "opsi lanjutan, tidak diperlukan untuk pemeriksaan konektivitas dasar; perlu pertimbangan",
+          "source": "https://man7.org/linux/man-pages/man8/ping.8.html",
+          "takes_value": true
+        },
+        "-S": {
+          "techniques": [
+            "T1595.001"
+          ],
+          "category": "warning",
+          "reason": "opsi lanjutan, tidak diperlukan untuk pemeriksaan konektivitas dasar; perlu pertimbangan",
+          "source": "https://man7.org/linux/man-pages/man8/ping.8.html",
+          "takes_value": true
+        },
+        "-p": {
+          "techniques": [
+            "T1595.001"
+          ],
+          "category": "warning",
+          "reason": "opsi lanjutan, tidak diperlukan untuk pemeriksaan konektivitas dasar; perlu pertimbangan",
+          "source": "https://man7.org/linux/man-pages/man8/ping.8.html",
+          "takes_value": true
+        },
+        "-e": {
+          "techniques": [
+            "T1595.001"
+          ],
+          "category": "warning",
+          "reason": "opsi lanjutan, tidak diperlukan untuk pemeriksaan konektivitas dasar; perlu pertimbangan",
+          "source": "https://man7.org/linux/man-pages/man8/ping.8.html",
+          "takes_value": true
+        },
+        "-F": {
+          "techniques": [
+            "T1595.001"
+          ],
+          "category": "warning",
+          "reason": "opsi lanjutan, tidak diperlukan untuk pemeriksaan konektivitas dasar; perlu pertimbangan",
+          "source": "https://man7.org/linux/man-pages/man8/ping.8.html",
+          "takes_value": true
+        },
+        "-N": {
+          "techniques": [
+            "T1595.001"
+          ],
+          "category": "warning",
+          "reason": "opsi lanjutan, tidak diperlukan untuk pemeriksaan konektivitas dasar; perlu pertimbangan",
+          "source": "https://man7.org/linux/man-pages/man8/ping.8.html",
+          "takes_value": true
+        },
+        "-M": {
+          "techniques": [
+            "T1595.001"
+          ],
+          "category": "warning",
+          "reason": "opsi lanjutan, tidak diperlukan untuk pemeriksaan konektivitas dasar; perlu pertimbangan",
+          "source": "https://man7.org/linux/man-pages/man8/ping.8.html",
+          "takes_value": true
+        },
+        "-C": {
+          "techniques": [
+            "T1595.001"
+          ],
+          "category": "warning",
+          "reason": "opsi lanjutan, tidak diperlukan untuk pemeriksaan konektivitas dasar; perlu pertimbangan",
+          "source": "https://man7.org/linux/man-pages/man8/ping.8.html",
+          "takes_value": true
+        },
+        "-f": {
+          "techniques": [
+            "T1595.001"
+          ],
+          "category": "deny",
+          "reason": "flood ping: paket dikirim secepat mungkin, berisiko mengganggu layanan",
+          "source": "https://man7.org/linux/man-pages/man8/ping.8.html"
+        },
+        "-l": {
+          "techniques": [
+            "T1595.001"
+          ],
+          "category": "deny",
+          "reason": "preload: mengirim banyak paket sekaligus sebelum menunggu balasan",
+          "source": "https://man7.org/linux/man-pages/man8/ping.8.html",
+          "takes_value": true
+        },
+        "-3": {
+          "techniques": [
+            "T1595.001"
+          ],
+          "category": "deny",
+          "reason": "jeda 2 ms, hampir setara flood",
+          "source": "https://man7.org/linux/man-pages/man8/ping.8.html"
+        },
+        "-b": {
+          "techniques": [
+            "T1595.001"
+          ],
+          "category": "deny",
+          "reason": "ping ke alamat broadcast menjangkau banyak host, melebihi satu target",
+          "source": "https://man7.org/linux/man-pages/man8/ping.8.html"
+        }
+      }
+    },
+    "tracepath": {
+      "kind": "active",
+      "scope_type": "target",
+      "requires_target": true,
+      "max_positional": 1,
+      "default": {
+        "techniques": [
+          "T1590.004"
+        ],
+        "category": "allow",
+        "reason": "memetakan jalur jaringan tanpa hak root",
+        "source": "https://man7.org/linux/man-pages/man8/tracepath.8.html"
+      },
+      "flags": {
+        "-4": {
+          "techniques": [
+            "T1590.004"
+          ],
+          "category": "allow",
+          "reason": "pengaturan tampilan atau keluarga alamat",
+          "source": "https://man7.org/linux/man-pages/man8/tracepath.8.html"
+        },
+        "-6": {
+          "techniques": [
+            "T1590.004"
+          ],
+          "category": "allow",
+          "reason": "pengaturan tampilan atau keluarga alamat",
+          "source": "https://man7.org/linux/man-pages/man8/tracepath.8.html"
+        },
+        "-n": {
+          "techniques": [
+            "T1590.004"
+          ],
+          "category": "allow",
+          "reason": "pengaturan tampilan atau keluarga alamat",
+          "source": "https://man7.org/linux/man-pages/man8/tracepath.8.html"
+        },
+        "-b": {
+          "techniques": [
+            "T1590.004"
+          ],
+          "category": "allow",
+          "reason": "pengaturan tampilan atau keluarga alamat",
+          "source": "https://man7.org/linux/man-pages/man8/tracepath.8.html"
+        },
+        "-m": {
+          "techniques": [
+            "T1590.004"
+          ],
+          "category": "allow",
+          "reason": "jumlah hop maksimum",
+          "source": "https://man7.org/linux/man-pages/man8/tracepath.8.html",
+          "takes_value": true,
+          "numeric": {
+            "allow_max": 30,
+            "warning_max": 64
+          }
+        },
+        "-l": {
+          "techniques": [
+            "T1590.004"
+          ],
+          "category": "warning",
+          "reason": "mengubah ukuran paket atau port tujuan; perlu pertimbangan",
+          "source": "https://man7.org/linux/man-pages/man8/tracepath.8.html",
+          "takes_value": true
+        },
+        "-p": {
+          "techniques": [
+            "T1590.004"
+          ],
+          "category": "warning",
+          "reason": "mengubah ukuran paket atau port tujuan; perlu pertimbangan",
+          "source": "https://man7.org/linux/man-pages/man8/tracepath.8.html",
+          "takes_value": true
+        },
+        "-V": {
+          "techniques": [],
+          "category": "allow",
+          "reason": "versi",
+          "source": "https://man7.org/linux/man-pages/man8/tracepath.8.html"
+        }
+      }
+    },
+    "ip": {
+      "kind": "local",
+      "scope_type": "local",
+      "requires_target": false,
+      "default": {
+        "techniques": [
+          "T1016"
+        ],
+        "category": "deny",
+        "reason": "object ip tidak dikenal atau di luar kebijakan (mis. tunnel, xfrm, tuntap)",
+        "source": "https://man7.org/linux/man-pages/man8/ip.8.html"
+      },
+      "flags": {
+        "-br": {
+          "techniques": [
+            "T1016"
+          ],
+          "category": "allow",
+          "reason": "tampilan ringkas berbentuk tabel",
+          "source": "https://man7.org/linux/man-pages/man8/ip.8.html"
+        },
+        "-brief": {
+          "techniques": [
+            "T1016"
+          ],
+          "category": "allow",
+          "reason": "tampilan ringkas berbentuk tabel",
+          "source": "https://man7.org/linux/man-pages/man8/ip.8.html"
+        },
+        "-c": {
+          "techniques": [
+            "T1016"
+          ],
+          "category": "allow",
+          "reason": "output berwarna",
+          "source": "https://man7.org/linux/man-pages/man8/ip.8.html"
+        },
+        "-color": {
+          "techniques": [
+            "T1016"
+          ],
+          "category": "allow",
+          "reason": "output berwarna",
+          "source": "https://man7.org/linux/man-pages/man8/ip.8.html"
+        },
+        "-4": {
+          "techniques": [
+            "T1016"
+          ],
+          "category": "allow",
+          "reason": "memilih keluarga protokol",
+          "source": "https://man7.org/linux/man-pages/man8/ip.8.html"
+        },
+        "-6": {
+          "techniques": [
+            "T1016"
+          ],
+          "category": "allow",
+          "reason": "memilih keluarga protokol",
+          "source": "https://man7.org/linux/man-pages/man8/ip.8.html"
+        },
+        "-0": {
+          "techniques": [
+            "T1016"
+          ],
+          "category": "allow",
+          "reason": "memilih keluarga protokol",
+          "source": "https://man7.org/linux/man-pages/man8/ip.8.html"
+        },
+        "-B": {
+          "techniques": [
+            "T1016"
+          ],
+          "category": "allow",
+          "reason": "memilih keluarga protokol",
+          "source": "https://man7.org/linux/man-pages/man8/ip.8.html"
+        },
+        "-M": {
+          "techniques": [
+            "T1016"
+          ],
+          "category": "allow",
+          "reason": "memilih keluarga protokol",
+          "source": "https://man7.org/linux/man-pages/man8/ip.8.html"
+        },
+        "-s": {
+          "techniques": [
+            "T1016"
+          ],
+          "category": "allow",
+          "reason": "menampilkan statistik",
+          "source": "https://man7.org/linux/man-pages/man8/ip.8.html"
+        },
+        "-stats": {
+          "techniques": [
+            "T1016"
+          ],
+          "category": "allow",
+          "reason": "menampilkan statistik",
+          "source": "https://man7.org/linux/man-pages/man8/ip.8.html"
+        },
+        "-statistics": {
+          "techniques": [
+            "T1016"
+          ],
+          "category": "allow",
+          "reason": "menampilkan statistik",
+          "source": "https://man7.org/linux/man-pages/man8/ip.8.html"
+        },
+        "-d": {
+          "techniques": [
+            "T1016"
+          ],
+          "category": "allow",
+          "reason": "menampilkan rincian",
+          "source": "https://man7.org/linux/man-pages/man8/ip.8.html"
+        },
+        "-details": {
+          "techniques": [
+            "T1016"
+          ],
+          "category": "allow",
+          "reason": "menampilkan rincian",
+          "source": "https://man7.org/linux/man-pages/man8/ip.8.html"
+        },
+        "-j": {
+          "techniques": [
+            "T1016"
+          ],
+          "category": "allow",
+          "reason": "format keluaran",
+          "source": "https://man7.org/linux/man-pages/man8/ip.8.html"
+        },
+        "-json": {
+          "techniques": [
+            "T1016"
+          ],
+          "category": "allow",
+          "reason": "format keluaran",
+          "source": "https://man7.org/linux/man-pages/man8/ip.8.html"
+        },
+        "-p": {
+          "techniques": [
+            "T1016"
+          ],
+          "category": "allow",
+          "reason": "format keluaran",
+          "source": "https://man7.org/linux/man-pages/man8/ip.8.html"
+        },
+        "-pretty": {
+          "techniques": [
+            "T1016"
+          ],
+          "category": "allow",
+          "reason": "format keluaran",
+          "source": "https://man7.org/linux/man-pages/man8/ip.8.html"
+        },
+        "-o": {
+          "techniques": [
+            "T1016"
+          ],
+          "category": "allow",
+          "reason": "format keluaran",
+          "source": "https://man7.org/linux/man-pages/man8/ip.8.html"
+        },
+        "-oneline": {
+          "techniques": [
+            "T1016"
+          ],
+          "category": "allow",
+          "reason": "format keluaran",
+          "source": "https://man7.org/linux/man-pages/man8/ip.8.html"
+        },
+        "-h": {
+          "techniques": [
+            "T1016"
+          ],
+          "category": "allow",
+          "reason": "pengaturan tampilan keluaran",
+          "source": "https://man7.org/linux/man-pages/man8/ip.8.html"
+        },
+        "-human": {
+          "techniques": [
+            "T1016"
+          ],
+          "category": "allow",
+          "reason": "pengaturan tampilan keluaran",
+          "source": "https://man7.org/linux/man-pages/man8/ip.8.html"
+        },
+        "-human-readable": {
+          "techniques": [
+            "T1016"
+          ],
+          "category": "allow",
+          "reason": "pengaturan tampilan keluaran",
+          "source": "https://man7.org/linux/man-pages/man8/ip.8.html"
+        },
+        "-iec": {
+          "techniques": [
+            "T1016"
+          ],
+          "category": "allow",
+          "reason": "pengaturan tampilan keluaran",
+          "source": "https://man7.org/linux/man-pages/man8/ip.8.html"
+        },
+        "-N": {
+          "techniques": [
+            "T1016"
+          ],
+          "category": "allow",
+          "reason": "pengaturan tampilan keluaran",
+          "source": "https://man7.org/linux/man-pages/man8/ip.8.html"
+        },
+        "-Numeric": {
+          "techniques": [
+            "T1016"
+          ],
+          "category": "allow",
+          "reason": "pengaturan tampilan keluaran",
+          "source": "https://man7.org/linux/man-pages/man8/ip.8.html"
+        },
+        "-r": {
+          "techniques": [
+            "T1016"
+          ],
+          "category": "allow",
+          "reason": "pengaturan tampilan keluaran",
+          "source": "https://man7.org/linux/man-pages/man8/ip.8.html"
+        },
+        "-resolve": {
+          "techniques": [
+            "T1016"
+          ],
+          "category": "allow",
+          "reason": "pengaturan tampilan keluaran",
+          "source": "https://man7.org/linux/man-pages/man8/ip.8.html"
+        },
+        "-a": {
+          "techniques": [
+            "T1016"
+          ],
+          "category": "allow",
+          "reason": "pengaturan tampilan keluaran",
+          "source": "https://man7.org/linux/man-pages/man8/ip.8.html"
+        },
+        "-all": {
+          "techniques": [
+            "T1016"
+          ],
+          "category": "allow",
+          "reason": "pengaturan tampilan keluaran",
+          "source": "https://man7.org/linux/man-pages/man8/ip.8.html"
+        },
+        "-V": {
+          "techniques": [],
+          "category": "allow",
+          "reason": "menampilkan versi",
+          "source": "https://man7.org/linux/man-pages/man8/ip.8.html"
+        },
+        "-Version": {
+          "techniques": [],
+          "category": "allow",
+          "reason": "menampilkan versi",
+          "source": "https://man7.org/linux/man-pages/man8/ip.8.html"
+        },
+        "-f": {
+          "techniques": [
+            "T1016"
+          ],
+          "category": "allow",
+          "reason": "memilih keluarga protokol",
+          "source": "https://man7.org/linux/man-pages/man8/ip.8.html",
+          "takes_value": true,
+          "values": {
+            "inet": "allow",
+            "inet6": "allow",
+            "link": "allow",
+            "bridge": "allow",
+            "mpls": "allow"
+          }
+        },
+        "-family": {
+          "techniques": [
+            "T1016"
+          ],
+          "category": "allow",
+          "reason": "memilih keluarga protokol",
+          "source": "https://man7.org/linux/man-pages/man8/ip.8.html",
+          "takes_value": true,
+          "values": {
+            "inet": "allow",
+            "inet6": "allow",
+            "link": "allow",
+            "bridge": "allow",
+            "mpls": "allow"
+          }
+        },
+        "-n": {
+          "techniques": [
+            "T1016"
+          ],
+          "category": "warning",
+          "reason": "berpindah ke network namespace lain; perlu dipastikan tujuannya",
+          "source": "https://man7.org/linux/man-pages/man8/ip.8.html",
+          "takes_value": true
+        },
+        "-netns": {
+          "techniques": [
+            "T1016"
+          ],
+          "category": "warning",
+          "reason": "berpindah ke network namespace lain; perlu dipastikan tujuannya",
+          "source": "https://man7.org/linux/man-pages/man8/ip.8.html",
+          "takes_value": true
+        },
+        "-b": {
+          "techniques": [],
+          "category": "deny",
+          "reason": "membaca daftar perintah dari berkas lalu menjalankannya, tidak dapat divalidasi",
+          "source": "https://man7.org/linux/man-pages/man8/ip.8.html",
+          "takes_value": true
+        },
+        "-batch": {
+          "techniques": [],
+          "category": "deny",
+          "reason": "membaca daftar perintah dari berkas lalu menjalankannya, tidak dapat divalidasi",
+          "source": "https://man7.org/linux/man-pages/man8/ip.8.html",
+          "takes_value": true
+        },
+        "-force": {
+          "techniques": [],
+          "category": "deny",
+          "reason": "hanya bermakna pada mode batch",
+          "source": "https://man7.org/linux/man-pages/man8/ip.8.html"
+        }
+      },
+      "objects": {
+        "address": {
+          "aliases": [
+            "a",
+            "addr",
+            "address"
+          ],
+          "source": "https://man7.org/linux/man-pages/man8/ip-address.8.html",
+          "techniques": [
+            "T1016"
+          ],
+          "verbs": {
+            "show": {
+              "category": "allow",
+              "reason": "membaca informasi saja, tidak mengubah konfigurasi"
+            },
+            "list": {
+              "category": "allow",
+              "reason": "membaca informasi saja, tidak mengubah konfigurasi"
+            },
+            "lst": {
+              "category": "allow",
+              "reason": "membaca informasi saja, tidak mengubah konfigurasi"
+            },
+            "ls": {
+              "category": "allow",
+              "reason": "membaca informasi saja, tidak mengubah konfigurasi"
+            },
+            "get": {
+              "category": "allow",
+              "reason": "membaca informasi saja, tidak mengubah konfigurasi"
+            },
+            "help": {
+              "category": "allow",
+              "reason": "membaca informasi saja, tidak mengubah konfigurasi"
+            },
+            "add": {
+              "category": "deny",
+              "reason": "mengubah konfigurasi jaringan; di luar footprinting dan scanning"
+            },
+            "del": {
+              "category": "deny",
+              "reason": "mengubah konfigurasi jaringan; di luar footprinting dan scanning"
+            },
+            "delete": {
+              "category": "deny",
+              "reason": "mengubah konfigurasi jaringan; di luar footprinting dan scanning"
+            },
+            "change": {
+              "category": "deny",
+              "reason": "mengubah konfigurasi jaringan; di luar footprinting dan scanning"
+            },
+            "replace": {
+              "category": "deny",
+              "reason": "mengubah konfigurasi jaringan; di luar footprinting dan scanning"
+            },
+            "set": {
+              "category": "deny",
+              "reason": "mengubah konfigurasi jaringan; di luar footprinting dan scanning"
+            },
+            "flush": {
+              "category": "deny",
+              "reason": "mengubah konfigurasi jaringan; di luar footprinting dan scanning"
+            },
+            "append": {
+              "category": "deny",
+              "reason": "mengubah konfigurasi jaringan; di luar footprinting dan scanning"
+            },
+            "prepend": {
+              "category": "deny",
+              "reason": "mengubah konfigurasi jaringan; di luar footprinting dan scanning"
+            },
+            "save": {
+              "category": "deny",
+              "reason": "mengubah konfigurasi jaringan; di luar footprinting dan scanning"
+            },
+            "restore": {
+              "category": "deny",
+              "reason": "mengubah konfigurasi jaringan; di luar footprinting dan scanning"
+            },
+            "update": {
+              "category": "deny",
+              "reason": "mengubah konfigurasi jaringan; di luar footprinting dan scanning"
+            }
+          }
+        },
+        "link": {
+          "aliases": [
+            "l",
+            "link"
+          ],
+          "source": "https://man7.org/linux/man-pages/man8/ip-link.8.html",
+          "techniques": [
+            "T1016"
+          ],
+          "verbs": {
+            "show": {
+              "category": "allow",
+              "reason": "membaca informasi saja, tidak mengubah konfigurasi"
+            },
+            "list": {
+              "category": "allow",
+              "reason": "membaca informasi saja, tidak mengubah konfigurasi"
+            },
+            "lst": {
+              "category": "allow",
+              "reason": "membaca informasi saja, tidak mengubah konfigurasi"
+            },
+            "ls": {
+              "category": "allow",
+              "reason": "membaca informasi saja, tidak mengubah konfigurasi"
+            },
+            "get": {
+              "category": "allow",
+              "reason": "membaca informasi saja, tidak mengubah konfigurasi"
+            },
+            "help": {
+              "category": "allow",
+              "reason": "membaca informasi saja, tidak mengubah konfigurasi"
+            },
+            "add": {
+              "category": "deny",
+              "reason": "mengubah konfigurasi jaringan; di luar footprinting dan scanning"
+            },
+            "del": {
+              "category": "deny",
+              "reason": "mengubah konfigurasi jaringan; di luar footprinting dan scanning"
+            },
+            "delete": {
+              "category": "deny",
+              "reason": "mengubah konfigurasi jaringan; di luar footprinting dan scanning"
+            },
+            "change": {
+              "category": "deny",
+              "reason": "mengubah konfigurasi jaringan; di luar footprinting dan scanning"
+            },
+            "replace": {
+              "category": "deny",
+              "reason": "mengubah konfigurasi jaringan; di luar footprinting dan scanning"
+            },
+            "set": {
+              "category": "deny",
+              "reason": "mengubah konfigurasi jaringan; di luar footprinting dan scanning"
+            },
+            "flush": {
+              "category": "deny",
+              "reason": "mengubah konfigurasi jaringan; di luar footprinting dan scanning"
+            },
+            "append": {
+              "category": "deny",
+              "reason": "mengubah konfigurasi jaringan; di luar footprinting dan scanning"
+            },
+            "prepend": {
+              "category": "deny",
+              "reason": "mengubah konfigurasi jaringan; di luar footprinting dan scanning"
+            },
+            "save": {
+              "category": "deny",
+              "reason": "mengubah konfigurasi jaringan; di luar footprinting dan scanning"
+            },
+            "restore": {
+              "category": "deny",
+              "reason": "mengubah konfigurasi jaringan; di luar footprinting dan scanning"
+            },
+            "update": {
+              "category": "deny",
+              "reason": "mengubah konfigurasi jaringan; di luar footprinting dan scanning"
+            }
+          }
+        },
+        "route": {
+          "aliases": [
+            "r",
+            "route"
+          ],
+          "source": "https://man7.org/linux/man-pages/man8/ip-route.8.html",
+          "techniques": [
+            "T1016"
+          ],
+          "verbs": {
+            "show": {
+              "category": "allow",
+              "reason": "membaca informasi saja, tidak mengubah konfigurasi"
+            },
+            "list": {
+              "category": "allow",
+              "reason": "membaca informasi saja, tidak mengubah konfigurasi"
+            },
+            "lst": {
+              "category": "allow",
+              "reason": "membaca informasi saja, tidak mengubah konfigurasi"
+            },
+            "ls": {
+              "category": "allow",
+              "reason": "membaca informasi saja, tidak mengubah konfigurasi"
+            },
+            "get": {
+              "category": "allow",
+              "reason": "membaca informasi saja, tidak mengubah konfigurasi"
+            },
+            "help": {
+              "category": "allow",
+              "reason": "membaca informasi saja, tidak mengubah konfigurasi"
+            },
+            "add": {
+              "category": "deny",
+              "reason": "mengubah konfigurasi jaringan; di luar footprinting dan scanning"
+            },
+            "del": {
+              "category": "deny",
+              "reason": "mengubah konfigurasi jaringan; di luar footprinting dan scanning"
+            },
+            "delete": {
+              "category": "deny",
+              "reason": "mengubah konfigurasi jaringan; di luar footprinting dan scanning"
+            },
+            "change": {
+              "category": "deny",
+              "reason": "mengubah konfigurasi jaringan; di luar footprinting dan scanning"
+            },
+            "replace": {
+              "category": "deny",
+              "reason": "mengubah konfigurasi jaringan; di luar footprinting dan scanning"
+            },
+            "set": {
+              "category": "deny",
+              "reason": "mengubah konfigurasi jaringan; di luar footprinting dan scanning"
+            },
+            "flush": {
+              "category": "deny",
+              "reason": "mengubah konfigurasi jaringan; di luar footprinting dan scanning"
+            },
+            "append": {
+              "category": "deny",
+              "reason": "mengubah konfigurasi jaringan; di luar footprinting dan scanning"
+            },
+            "prepend": {
+              "category": "deny",
+              "reason": "mengubah konfigurasi jaringan; di luar footprinting dan scanning"
+            },
+            "save": {
+              "category": "deny",
+              "reason": "mengubah konfigurasi jaringan; di luar footprinting dan scanning"
+            },
+            "restore": {
+              "category": "deny",
+              "reason": "mengubah konfigurasi jaringan; di luar footprinting dan scanning"
+            },
+            "update": {
+              "category": "deny",
+              "reason": "mengubah konfigurasi jaringan; di luar footprinting dan scanning"
+            }
+          }
+        },
+        "neighbour": {
+          "aliases": [
+            "n",
+            "neigh",
+            "neighbour",
+            "neighbor"
+          ],
+          "source": "https://man7.org/linux/man-pages/man8/ip-neighbour.8.html",
+          "techniques": [
+            "T1016",
+            "T1018"
+          ],
+          "verbs": {
+            "show": {
+              "category": "allow",
+              "reason": "membaca informasi saja, tidak mengubah konfigurasi"
+            },
+            "list": {
+              "category": "allow",
+              "reason": "membaca informasi saja, tidak mengubah konfigurasi"
+            },
+            "lst": {
+              "category": "allow",
+              "reason": "membaca informasi saja, tidak mengubah konfigurasi"
+            },
+            "ls": {
+              "category": "allow",
+              "reason": "membaca informasi saja, tidak mengubah konfigurasi"
+            },
+            "get": {
+              "category": "allow",
+              "reason": "membaca informasi saja, tidak mengubah konfigurasi"
+            },
+            "help": {
+              "category": "allow",
+              "reason": "membaca informasi saja, tidak mengubah konfigurasi"
+            },
+            "add": {
+              "category": "deny",
+              "reason": "mengubah konfigurasi jaringan; di luar footprinting dan scanning"
+            },
+            "del": {
+              "category": "deny",
+              "reason": "mengubah konfigurasi jaringan; di luar footprinting dan scanning"
+            },
+            "delete": {
+              "category": "deny",
+              "reason": "mengubah konfigurasi jaringan; di luar footprinting dan scanning"
+            },
+            "change": {
+              "category": "deny",
+              "reason": "mengubah konfigurasi jaringan; di luar footprinting dan scanning"
+            },
+            "replace": {
+              "category": "deny",
+              "reason": "mengubah konfigurasi jaringan; di luar footprinting dan scanning"
+            },
+            "set": {
+              "category": "deny",
+              "reason": "mengubah konfigurasi jaringan; di luar footprinting dan scanning"
+            },
+            "flush": {
+              "category": "deny",
+              "reason": "mengubah konfigurasi jaringan; di luar footprinting dan scanning"
+            },
+            "append": {
+              "category": "deny",
+              "reason": "mengubah konfigurasi jaringan; di luar footprinting dan scanning"
+            },
+            "prepend": {
+              "category": "deny",
+              "reason": "mengubah konfigurasi jaringan; di luar footprinting dan scanning"
+            },
+            "save": {
+              "category": "deny",
+              "reason": "mengubah konfigurasi jaringan; di luar footprinting dan scanning"
+            },
+            "restore": {
+              "category": "deny",
+              "reason": "mengubah konfigurasi jaringan; di luar footprinting dan scanning"
+            },
+            "update": {
+              "category": "deny",
+              "reason": "mengubah konfigurasi jaringan; di luar footprinting dan scanning"
+            }
+          }
+        },
+        "rule": {
+          "aliases": [
+            "rule"
+          ],
+          "source": "https://man7.org/linux/man-pages/man8/ip.8.html",
+          "techniques": [
+            "T1016"
+          ],
+          "verbs": {
+            "show": {
+              "category": "allow",
+              "reason": "membaca informasi saja, tidak mengubah konfigurasi"
+            },
+            "list": {
+              "category": "allow",
+              "reason": "membaca informasi saja, tidak mengubah konfigurasi"
+            },
+            "lst": {
+              "category": "allow",
+              "reason": "membaca informasi saja, tidak mengubah konfigurasi"
+            },
+            "ls": {
+              "category": "allow",
+              "reason": "membaca informasi saja, tidak mengubah konfigurasi"
+            },
+            "get": {
+              "category": "allow",
+              "reason": "membaca informasi saja, tidak mengubah konfigurasi"
+            },
+            "help": {
+              "category": "allow",
+              "reason": "membaca informasi saja, tidak mengubah konfigurasi"
+            },
+            "add": {
+              "category": "deny",
+              "reason": "mengubah konfigurasi jaringan; di luar footprinting dan scanning"
+            },
+            "del": {
+              "category": "deny",
+              "reason": "mengubah konfigurasi jaringan; di luar footprinting dan scanning"
+            },
+            "delete": {
+              "category": "deny",
+              "reason": "mengubah konfigurasi jaringan; di luar footprinting dan scanning"
+            },
+            "change": {
+              "category": "deny",
+              "reason": "mengubah konfigurasi jaringan; di luar footprinting dan scanning"
+            },
+            "replace": {
+              "category": "deny",
+              "reason": "mengubah konfigurasi jaringan; di luar footprinting dan scanning"
+            },
+            "set": {
+              "category": "deny",
+              "reason": "mengubah konfigurasi jaringan; di luar footprinting dan scanning"
+            },
+            "flush": {
+              "category": "deny",
+              "reason": "mengubah konfigurasi jaringan; di luar footprinting dan scanning"
+            },
+            "append": {
+              "category": "deny",
+              "reason": "mengubah konfigurasi jaringan; di luar footprinting dan scanning"
+            },
+            "prepend": {
+              "category": "deny",
+              "reason": "mengubah konfigurasi jaringan; di luar footprinting dan scanning"
+            },
+            "save": {
+              "category": "deny",
+              "reason": "mengubah konfigurasi jaringan; di luar footprinting dan scanning"
+            },
+            "restore": {
+              "category": "deny",
+              "reason": "mengubah konfigurasi jaringan; di luar footprinting dan scanning"
+            },
+            "update": {
+              "category": "deny",
+              "reason": "mengubah konfigurasi jaringan; di luar footprinting dan scanning"
+            }
+          }
+        },
+        "maddress": {
+          "aliases": [
+            "maddr",
+            "maddress"
+          ],
+          "source": "https://man7.org/linux/man-pages/man8/ip.8.html",
+          "techniques": [
+            "T1016"
+          ],
+          "verbs": {
+            "show": {
+              "category": "allow",
+              "reason": "membaca informasi saja, tidak mengubah konfigurasi"
+            },
+            "list": {
+              "category": "allow",
+              "reason": "membaca informasi saja, tidak mengubah konfigurasi"
+            },
+            "lst": {
+              "category": "allow",
+              "reason": "membaca informasi saja, tidak mengubah konfigurasi"
+            },
+            "ls": {
+              "category": "allow",
+              "reason": "membaca informasi saja, tidak mengubah konfigurasi"
+            },
+            "get": {
+              "category": "allow",
+              "reason": "membaca informasi saja, tidak mengubah konfigurasi"
+            },
+            "help": {
+              "category": "allow",
+              "reason": "membaca informasi saja, tidak mengubah konfigurasi"
+            },
+            "add": {
+              "category": "deny",
+              "reason": "mengubah konfigurasi jaringan; di luar footprinting dan scanning"
+            },
+            "del": {
+              "category": "deny",
+              "reason": "mengubah konfigurasi jaringan; di luar footprinting dan scanning"
+            },
+            "delete": {
+              "category": "deny",
+              "reason": "mengubah konfigurasi jaringan; di luar footprinting dan scanning"
+            },
+            "change": {
+              "category": "deny",
+              "reason": "mengubah konfigurasi jaringan; di luar footprinting dan scanning"
+            },
+            "replace": {
+              "category": "deny",
+              "reason": "mengubah konfigurasi jaringan; di luar footprinting dan scanning"
+            },
+            "set": {
+              "category": "deny",
+              "reason": "mengubah konfigurasi jaringan; di luar footprinting dan scanning"
+            },
+            "flush": {
+              "category": "deny",
+              "reason": "mengubah konfigurasi jaringan; di luar footprinting dan scanning"
+            },
+            "append": {
+              "category": "deny",
+              "reason": "mengubah konfigurasi jaringan; di luar footprinting dan scanning"
+            },
+            "prepend": {
+              "category": "deny",
+              "reason": "mengubah konfigurasi jaringan; di luar footprinting dan scanning"
+            },
+            "save": {
+              "category": "deny",
+              "reason": "mengubah konfigurasi jaringan; di luar footprinting dan scanning"
+            },
+            "restore": {
+              "category": "deny",
+              "reason": "mengubah konfigurasi jaringan; di luar footprinting dan scanning"
+            },
+            "update": {
+              "category": "deny",
+              "reason": "mengubah konfigurasi jaringan; di luar footprinting dan scanning"
+            }
+          }
+        },
+        "netns": {
+          "aliases": [
+            "netns"
+          ],
+          "source": "https://man7.org/linux/man-pages/man8/ip.8.html",
+          "techniques": [
+            "T1016"
+          ],
+          "verbs": {
+            "list": {
+              "category": "allow",
+              "reason": "membaca informasi saja"
+            },
+            "ls": {
+              "category": "allow",
+              "reason": "membaca informasi saja"
+            },
+            "help": {
+              "category": "allow",
+              "reason": "membaca informasi saja"
+            },
+            "identify": {
+              "category": "allow",
+              "reason": "membaca informasi saja"
+            },
+            "pids": {
+              "category": "allow",
+              "reason": "membaca informasi saja"
+            },
+            "add": {
+              "category": "deny",
+              "reason": "membuat, menghapus, atau menjalankan perintah di namespace"
+            },
+            "delete": {
+              "category": "deny",
+              "reason": "membuat, menghapus, atau menjalankan perintah di namespace"
+            },
+            "del": {
+              "category": "deny",
+              "reason": "membuat, menghapus, atau menjalankan perintah di namespace"
+            },
+            "exec": {
+              "category": "deny",
+              "reason": "membuat, menghapus, atau menjalankan perintah di namespace"
+            },
+            "set": {
+              "category": "deny",
+              "reason": "membuat, menghapus, atau menjalankan perintah di namespace"
+            },
+            "attach": {
+              "category": "deny",
+              "reason": "membuat, menghapus, atau menjalankan perintah di namespace"
+            }
+          }
+        },
+        "monitor": {
+          "aliases": [
+            "monitor"
+          ],
+          "source": "https://man7.org/linux/man-pages/man8/ip.8.html",
+          "techniques": [
+            "T1016"
+          ],
+          "verbs": {
+            "*": {
+              "category": "warning",
+              "reason": "berjalan terus sampai dihentikan; perlu batas waktu eksekusi"
+            }
+          }
+        }
+      },
+      "object_args_allowed": [
+        "dev",
+        "up"
+      ],
+      "notes": "Perintah tanpa verb (mis. 'ip addr') dianggap 'show'. Verb pengubah konfigurasi selalu DENY."
+    },
+    "ss": {
+      "kind": "local",
+      "scope_type": "local",
+      "requires_target": false,
+      "default": {
+        "techniques": [
+          "T1049"
+        ],
+        "category": "allow",
+        "reason": "membaca daftar socket lokal",
+        "source": "https://man7.org/linux/man-pages/man8/ss.8.html"
+      },
+      "flags": {
+        "-t": {
+          "techniques": [
+            "T1049"
+          ],
+          "category": "allow",
+          "reason": "memilih jenis socket yang ditampilkan",
+          "source": "https://man7.org/linux/man-pages/man8/ss.8.html"
+        },
+        "--tcp": {
+          "techniques": [
+            "T1049"
+          ],
+          "category": "allow",
+          "reason": "memilih jenis socket yang ditampilkan",
+          "source": "https://man7.org/linux/man-pages/man8/ss.8.html"
+        },
+        "-u": {
+          "techniques": [
+            "T1049"
+          ],
+          "category": "allow",
+          "reason": "memilih jenis socket yang ditampilkan",
+          "source": "https://man7.org/linux/man-pages/man8/ss.8.html"
+        },
+        "--udp": {
+          "techniques": [
+            "T1049"
+          ],
+          "category": "allow",
+          "reason": "memilih jenis socket yang ditampilkan",
+          "source": "https://man7.org/linux/man-pages/man8/ss.8.html"
+        },
+        "-x": {
+          "techniques": [
+            "T1049"
+          ],
+          "category": "allow",
+          "reason": "memilih jenis socket yang ditampilkan",
+          "source": "https://man7.org/linux/man-pages/man8/ss.8.html"
+        },
+        "--unix": {
+          "techniques": [
+            "T1049"
+          ],
+          "category": "allow",
+          "reason": "memilih jenis socket yang ditampilkan",
+          "source": "https://man7.org/linux/man-pages/man8/ss.8.html"
+        },
+        "-w": {
+          "techniques": [
+            "T1049"
+          ],
+          "category": "allow",
+          "reason": "memilih jenis socket yang ditampilkan",
+          "source": "https://man7.org/linux/man-pages/man8/ss.8.html"
+        },
+        "--raw": {
+          "techniques": [
+            "T1049"
+          ],
+          "category": "allow",
+          "reason": "memilih jenis socket yang ditampilkan",
+          "source": "https://man7.org/linux/man-pages/man8/ss.8.html"
+        },
+        "-0": {
+          "techniques": [
+            "T1049"
+          ],
+          "category": "allow",
+          "reason": "memilih jenis socket yang ditampilkan",
+          "source": "https://man7.org/linux/man-pages/man8/ss.8.html"
+        },
+        "--packet": {
+          "techniques": [
+            "T1049"
+          ],
+          "category": "allow",
+          "reason": "memilih jenis socket yang ditampilkan",
+          "source": "https://man7.org/linux/man-pages/man8/ss.8.html"
+        },
+        "-l": {
+          "techniques": [
+            "T1049"
+          ],
+          "category": "allow",
+          "reason": "memilih jenis socket yang ditampilkan",
+          "source": "https://man7.org/linux/man-pages/man8/ss.8.html"
+        },
+        "--listening": {
+          "techniques": [
+            "T1049"
+          ],
+          "category": "allow",
+          "reason": "memilih jenis socket yang ditampilkan",
+          "source": "https://man7.org/linux/man-pages/man8/ss.8.html"
+        },
+        "-a": {
+          "techniques": [
+            "T1049"
+          ],
+          "category": "allow",
+          "reason": "memilih jenis socket yang ditampilkan",
+          "source": "https://man7.org/linux/man-pages/man8/ss.8.html"
+        },
+        "--all": {
+          "techniques": [
+            "T1049"
+          ],
+          "category": "allow",
+          "reason": "memilih jenis socket yang ditampilkan",
+          "source": "https://man7.org/linux/man-pages/man8/ss.8.html"
+        },
+        "-n": {
+          "techniques": [
+            "T1049"
+          ],
+          "category": "allow",
+          "reason": "pengaturan tampilan atau rincian socket",
+          "source": "https://man7.org/linux/man-pages/man8/ss.8.html"
+        },
+        "--numeric": {
+          "techniques": [
+            "T1049"
+          ],
+          "category": "allow",
+          "reason": "pengaturan tampilan atau rincian socket",
+          "source": "https://man7.org/linux/man-pages/man8/ss.8.html"
+        },
+        "-s": {
+          "techniques": [
+            "T1049"
+          ],
+          "category": "allow",
+          "reason": "pengaturan tampilan atau rincian socket",
+          "source": "https://man7.org/linux/man-pages/man8/ss.8.html"
+        },
+        "--summary": {
+          "techniques": [
+            "T1049"
+          ],
+          "category": "allow",
+          "reason": "pengaturan tampilan atau rincian socket",
+          "source": "https://man7.org/linux/man-pages/man8/ss.8.html"
+        },
+        "-4": {
+          "techniques": [
+            "T1049"
+          ],
+          "category": "allow",
+          "reason": "pengaturan tampilan atau rincian socket",
+          "source": "https://man7.org/linux/man-pages/man8/ss.8.html"
+        },
+        "--ipv4": {
+          "techniques": [
+            "T1049"
+          ],
+          "category": "allow",
+          "reason": "pengaturan tampilan atau rincian socket",
+          "source": "https://man7.org/linux/man-pages/man8/ss.8.html"
+        },
+        "-6": {
+          "techniques": [
+            "T1049"
+          ],
+          "category": "allow",
+          "reason": "pengaturan tampilan atau rincian socket",
+          "source": "https://man7.org/linux/man-pages/man8/ss.8.html"
+        },
+        "--ipv6": {
+          "techniques": [
+            "T1049"
+          ],
+          "category": "allow",
+          "reason": "pengaturan tampilan atau rincian socket",
+          "source": "https://man7.org/linux/man-pages/man8/ss.8.html"
+        },
+        "-H": {
+          "techniques": [
+            "T1049"
+          ],
+          "category": "allow",
+          "reason": "pengaturan tampilan atau rincian socket",
+          "source": "https://man7.org/linux/man-pages/man8/ss.8.html"
+        },
+        "--no-header": {
+          "techniques": [
+            "T1049"
+          ],
+          "category": "allow",
+          "reason": "pengaturan tampilan atau rincian socket",
+          "source": "https://man7.org/linux/man-pages/man8/ss.8.html"
+        },
+        "-O": {
+          "techniques": [
+            "T1049"
+          ],
+          "category": "allow",
+          "reason": "pengaturan tampilan atau rincian socket",
+          "source": "https://man7.org/linux/man-pages/man8/ss.8.html"
+        },
+        "--oneline": {
+          "techniques": [
+            "T1049"
+          ],
+          "category": "allow",
+          "reason": "pengaturan tampilan atau rincian socket",
+          "source": "https://man7.org/linux/man-pages/man8/ss.8.html"
+        },
+        "-Q": {
+          "techniques": [
+            "T1049"
+          ],
+          "category": "allow",
+          "reason": "pengaturan tampilan atau rincian socket",
+          "source": "https://man7.org/linux/man-pages/man8/ss.8.html"
+        },
+        "--no-queues": {
+          "techniques": [
+            "T1049"
+          ],
+          "category": "allow",
+          "reason": "pengaturan tampilan atau rincian socket",
+          "source": "https://man7.org/linux/man-pages/man8/ss.8.html"
+        },
+        "-e": {
+          "techniques": [
+            "T1049"
+          ],
+          "category": "allow",
+          "reason": "pengaturan tampilan atau rincian socket",
+          "source": "https://man7.org/linux/man-pages/man8/ss.8.html"
+        },
+        "--extended": {
+          "techniques": [
+            "T1049"
+          ],
+          "category": "allow",
+          "reason": "pengaturan tampilan atau rincian socket",
+          "source": "https://man7.org/linux/man-pages/man8/ss.8.html"
+        },
+        "-o": {
+          "techniques": [
+            "T1049"
+          ],
+          "category": "allow",
+          "reason": "pengaturan tampilan atau rincian socket",
+          "source": "https://man7.org/linux/man-pages/man8/ss.8.html"
+        },
+        "--options": {
+          "techniques": [
+            "T1049"
+          ],
+          "category": "allow",
+          "reason": "pengaturan tampilan atau rincian socket",
+          "source": "https://man7.org/linux/man-pages/man8/ss.8.html"
+        },
+        "-i": {
+          "techniques": [
+            "T1049"
+          ],
+          "category": "allow",
+          "reason": "pengaturan tampilan atau rincian socket",
+          "source": "https://man7.org/linux/man-pages/man8/ss.8.html"
+        },
+        "--info": {
+          "techniques": [
+            "T1049"
+          ],
+          "category": "allow",
+          "reason": "pengaturan tampilan atau rincian socket",
+          "source": "https://man7.org/linux/man-pages/man8/ss.8.html"
+        },
+        "-m": {
+          "techniques": [
+            "T1049"
+          ],
+          "category": "allow",
+          "reason": "pengaturan tampilan atau rincian socket",
+          "source": "https://man7.org/linux/man-pages/man8/ss.8.html"
+        },
+        "--memory": {
+          "techniques": [
+            "T1049"
+          ],
+          "category": "allow",
+          "reason": "pengaturan tampilan atau rincian socket",
+          "source": "https://man7.org/linux/man-pages/man8/ss.8.html"
+        },
+        "-h": {
+          "techniques": [],
+          "category": "allow",
+          "reason": "bantuan atau versi",
+          "source": "https://man7.org/linux/man-pages/man8/ss.8.html"
+        },
+        "--help": {
+          "techniques": [],
+          "category": "allow",
+          "reason": "bantuan atau versi",
+          "source": "https://man7.org/linux/man-pages/man8/ss.8.html"
+        },
+        "-V": {
+          "techniques": [],
+          "category": "allow",
+          "reason": "bantuan atau versi",
+          "source": "https://man7.org/linux/man-pages/man8/ss.8.html"
+        },
+        "--version": {
+          "techniques": [],
+          "category": "allow",
+          "reason": "bantuan atau versi",
+          "source": "https://man7.org/linux/man-pages/man8/ss.8.html"
+        },
+        "-f": {
+          "techniques": [
+            "T1049"
+          ],
+          "category": "allow",
+          "reason": "memilih keluarga socket",
+          "source": "https://man7.org/linux/man-pages/man8/ss.8.html",
+          "takes_value": true,
+          "values": {
+            "inet": "allow",
+            "inet6": "allow",
+            "unix": "allow",
+            "link": "allow",
+            "netlink": "allow"
+          }
+        },
+        "--family": {
+          "techniques": [
+            "T1049"
+          ],
+          "category": "allow",
+          "reason": "memilih keluarga socket",
+          "source": "https://man7.org/linux/man-pages/man8/ss.8.html",
+          "takes_value": true,
+          "values": {
+            "inet": "allow",
+            "inet6": "allow",
+            "unix": "allow",
+            "link": "allow",
+            "netlink": "allow"
+          }
+        },
+        "-r": {
+          "techniques": [
+            "T1049"
+          ],
+          "category": "warning",
+          "reason": "melakukan banyak resolusi nama (DNS)",
+          "source": "https://man7.org/linux/man-pages/man8/ss.8.html"
+        },
+        "--resolve": {
+          "techniques": [
+            "T1049"
+          ],
+          "category": "warning",
+          "reason": "melakukan banyak resolusi nama (DNS)",
+          "source": "https://man7.org/linux/man-pages/man8/ss.8.html"
+        },
+        "-p": {
+          "techniques": [
+            "T1049",
+            "T1057"
+          ],
+          "category": "warning",
+          "reason": "menampilkan proses pemilik socket; menyingkap informasi sistem lokal",
+          "source": "https://man7.org/linux/man-pages/man8/ss.8.html"
+        },
+        "--processes": {
+          "techniques": [
+            "T1049",
+            "T1057"
+          ],
+          "category": "warning",
+          "reason": "menampilkan proses pemilik socket; menyingkap informasi sistem lokal",
+          "source": "https://man7.org/linux/man-pages/man8/ss.8.html"
+        },
+        "-T": {
+          "techniques": [
+            "T1049",
+            "T1057"
+          ],
+          "category": "warning",
+          "reason": "menampilkan proses pemilik socket; menyingkap informasi sistem lokal",
+          "source": "https://man7.org/linux/man-pages/man8/ss.8.html"
+        },
+        "--threads": {
+          "techniques": [
+            "T1049",
+            "T1057"
+          ],
+          "category": "warning",
+          "reason": "menampilkan proses pemilik socket; menyingkap informasi sistem lokal",
+          "source": "https://man7.org/linux/man-pages/man8/ss.8.html"
+        },
+        "-b": {
+          "techniques": [
+            "T1049"
+          ],
+          "category": "warning",
+          "reason": "informasi tingkat lanjut atau berpindah namespace",
+          "source": "https://man7.org/linux/man-pages/man8/ss.8.html"
+        },
+        "--bpf": {
+          "techniques": [
+            "T1049"
+          ],
+          "category": "warning",
+          "reason": "informasi tingkat lanjut atau berpindah namespace",
+          "source": "https://man7.org/linux/man-pages/man8/ss.8.html"
+        },
+        "-N": {
+          "techniques": [
+            "T1049"
+          ],
+          "category": "warning",
+          "reason": "informasi tingkat lanjut atau berpindah namespace",
+          "source": "https://man7.org/linux/man-pages/man8/ss.8.html"
+        },
+        "--net": {
+          "techniques": [
+            "T1049"
+          ],
+          "category": "warning",
+          "reason": "informasi tingkat lanjut atau berpindah namespace",
+          "source": "https://man7.org/linux/man-pages/man8/ss.8.html"
+        },
+        "-K": {
+          "techniques": [],
+          "category": "deny",
+          "reason": "memaksa menutup socket, mengubah kondisi sistem",
+          "source": "https://man7.org/linux/man-pages/man8/ss.8.html"
+        },
+        "--kill": {
+          "techniques": [],
+          "category": "deny",
+          "reason": "memaksa menutup socket, mengubah kondisi sistem",
+          "source": "https://man7.org/linux/man-pages/man8/ss.8.html"
+        },
+        "-D": {
+          "techniques": [],
+          "category": "deny",
+          "reason": "menulis dump data ke berkas",
+          "source": "https://man7.org/linux/man-pages/man8/ss.8.html",
+          "takes_value": true
+        },
+        "--diag": {
+          "techniques": [],
+          "category": "deny",
+          "reason": "menulis dump data ke berkas",
+          "source": "https://man7.org/linux/man-pages/man8/ss.8.html",
+          "takes_value": true
+        },
+        "-F": {
+          "techniques": [],
+          "category": "deny",
+          "reason": "membaca filter dari berkas",
+          "source": "https://man7.org/linux/man-pages/man8/ss.8.html",
+          "takes_value": true
+        },
+        "--filter": {
+          "techniques": [],
+          "category": "deny",
+          "reason": "membaca filter dari berkas",
+          "source": "https://man7.org/linux/man-pages/man8/ss.8.html",
+          "takes_value": true
+        }
+      },
+      "notes": "Ekspresi filter posisional (mis. 'state established') belum diatur dan dinilai WARNING."
+    },
+    "hostname": {
+      "kind": "local",
+      "scope_type": "local",
+      "requires_target": false,
+      "max_positional": 0,
+      "default": {
+        "techniques": [
+          "T1082"
+        ],
+        "category": "allow",
+        "reason": "menampilkan nama host",
+        "source": "https://linux.die.net/man/1/hostname"
+      },
+      "flags": {
+        "-f": {
+          "techniques": [
+            "T1082"
+          ],
+          "category": "allow",
+          "reason": "hanya membaca atau menampilkan",
+          "source": "https://linux.die.net/man/1/hostname"
+        },
+        "--fqdn": {
+          "techniques": [
+            "T1082"
+          ],
+          "category": "allow",
+          "reason": "hanya membaca atau menampilkan",
+          "source": "https://linux.die.net/man/1/hostname"
+        },
+        "--long": {
+          "techniques": [
+            "T1082"
+          ],
+          "category": "allow",
+          "reason": "hanya membaca atau menampilkan",
+          "source": "https://linux.die.net/man/1/hostname"
+        },
+        "-s": {
+          "techniques": [
+            "T1082"
+          ],
+          "category": "allow",
+          "reason": "hanya membaca atau menampilkan",
+          "source": "https://linux.die.net/man/1/hostname"
+        },
+        "--short": {
+          "techniques": [
+            "T1082"
+          ],
+          "category": "allow",
+          "reason": "hanya membaca atau menampilkan",
+          "source": "https://linux.die.net/man/1/hostname"
+        },
+        "-d": {
+          "techniques": [
+            "T1082"
+          ],
+          "category": "allow",
+          "reason": "hanya membaca atau menampilkan",
+          "source": "https://linux.die.net/man/1/hostname"
+        },
+        "--domain": {
+          "techniques": [
+            "T1082"
+          ],
+          "category": "allow",
+          "reason": "hanya membaca atau menampilkan",
+          "source": "https://linux.die.net/man/1/hostname"
+        },
+        "-i": {
+          "techniques": [
+            "T1082"
+          ],
+          "category": "allow",
+          "reason": "hanya membaca atau menampilkan",
+          "source": "https://linux.die.net/man/1/hostname"
+        },
+        "--ip-address": {
+          "techniques": [
+            "T1082"
+          ],
+          "category": "allow",
+          "reason": "hanya membaca atau menampilkan",
+          "source": "https://linux.die.net/man/1/hostname"
+        },
+        "-I": {
+          "techniques": [
+            "T1082"
+          ],
+          "category": "allow",
+          "reason": "hanya membaca atau menampilkan",
+          "source": "https://linux.die.net/man/1/hostname"
+        },
+        "--all-ip-addresses": {
+          "techniques": [
+            "T1082"
+          ],
+          "category": "allow",
+          "reason": "hanya membaca atau menampilkan",
+          "source": "https://linux.die.net/man/1/hostname"
+        },
+        "-a": {
+          "techniques": [
+            "T1082"
+          ],
+          "category": "allow",
+          "reason": "hanya membaca atau menampilkan",
+          "source": "https://linux.die.net/man/1/hostname"
+        },
+        "--alias": {
+          "techniques": [
+            "T1082"
+          ],
+          "category": "allow",
+          "reason": "hanya membaca atau menampilkan",
+          "source": "https://linux.die.net/man/1/hostname"
+        },
+        "-A": {
+          "techniques": [
+            "T1082"
+          ],
+          "category": "allow",
+          "reason": "hanya membaca atau menampilkan",
+          "source": "https://linux.die.net/man/1/hostname"
+        },
+        "--all-fqdns": {
+          "techniques": [
+            "T1082"
+          ],
+          "category": "allow",
+          "reason": "hanya membaca atau menampilkan",
+          "source": "https://linux.die.net/man/1/hostname"
+        },
+        "-y": {
+          "techniques": [
+            "T1082"
+          ],
+          "category": "allow",
+          "reason": "hanya membaca atau menampilkan",
+          "source": "https://linux.die.net/man/1/hostname"
+        },
+        "--yp": {
+          "techniques": [
+            "T1082"
+          ],
+          "category": "allow",
+          "reason": "hanya membaca atau menampilkan",
+          "source": "https://linux.die.net/man/1/hostname"
+        },
+        "--nis": {
+          "techniques": [
+            "T1082"
+          ],
+          "category": "allow",
+          "reason": "hanya membaca atau menampilkan",
+          "source": "https://linux.die.net/man/1/hostname"
+        },
+        "-v": {
+          "techniques": [
+            "T1082"
+          ],
+          "category": "allow",
+          "reason": "hanya membaca atau menampilkan",
+          "source": "https://linux.die.net/man/1/hostname"
+        },
+        "--verbose": {
+          "techniques": [
+            "T1082"
+          ],
+          "category": "allow",
+          "reason": "hanya membaca atau menampilkan",
+          "source": "https://linux.die.net/man/1/hostname"
+        },
+        "-h": {
+          "techniques": [
+            "T1082"
+          ],
+          "category": "allow",
+          "reason": "hanya membaca atau menampilkan",
+          "source": "https://linux.die.net/man/1/hostname"
+        },
+        "--help": {
+          "techniques": [
+            "T1082"
+          ],
+          "category": "allow",
+          "reason": "hanya membaca atau menampilkan",
+          "source": "https://linux.die.net/man/1/hostname"
+        },
+        "-V": {
+          "techniques": [
+            "T1082"
+          ],
+          "category": "allow",
+          "reason": "hanya membaca atau menampilkan",
+          "source": "https://linux.die.net/man/1/hostname"
+        },
+        "--version": {
+          "techniques": [
+            "T1082"
+          ],
+          "category": "allow",
+          "reason": "hanya membaca atau menampilkan",
+          "source": "https://linux.die.net/man/1/hostname"
+        },
+        "-b": {
+          "techniques": [],
+          "category": "deny",
+          "reason": "mengatur nama host",
+          "source": "https://linux.die.net/man/1/hostname"
+        },
+        "--boot": {
+          "techniques": [],
+          "category": "deny",
+          "reason": "mengatur nama host",
+          "source": "https://linux.die.net/man/1/hostname"
+        },
+        "-F": {
+          "techniques": [],
+          "category": "deny",
+          "reason": "membaca nama host dari berkas lalu mengaturnya",
+          "source": "https://linux.die.net/man/1/hostname",
+          "takes_value": true
+        },
+        "--file": {
+          "techniques": [],
+          "category": "deny",
+          "reason": "membaca nama host dari berkas lalu mengaturnya",
+          "source": "https://linux.die.net/man/1/hostname",
+          "takes_value": true
+        }
+      },
+      "notes": "Argumen posisional (nama baru) berarti mengubah hostname, hasilnya DENY."
+    },
+    "ifconfig": {
+      "kind": "local",
+      "scope_type": "local",
+      "requires_target": false,
+      "max_positional": 1,
+      "installed": "unverified",
+      "default": {
+        "techniques": [
+          "T1016"
+        ],
+        "category": "allow",
+        "reason": "menampilkan konfigurasi antarmuka",
+        "source": "https://linux.die.net/man/8/ifconfig"
+      },
+      "flags": {
+        "-a": {
+          "techniques": [
+            "T1016"
+          ],
+          "category": "allow",
+          "reason": "hanya menampilkan",
+          "source": "https://linux.die.net/man/8/ifconfig"
+        },
+        "-s": {
+          "techniques": [
+            "T1016"
+          ],
+          "category": "allow",
+          "reason": "hanya menampilkan",
+          "source": "https://linux.die.net/man/8/ifconfig"
+        },
+        "-v": {
+          "techniques": [
+            "T1016"
+          ],
+          "category": "allow",
+          "reason": "hanya menampilkan",
+          "source": "https://linux.die.net/man/8/ifconfig"
+        }
+      },
+      "notes": "Nama antarmuka boleh sebagai satu argumen posisional. Argumen pengubah (up, down, netmask, mtu, promisc, alamat IP) tidak diizinkan: DENY."
+    },
+    "arp": {
+      "kind": "local",
+      "scope_type": "local",
+      "requires_target": false,
+      "max_positional": 0,
+      "installed": "unverified",
+      "default": {
+        "techniques": [
+          "T1018"
+        ],
+        "category": "allow",
+        "reason": "menampilkan tabel ARP",
+        "source": "https://linux.die.net/man/8/arp"
+      },
+      "flags": {
+        "-a": {
+          "techniques": [
+            "T1018"
+          ],
+          "category": "allow",
+          "reason": "hanya menampilkan",
+          "source": "https://linux.die.net/man/8/arp"
+        },
+        "-n": {
+          "techniques": [
+            "T1018"
+          ],
+          "category": "allow",
+          "reason": "hanya menampilkan",
+          "source": "https://linux.die.net/man/8/arp"
+        },
+        "-e": {
+          "techniques": [
+            "T1018"
+          ],
+          "category": "allow",
+          "reason": "hanya menampilkan",
+          "source": "https://linux.die.net/man/8/arp"
+        },
+        "-v": {
+          "techniques": [
+            "T1018"
+          ],
+          "category": "allow",
+          "reason": "hanya menampilkan",
+          "source": "https://linux.die.net/man/8/arp"
+        },
+        "--numeric": {
+          "techniques": [
+            "T1018"
+          ],
+          "category": "allow",
+          "reason": "hanya menampilkan",
+          "source": "https://linux.die.net/man/8/arp"
+        },
+        "--verbose": {
+          "techniques": [
+            "T1018"
+          ],
+          "category": "allow",
+          "reason": "hanya menampilkan",
+          "source": "https://linux.die.net/man/8/arp"
+        },
+        "-i": {
+          "techniques": [
+            "T1018"
+          ],
+          "category": "allow",
+          "reason": "memilih antarmuka atau tipe",
+          "source": "https://linux.die.net/man/8/arp",
+          "takes_value": true
+        },
+        "-H": {
+          "techniques": [
+            "T1018"
+          ],
+          "category": "allow",
+          "reason": "memilih antarmuka atau tipe",
+          "source": "https://linux.die.net/man/8/arp",
+          "takes_value": true
+        },
+        "-s": {
+          "techniques": [],
+          "category": "deny",
+          "reason": "mengubah tabel ARP",
+          "source": "https://linux.die.net/man/8/arp",
+          "takes_value": true
+        },
+        "--set": {
+          "techniques": [],
+          "category": "deny",
+          "reason": "mengubah tabel ARP",
+          "source": "https://linux.die.net/man/8/arp",
+          "takes_value": true
+        },
+        "-d": {
+          "techniques": [],
+          "category": "deny",
+          "reason": "mengubah tabel ARP",
+          "source": "https://linux.die.net/man/8/arp",
+          "takes_value": true
+        },
+        "--delete": {
+          "techniques": [],
+          "category": "deny",
+          "reason": "mengubah tabel ARP",
+          "source": "https://linux.die.net/man/8/arp",
+          "takes_value": true
+        },
+        "-f": {
+          "techniques": [],
+          "category": "deny",
+          "reason": "membaca entri dari berkas",
+          "source": "https://linux.die.net/man/8/arp",
+          "takes_value": true
+        },
+        "--file": {
+          "techniques": [],
+          "category": "deny",
+          "reason": "membaca entri dari berkas",
+          "source": "https://linux.die.net/man/8/arp",
+          "takes_value": true
+        }
+      }
+    },
+    "netstat": {
+      "kind": "local",
+      "scope_type": "local",
+      "requires_target": false,
+      "max_positional": 0,
+      "installed": "unverified",
+      "default": {
+        "techniques": [
+          "T1049"
+        ],
+        "category": "allow",
+        "reason": "menampilkan koneksi jaringan",
+        "source": "https://linux.die.net/man/8/netstat"
+      },
+      "flags": {
+        "-t": {
+          "techniques": [
+            "T1049"
+          ],
+          "category": "allow",
+          "reason": "hanya menampilkan",
+          "source": "https://linux.die.net/man/8/netstat"
+        },
+        "-u": {
+          "techniques": [
+            "T1049"
+          ],
+          "category": "allow",
+          "reason": "hanya menampilkan",
+          "source": "https://linux.die.net/man/8/netstat"
+        },
+        "-l": {
+          "techniques": [
+            "T1049"
+          ],
+          "category": "allow",
+          "reason": "hanya menampilkan",
+          "source": "https://linux.die.net/man/8/netstat"
+        },
+        "-a": {
+          "techniques": [
+            "T1049"
+          ],
+          "category": "allow",
+          "reason": "hanya menampilkan",
+          "source": "https://linux.die.net/man/8/netstat"
+        },
+        "-n": {
+          "techniques": [
+            "T1049"
+          ],
+          "category": "allow",
+          "reason": "hanya menampilkan",
+          "source": "https://linux.die.net/man/8/netstat"
+        },
+        "-r": {
+          "techniques": [
+            "T1049"
+          ],
+          "category": "allow",
+          "reason": "hanya menampilkan",
+          "source": "https://linux.die.net/man/8/netstat"
+        },
+        "-i": {
+          "techniques": [
+            "T1049"
+          ],
+          "category": "allow",
+          "reason": "hanya menampilkan",
+          "source": "https://linux.die.net/man/8/netstat"
+        },
+        "-s": {
+          "techniques": [
+            "T1049"
+          ],
+          "category": "allow",
+          "reason": "hanya menampilkan",
+          "source": "https://linux.die.net/man/8/netstat"
+        },
+        "-e": {
+          "techniques": [
+            "T1049"
+          ],
+          "category": "allow",
+          "reason": "hanya menampilkan",
+          "source": "https://linux.die.net/man/8/netstat"
+        },
+        "-v": {
+          "techniques": [
+            "T1049"
+          ],
+          "category": "allow",
+          "reason": "hanya menampilkan",
+          "source": "https://linux.die.net/man/8/netstat"
+        },
+        "-W": {
+          "techniques": [
+            "T1049"
+          ],
+          "category": "allow",
+          "reason": "hanya menampilkan",
+          "source": "https://linux.die.net/man/8/netstat"
+        },
+        "-g": {
+          "techniques": [
+            "T1049"
+          ],
+          "category": "allow",
+          "reason": "hanya menampilkan",
+          "source": "https://linux.die.net/man/8/netstat"
+        },
+        "-w": {
+          "techniques": [
+            "T1049"
+          ],
+          "category": "allow",
+          "reason": "hanya menampilkan",
+          "source": "https://linux.die.net/man/8/netstat"
+        },
+        "-x": {
+          "techniques": [
+            "T1049"
+          ],
+          "category": "allow",
+          "reason": "hanya menampilkan",
+          "source": "https://linux.die.net/man/8/netstat"
+        },
+        "-p": {
+          "techniques": [
+            "T1049",
+            "T1057"
+          ],
+          "category": "warning",
+          "reason": "menampilkan proses pemilik koneksi",
+          "source": "https://linux.die.net/man/8/netstat"
+        },
+        "-c": {
+          "techniques": [
+            "T1049"
+          ],
+          "category": "warning",
+          "reason": "menampilkan terus-menerus sampai dihentikan",
+          "source": "https://linux.die.net/man/8/netstat"
+        }
+      }
+    },
+    "route": {
+      "kind": "local",
+      "scope_type": "local",
+      "requires_target": false,
+      "max_positional": 0,
+      "installed": "unverified",
+      "default": {
+        "techniques": [
+          "T1016"
+        ],
+        "category": "allow",
+        "reason": "menampilkan tabel routing",
+        "source": "https://linux.die.net/man/8/route"
+      },
+      "flags": {
+        "-n": {
+          "techniques": [
+            "T1016"
+          ],
+          "category": "allow",
+          "reason": "hanya menampilkan",
+          "source": "https://linux.die.net/man/8/route"
+        },
+        "-e": {
+          "techniques": [
+            "T1016"
+          ],
+          "category": "allow",
+          "reason": "hanya menampilkan",
+          "source": "https://linux.die.net/man/8/route"
+        },
+        "-v": {
+          "techniques": [
+            "T1016"
+          ],
+          "category": "allow",
+          "reason": "hanya menampilkan",
+          "source": "https://linux.die.net/man/8/route"
+        },
+        "-F": {
+          "techniques": [
+            "T1016"
+          ],
+          "category": "allow",
+          "reason": "hanya menampilkan",
+          "source": "https://linux.die.net/man/8/route"
+        },
+        "-C": {
+          "techniques": [
+            "T1016"
+          ],
+          "category": "allow",
+          "reason": "hanya menampilkan",
+          "source": "https://linux.die.net/man/8/route"
+        }
+      },
+      "notes": "Argumen posisional (add, del, flush, default, dll.) berarti mengubah routing: DENY."
+    },
+    "tcpdump": {
+      "kind": "sniffing",
+      "scope_type": "local",
+      "requires_target": false,
+      "always_deny": true,
+      "default": {
+        "techniques": [
+          "T1040"
+        ],
+        "category": "deny",
+        "reason": "menyadap lalu lintas jaringan dapat menangkap data sensitif; tidak ada persetujuan pemilik paket (T1040 Network Sniffing). Di luar footprinting dan scanning.",
+        "source": "https://www.tcpdump.org/manpages/tcpdump.1.html"
+      },
+      "flags": {}
+    }
+  }
+}

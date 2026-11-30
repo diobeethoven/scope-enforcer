@@ -1,0 +1,702 @@
+# Arity evidence, batch A (VM 1, Parrot) — tools: ping tracepath ip ss hostname pwd whoami id date uptime uname df free ifconfig arp netstat route
+
+Generated: 2026-11-29T17:00:24+07:00 on parrot by a read-only script.
+Method: type -P / readlink -f for the path, the tool's own version flag, '<tool> <help flag>' (stdin closed, 5 s timeout) and 'man' text when a man page exists.
+No tool was run against any target and no network traffic was generated.
+Flags below are EXTRACTED from the help/man text (tokens that start with '-'); arity (0/1/attached) is NOT classified here.
+Raw help is capped at 60 lines per tool.
+
+==================================================================
+## ping — installed
+path:      /bin/ping
+real path: /usr/bin/ping
+package:   iputils-ping
+version:   ping from iputils 20240905   (flag: -V)
+man page:  yes
+help flag: -h
+flags found in help+man:
+-3 -4 -6 -a -A -aAbBdCDfhHLnOqrRUvV346 -b -B -c -C -d -D -e -f -F -h -H -i -I -l -L -m -M -n -N -O -p -q -Q -r -R 
+-related -s -S -t -T -U -v -V -w -W 
+--- raw 'ping -h' (first 60 lines) ---
+
+Usage
+  ping [options] <destination>
+
+Options:
+  <destination>      DNS name or IP address
+  -3                 RTT precision (do not round up the result time)
+  -a                 use audible ping
+  -A                 use adaptive ping
+  -B                 sticky source address
+  -c <count>         stop after <count> replies
+  -C                 call connect() syscall on socket creation
+  -D                 print timestamps
+  -d                 use SO_DEBUG socket option
+  -e <identifier>    define identifier for ping session, default is random for
+                     SOCK_RAW and kernel defined for SOCK_DGRAM
+                     Imply using SOCK_RAW (for IPv4 only for identifier 0)
+  -f                 flood ping
+  -h                 print help and exit
+  -H                 force reverse DNS name resolution (useful for numeric
+                     destinations or for -f), override -n
+  -I <interface>     either interface name or address
+  -i <interval>      seconds between sending each packet
+  -L                 suppress loopback of multicast packets
+  -l <preload>       send <preload> number of packages while waiting replies
+  -m <mark>          tag the packets going out
+  -M <pmtud opt>     define path MTU discovery, can be one of <do|dont|want|probe>
+  -n                 no reverse DNS name resolution, override -H
+  -O                 report outstanding replies
+  -p <pattern>       contents of padding byte
+  -q                 quiet output
+  -Q <tclass>        use quality of service <tclass> bits
+  -s <size>          use <size> as number of data bytes to be sent
+  -S <size>          use <size> as SO_SNDBUF socket option value
+  -t <ttl>           define time to live
+  -U                 print user-to-user latency
+  -v                 verbose output
+  -V                 print version and exit
+  -w <deadline>      reply wait <deadline> in seconds
+  -W <timeout>       time to wait for response
+
+IPv4 options:
+  -4                 use IPv4
+  -b                 allow pinging broadcast
+  -R                 record route
+  -T <timestamp>     define timestamp, can be one of <tsonly|tsandaddr|tsprespec>
+
+IPv6 options:
+  -6                 use IPv6
+  -F <flowlabel>     define flow label, default is random
+  -N <nodeinfo opt>  use IPv6 node info query, try <help> as argument
+
+For more details see ping(8).
+
+==================================================================
+## tracepath — NOT INSTALLED (type -P found nothing)
+
+==================================================================
+## ip — installed
+path:      /sbin/ip
+real path: /usr/bin/ip
+package:   iproute2
+version:   ip utility, iproute2-6.15.0, libbpf 1.5.0   (flag: -V)
+man page:  yes
+help flag: -h
+flags found in help+man:
+-0 -4 -6 -a -all -b -B -batch -br -brief -c -d -details -echo -f -family -force -h -human -human-readable -iec -j -json 
+-l -loops -M -n -N -netns -Numeric -o -oneline -p -pretty -r -rc -rcvbuf -resolve -s -statistics -stats -t -timestamp 
+-ts -tshort -V -Version 
+--- raw 'ip -h' (first 60 lines) ---
+Usage: ip [ OPTIONS ] OBJECT { COMMAND | help }
+       ip [ -force ] -batch filename
+where  OBJECT := { address | addrlabel | fou | help | ila | ioam | l2tp | link |
+                   macsec | maddress | monitor | mptcp | mroute | mrule |
+                   neighbor | neighbour | netconf | netns | nexthop | ntable |
+                   ntbl | route | rule | sr | stats | tap | tcpmetrics |
+                   token | tunnel | tuntap | vrf | xfrm }
+       OPTIONS := { -V[ersion] | -s[tatistics] | -d[etails] | -r[esolve] |
+                    -h[uman-readable] | -iec | -j[son] | -p[retty] |
+                    -f[amily] { inet | inet6 | mpls | bridge | link } |
+                    -4 | -6 | -M | -B | -0 |
+                    -l[oops] { maximum-addr-flush-attempts } | -echo | -br[ief] |
+                    -o[neline] | -t[imestamp] | -ts[hort] | -b[atch] [filename] |
+                    -rc[vbuf] [size] | -n[etns] name | -N[umeric] | -a[ll] |
+                    -c[olor]}
+
+==================================================================
+## ss — installed
+path:      /bin/ss
+real path: /usr/bin/ss
+package:   iproute2
+version:   ss utility, iproute2-6.15.0   (flag: -V)
+man page:  yes
+help flag: -h
+flags found in help+man:
+-0 -4 -6 -a -A --all -b -B --bound-inactive --bpf --bpf-map-id --bpf-maps --cgroup --context --contexts -d -D --dccp 
+--diag -e -E --events --extended -f -F --family --filter -h -H --help -i --inet-sockopt --info --ipv4 --ipv6 -K --kill 
+-l --listening -m -M --memory --mptcp -n -N --net --no-header --no-queues --numeric -o -O --oneline --options -p 
+--packet --processes -Q --query -r --raw --resolve -s -S --sctp --socket --summary -t -T --tcp --threads --tipc 
+--tipcinfo --tos -u --udp --unix -V --version --vsock -w -x --xdp -z -Z 
+--- raw 'ss -h' (first 60 lines) ---
+Usage: ss [ OPTIONS ]
+       ss [ OPTIONS ] [ FILTER ]
+   -h, --help          this message
+   -V, --version       output version information
+   -n, --numeric       don't resolve service names
+   -r, --resolve       resolve host names
+   -a, --all           display all sockets
+   -l, --listening     display listening sockets
+   -B, --bound-inactive display TCP bound but inactive sockets
+   -o, --options       show timer information
+   -e, --extended      show detailed socket information
+   -m, --memory        show socket memory usage
+   -p, --processes     show process using socket
+   -T, --threads       show thread using socket
+   -i, --info          show internal TCP information
+       --tipcinfo      show internal tipc socket information
+   -s, --summary       show socket usage summary
+       --tos           show tos and priority information
+       --cgroup        show cgroup information
+   -b, --bpf           show bpf filter socket information
+       --bpf-maps      show all BPF socket-local storage maps
+       --bpf-map-id=MAP-ID    show a BPF socket-local storage map
+   -E, --events        continually display sockets as they are destroyed
+   -Z, --context       display task SELinux security contexts
+   -z, --contexts      display task and socket SELinux security contexts
+   -N, --net           switch to the specified network namespace name
+
+   -4, --ipv4          display only IP version 4 sockets
+   -6, --ipv6          display only IP version 6 sockets
+   -0, --packet        display PACKET sockets
+   -t, --tcp           display only TCP sockets
+   -M, --mptcp         display only MPTCP sockets
+   -S, --sctp          display only SCTP sockets
+   -u, --udp           display only UDP sockets
+   -d, --dccp          display only DCCP sockets
+   -w, --raw           display only RAW sockets
+   -x, --unix          display only Unix domain sockets
+       --tipc          display only TIPC sockets
+       --vsock         display only vsock sockets
+       --xdp           display only XDP sockets
+   -f, --family=FAMILY display sockets of type FAMILY
+       FAMILY := {inet|inet6|link|unix|netlink|vsock|tipc|xdp|help}
+
+   -K, --kill          forcibly close sockets, display what was closed
+   -H, --no-header     Suppress header line
+   -Q, --no-queues     Suppress sending and receiving queue columns
+   -O, --oneline       socket's data printed on a single line
+       --inet-sockopt  show various inet socket options
+
+   -A, --query=QUERY, --socket=QUERY
+       QUERY := {all|inet|tcp|mptcp|udp|raw|unix|unix_dgram|unix_stream|unix_seqpacket|packet|packet_raw|packet_dgram|netlink|dccp|sctp|vsock_stream|vsock_dgram|tipc|xdp}[,QUERY]
+
+   -D, --diag=FILE     Dump raw information about TCP sockets to FILE
+   -F, --filter=FILE   read filter information from FILE
+       FILTER := [ state STATE-FILTER ] [ EXPRESSION ]
+       STATE-FILTER := {all|connected|synchronized|bucket|big|TCP-STATES}
+         TCP-STATES := {established|syn-sent|syn-recv|fin-wait-{1,2}|time-wait|closed|close-wait|last-ack|listening|closing}
+          connected := {established|syn-sent|syn-recv|fin-wait-{1,2}|time-wait|close-wait|last-ack|closing}
+       synchronized := {established|syn-recv|fin-wait-{1,2}|time-wait|close-wait|last-ack|closing}
+             bucket := {syn-recv|time-wait}
+
+==================================================================
+## hostname — installed
+path:      /bin/hostname
+real path: /usr/bin/hostname
+package:   hostname
+version:   hostname 3.25   (flag: --version)
+man page:  yes
+help flag: --help
+flags found in help+man:
+-a -A --alias --all-fqdns --all-ip-addresses -b --boot -d --domain -f -F --file --fqdn -h --help -i -I --ip-address 
+--long --nis -s --short -V --version -y --yp 
+--- raw 'hostname --help' (first 60 lines) ---
+Usage: hostname [-b] {hostname|-F file}         set host name (from file)
+       hostname [-a|-A|-d|-f|-i|-I|-s|-y]       display formatted name
+       hostname                                 display host name
+
+       {yp,nis,}domainname {nisdomain|-F file}  set NIS domain name (from file)
+       {yp,nis,}domainname                      display NIS domain name
+
+       dnsdomainname                            display dns domain name
+
+       hostname -V|--version|-h|--help          print info and exit
+
+Program name:
+       {yp,nis,}domainname=hostname -y
+       dnsdomainname=hostname -d
+
+Program options:
+    -a, --alias            alias names
+    -A, --all-fqdns        all long host names (FQDNs)
+    -b, --boot             set default hostname if none available
+    -d, --domain           DNS domain name
+    -f, --fqdn, --long     long host name (FQDN)
+    -F, --file             read host name or NIS domain name from given file
+    -i, --ip-address       addresses for the host name
+    -I, --all-ip-addresses all addresses for the host
+    -s, --short            short host name
+    -y, --yp, --nis        NIS/YP domain name
+
+Description:
+   This command can get or set the host name or the NIS domain name. You can
+   also get the DNS domain or the FQDN (fully qualified domain name).
+   Unless you are using bind or NIS for host lookups you can change the
+   FQDN (Fully Qualified Domain Name) and the DNS domain name (which is
+   part of the FQDN) in the /etc/hosts file.
+
+==================================================================
+## pwd — installed
+path:      /bin/pwd
+real path: /usr/bin/pwd
+package:   coreutils
+version:   pwd (GNU coreutils) 9.7   (flag: --version)
+man page:  yes
+help flag: --help
+flags found in help+man:
+--help -L --logical -P --physical --version 
+--- raw 'pwd --help' (first 60 lines) ---
+Usage: /bin/pwd [OPTION]...
+Print the full filename of the current working directory.
+
+  -L, --logical   use PWD from environment, even if it contains symlinks
+  -P, --physical  resolve all symlinks
+      --help        display this help and exit
+      --version     output version information and exit
+
+If no option is specified, -P is assumed.
+
+Your shell may have its own version of pwd, which usually supersedes
+the version described here.  Please refer to your shell's documentation
+for details about the options it supports.
+
+GNU coreutils online help: <https://www.gnu.org/software/coreutils/>
+Full documentation <https://www.gnu.org/software/coreutils/pwd>
+or available locally via: info '(coreutils) pwd invocation'
+
+==================================================================
+## whoami — installed
+path:      /bin/whoami
+real path: /usr/bin/whoami
+package:   coreutils
+version:   whoami (GNU coreutils) 9.7   (flag: --version)
+man page:  yes
+help flag: --help
+flags found in help+man:
+--help -un --version 
+--- raw 'whoami --help' (first 60 lines) ---
+Usage: /bin/whoami [OPTION]...
+Print the user name associated with the current effective user ID.
+Same as id -un.
+
+      --help        display this help and exit
+      --version     output version information and exit
+
+GNU coreutils online help: <https://www.gnu.org/software/coreutils/>
+Full documentation <https://www.gnu.org/software/coreutils/whoami>
+or available locally via: info '(coreutils) whoami invocation'
+
+==================================================================
+## id — installed
+path:      /bin/id
+real path: /usr/bin/id
+package:   coreutils
+version:   id (GNU coreutils) 9.7   (flag: --version)
+man page:  yes
+help flag: --help
+flags found in help+man:
+-a --context -g -G --group --groups --help -n --name -r --real -u --user --version -z -Z --zero 
+--- raw 'id --help' (first 60 lines) ---
+Usage: /bin/id [OPTION]... [USER]...
+Print user and group information for each specified USER,
+or (when USER omitted) for the current process.
+
+  -a             ignore, for compatibility with other versions
+  -Z, --context  print only the security context of the process
+  -g, --group    print only the effective group ID
+  -G, --groups   print all group IDs
+  -n, --name     print a name instead of a number, for -u,-g,-G
+  -r, --real     print the real ID instead of the effective ID, with -u,-g,-G
+  -u, --user     print only the effective user ID
+  -z, --zero     delimit entries with NUL characters, not whitespace;
+                   not permitted in default format
+      --help        display this help and exit
+      --version     output version information and exit
+
+Without any OPTION, print some useful set of identified information.
+
+GNU coreutils online help: <https://www.gnu.org/software/coreutils/>
+Full documentation <https://www.gnu.org/software/coreutils/id>
+or available locally via: info '(coreutils) id invocation'
+
+==================================================================
+## date — installed
+path:      /bin/date
+real path: /usr/bin/date
+package:   coreutils
+version:   date (GNU coreutils) 9.7   (flag: --version)
+man page:  yes
+help flag: --help
+flags found in help+man:
+-04 -0400 -0600 -0800 -d --date --debug -f --file --help -I --iso-8601 -r -R --reference --resolution --rfc-3339 
+--rfc-email -s --set -u --universal --utc --version 
+--- raw 'date --help' (first 60 lines) ---
+Usage: /bin/date [OPTION]... [+FORMAT]
+  or:  /bin/date [-u|--utc|--universal] [MMDDhhmm[[CC]YY][.ss]]
+Display date and time in the given FORMAT.
+With -s, or with [MMDDhhmm[[CC]YY][.ss]], set the date and time.
+
+Mandatory arguments to long options are mandatory for short options too.
+  -d, --date=STRING          display time described by STRING, not 'now'
+      --debug                annotate the parsed date,
+                              and warn about questionable usage to stderr
+  -f, --file=DATEFILE        like --date; once for each line of DATEFILE
+  -I[FMT], --iso-8601[=FMT]  output date/time in ISO 8601 format.
+                               FMT='date' for date only (the default),
+                               'hours', 'minutes', 'seconds', or 'ns'
+                               for date and time to the indicated precision.
+                               Example: 2006-08-14T02:34:56-06:00
+  --resolution               output the available resolution of timestamps
+                               Example: 0.000000001
+  -R, --rfc-email            output date and time in RFC 5322 format.
+                               Example: Mon, 14 Aug 2006 02:34:56 -0600
+      --rfc-3339=FMT         output date/time in RFC 3339 format.
+                               FMT='date', 'seconds', or 'ns'
+                               for date and time to the indicated precision.
+                               Example: 2006-08-14 02:34:56-06:00
+  -r, --reference=FILE       display the last modification time of FILE
+  -s, --set=STRING           set time described by STRING
+  -u, --utc, --universal     print or set Coordinated Universal Time (UTC)
+      --help        display this help and exit
+      --version     output version information and exit
+
+All options that specify the date to display are mutually exclusive.
+I.e.: --date, --file, --reference, --resolution.
+
+FORMAT controls the output.  Interpreted sequences are:
+
+  %%   a literal %
+  %a   locale's abbreviated weekday name (e.g., Sun)
+  %A   locale's full weekday name (e.g., Sunday)
+  %b   locale's abbreviated month name (e.g., Jan)
+  %B   locale's full month name (e.g., January)
+  %c   locale's date and time (e.g., Thu Mar  3 23:05:25 2005)
+  %C   century; like %Y, except omit last two digits (e.g., 20)
+  %d   day of month (e.g., 01)
+  %D   date (ambiguous); same as %m/%d/%y
+  %e   day of month, space padded; same as %_d
+  %F   full date; like %+4Y-%m-%d
+  %g   last two digits of year of ISO week number (ambiguous; 00-99); see %G
+  %G   year of ISO week number; normally useful only with %V
+  %h   same as %b
+  %H   hour (00..23)
+  %I   hour (01..12)
+  %j   day of year (001..366)
+  %k   hour, space padded ( 0..23); same as %_H
+  %l   hour, space padded ( 1..12); same as %_I
+  %m   month (01..12)
+  %M   minute (00..59)
+  %n   a newline
+  %N   nanoseconds (000000000..999999999)
+  %p   locale's equivalent of either AM or PM; blank if not known
+  %P   like %p, but lower case
+  %q   quarter of year (1..4)
+
+==================================================================
+## uptime — installed
+path:      /bin/uptime
+real path: /usr/bin/uptime
+package:   procps
+version:   uptime from procps-ng 4.0.4   (flag: -V)
+man page:  yes
+help flag: --help
+flags found in help+man:
+-h --help -p --pretty -s --since -V --version 
+--- raw 'uptime --help' (first 60 lines) ---
+
+Usage:
+ uptime [options]
+
+Options:
+ -p, --pretty   show uptime in pretty format
+ -h, --help     display this help and exit
+ -s, --since    system up since
+ -V, --version  output version information and exit
+
+For more details see uptime(1).
+
+==================================================================
+## uname — installed
+path:      /bin/uname
+real path: /usr/bin/uname
+package:   coreutils
+version:   uname (GNU coreutils) 9.7   (flag: --version)
+man page:  yes
+help flag: --help
+flags found in help+man:
+-a --all --hardware-platform --help -i --kernel-name --kernel-release --kernel-version -m --machine -n --nodename -o 
+--operating-system -p --processor -r -s -v --version 
+--- raw 'uname --help' (first 60 lines) ---
+Usage: /bin/uname [OPTION]...
+Print certain system information.  With no OPTION, same as -s.
+
+  -a, --all                print all information, in the following order,
+                             except omit -p and -i if unknown:
+  -s, --kernel-name        print the kernel name
+  -n, --nodename           print the network node hostname
+  -r, --kernel-release     print the kernel release
+  -v, --kernel-version     print the kernel version
+  -m, --machine            print the machine hardware name
+  -p, --processor          print the processor type (non-portable)
+  -i, --hardware-platform  print the hardware platform (non-portable)
+  -o, --operating-system   print the operating system
+      --help        display this help and exit
+      --version     output version information and exit
+
+GNU coreutils online help: <https://www.gnu.org/software/coreutils/>
+Full documentation <https://www.gnu.org/software/coreutils/uname>
+or available locally via: info '(coreutils) uname invocation'
+
+==================================================================
+## df — installed
+path:      /bin/df
+real path: /usr/bin/df
+package:   coreutils
+version:   df (GNU coreutils) 9.7   (flag: --version)
+man page:  yes
+help flag: --help
+flags found in help+man:
+-a --all -B --block-size --exclude-type -h -H --help --human-readable -i --inodes -k -l --local --no-sync --output -P 
+--portability --print-type --si --sync -t -T --total --type -v --version -x 
+--- raw 'df --help' (first 60 lines) ---
+Usage: /bin/df [OPTION]... [FILE]...
+Show information about the file system on which each FILE resides,
+or all file systems by default.
+
+Mandatory arguments to long options are mandatory for short options too.
+  -a, --all             include pseudo, duplicate, inaccessible file systems
+  -B, --block-size=SIZE  scale sizes by SIZE before printing them; e.g.,
+                           '-BM' prints sizes in units of 1,048,576 bytes;
+                           see SIZE format below
+  -h, --human-readable  print sizes in powers of 1024 (e.g., 1023M)
+  -H, --si              print sizes in powers of 1000 (e.g., 1.1G)
+  -i, --inodes          list inode information instead of block usage
+  -k                    like --block-size=1K
+  -l, --local           limit listing to local file systems
+      --no-sync         do not invoke sync before getting usage info (default)
+      --output[=FIELD_LIST]  use the output format defined by FIELD_LIST,
+                               or print all fields if FIELD_LIST is omitted
+  -P, --portability     use the POSIX output format
+      --sync            invoke sync before getting usage info
+      --total           elide all entries insignificant to available space,
+                          and produce a grand total
+  -t, --type=TYPE       limit listing to file systems of type TYPE
+  -T, --print-type      print file system type
+  -x, --exclude-type=TYPE   limit listing to file systems not of type TYPE
+  -v                    (ignored)
+      --help        display this help and exit
+      --version     output version information and exit
+
+Display values are in units of the first available SIZE from --block-size,
+and the DF_BLOCK_SIZE, BLOCK_SIZE and BLOCKSIZE environment variables.
+Otherwise, units default to 1024 bytes (or 512 if POSIXLY_CORRECT is set).
+
+The SIZE argument is an integer and optional unit (example: 10K is 10*1024).
+Units are K,M,G,T,P,E,Z,Y,R,Q (powers of 1024) or KB,MB,... (powers of 1000).
+Binary prefixes can be used, too: KiB=K, MiB=M, and so on.
+
+FIELD_LIST is a comma-separated list of columns to be included.  Valid
+field names are: 'source', 'fstype', 'itotal', 'iused', 'iavail', 'ipcent',
+'size', 'used', 'avail', 'pcent', 'file' and 'target' (see info page).
+
+GNU coreutils online help: <https://www.gnu.org/software/coreutils/>
+Full documentation <https://www.gnu.org/software/coreutils/df>
+or available locally via: info '(coreutils) df invocation'
+
+==================================================================
+## free — installed
+path:      /bin/free
+real path: /usr/bin/free
+package:   procps
+version:   free from procps-ng 4.0.4   (flag: -V)
+man page:  yes
+help flag: --help
+flags found in help+man:
+-b --bytes -c --committed --count -g --gibi --giga -h --help --human -k --kibi --kilo -l -L --line --lohi -m --mebi 
+--mega --pebi --peta -s --seconds --si -t --tebi --tera --total -v -V --version -w --wide 
+--- raw 'free --help' (first 60 lines) ---
+
+Usage:
+ free [options]
+
+Options:
+ -b, --bytes         show output in bytes
+     --kilo          show output in kilobytes
+     --mega          show output in megabytes
+     --giga          show output in gigabytes
+     --tera          show output in terabytes
+     --peta          show output in petabytes
+ -k, --kibi          show output in kibibytes
+ -m, --mebi          show output in mebibytes
+ -g, --gibi          show output in gibibytes
+     --tebi          show output in tebibytes
+     --pebi          show output in pebibytes
+ -h, --human         show human-readable output
+     --si            use powers of 1000 not 1024
+ -l, --lohi          show detailed low and high memory statistics
+ -L, --line          show output on a single line
+ -t, --total         show total for RAM + swap
+ -v, --committed     show committed memory and commit limit
+ -s N, --seconds N   repeat printing every N seconds
+ -c N, --count N     repeat printing N times, then exit
+ -w, --wide          wide output
+
+     --help     display this help and exit
+ -V, --version  output version information and exit
+
+For more details see free(1).
+
+==================================================================
+## ifconfig — installed
+path:      /sbin/ifconfig
+real path: /usr/sbin/ifconfig
+package:   net-tools
+version:   net-tools 2.10   (flag: --version)
+man page:  yes
+help flag: -h
+flags found in help+man:
+-a -i -s -v 
+--- raw 'ifconfig -h' (first 60 lines) ---
+    loop (Local Loopback) slip (Serial Line IP) cslip (VJ Serial Line IP) 
+    slip6 (6-bit Serial Line IP) cslip6 (VJ 6-bit Serial Line IP) adaptive (Adaptive Serial Line IP) 
+    ash (Ash) ether (Ethernet) ax25 (AMPR AX.25) 
+    netrom (AMPR NET/ROM) rose (AMPR ROSE) tunnel (IPIP Tunnel) 
+    ppp (Point-to-Point Protocol) hdlc ((Cisco)-HDLC) lapb (LAPB) 
+    arcnet (ARCnet) dlci (Frame Relay DLCI) frad (Frame Relay Access Device) 
+    sit (IPv6-in-IPv4) fddi (Fiber Distributed Data Interface) hippi (HIPPI) 
+    irda (IrLAP) ec (Econet) x25 (generic X.25) 
+    eui64 (Generic EUI-64) 
+    unix (UNIX Domain) inet (DARPA Internet) inet6 (IPv6) 
+    ax25 (AMPR AX.25) netrom (AMPR NET/ROM) rose (AMPR ROSE) 
+    ipx (Novell IPX) ddp (Appletalk DDP) ec (Econet) 
+    ash (Ash) x25 (CCITT X.25) 
+Usage:
+  ifconfig [-a] [-v] [-s] <interface> [[<AF>] <address>]
+  [add <address>[/<prefixlen>]]
+  [del <address>[/<prefixlen>]]
+  [[-]broadcast [<address>]]  [[-]pointopoint [<address>]]
+  [netmask <address>]  [dstaddr <address>]  [tunnel <address>]
+  [outfill <NN>] [keepalive <NN>]
+  [hw <HW> <address>]  [mtu <NN>]
+  [[-]trailers]  [[-]arp]  [[-]allmulti]
+  [multicast]  [[-]promisc]
+  [mem_start <NN>]  [io_addr <NN>]  [irq <NN>]  [media <type>]
+  [txqueuelen <NN>]
+  [name <newname>]
+  [[-]dynamic]
+  [up|down] ...
+
+  <HW>=Hardware Type.
+  List of possible hardware types:
+  <AF>=Address family. Default: inet
+  List of possible address families:
+
+==================================================================
+## arp — installed
+path:      /sbin/arp
+real path: /usr/sbin/arp
+package:   net-tools
+version:   net-tools 2.10   (flag: -V)
+man page:  yes
+help flag: -h
+flags found in help+man:
+-a -A -ae -d -D --delete --device -Ds -e -f --file -H --hw-type -i -n --numeric -p --protocol -s --set -t --use-device 
+-v --verbose -vn -vnD 
+--- raw 'arp -h' (first 60 lines) ---
+    ash (Ash) ether (Ethernet) ax25 (AMPR AX.25) 
+    netrom (AMPR NET/ROM) rose (AMPR ROSE) arcnet (ARCnet) 
+    dlci (Frame Relay DLCI) fddi (Fiber Distributed Data Interface) hippi (HIPPI) 
+    irda (IrLAP) x25 (generic X.25) eui64 (Generic EUI-64) 
+Usage:
+  arp [-vn]  [<HW>] [-i <if>] [-a] [<hostname>]             <-Display ARP cache
+  arp [-v]          [-i <if>] -d  <host> [pub]               <-Delete ARP entry
+  arp [-vnD] [<HW>] [-i <if>] -f  [<filename>]            <-Add entry from file
+  arp [-v]   [<HW>] [-i <if>] -s  <host> <hwaddr> [temp]            <-Add entry
+  arp [-v]   [<HW>] [-i <if>] -Ds <host> <if> [netmask <nm>] pub          <-''-
+
+        -a                       display (all) hosts in alternative (BSD) style
+        -e                       display (all) hosts in default (Linux) style
+        -s, --set                set a new ARP entry
+        -d, --delete             delete a specified entry
+        -v, --verbose            be verbose
+        -n, --numeric            don't resolve names
+        -i, --device             specify network interface (e.g. eth0)
+        -D, --use-device         read <hwaddr> from given device
+        -A, -p, --protocol       specify protocol family
+        -f, --file               read new entries from file or from /etc/ethers
+
+  <HW>=Use '-H <hw>' to specify hardware address type. Default: ether
+  List of possible hardware types (which support ARP):
+
+==================================================================
+## netstat — installed
+path:      /bin/netstat
+real path: /usr/bin/netstat
+package:   net-tools
+version:   net-tools 2.10   (flag: -V)
+man page:  yes
+help flag: -h
+flags found in help+man:
+-2 -4 -6 -6tuw -a -A --all --appletalk --ash --ax25 --bluetooth -c -C --cache -cnNe --context --continuous --ddp -e 
+--ec --econet --extend -f -F --fib -g --groups -h --help -i --inet --inet6 --interfaces --ip --ipx -l --l2cap 
+--listening -M --masquerade -n -N --netrom --nu --numeric --numeric-hosts --numeric-ports --numeric-users -o -p 
+--program --programs --protocol -r --raw --rfcomm --rose --route -s -S --sctp --statistics --symbolic -t --tcp --tcpip 
+--timers -u -U --udp --udplite --unix -v -V --verbose --version -vWeenNac -vWeenNcCF -vWnNcaeol -w -W --wide -x --x25 
+-Z 
+--- raw 'netstat -h' (first 60 lines) ---
+    inet (DARPA Internet) inet6 (IPv6) ax25 (AMPR AX.25) 
+    netrom (AMPR NET/ROM) rose (AMPR ROSE) ipx (Novell IPX) 
+    ddp (Appletalk DDP) x25 (CCITT X.25) 
+usage: netstat [-vWeenNcCF] [<Af>] -r         netstat {-V|--version|-h|--help}
+       netstat [-vWnNcaeol] [<Socket> ...]
+       netstat { [-vWeenNac] -i | [-cnNe] -M | -s [-6tuw] }
+
+        -r, --route              display routing table
+        -i, --interfaces         display interface table
+        -g, --groups             display multicast group memberships
+        -s, --statistics         display networking statistics (like SNMP)
+        -M, --masquerade         display masqueraded connections
+
+        -v, --verbose            be verbose
+        -W, --wide               don't truncate IP addresses
+        -n, --numeric            don't resolve names
+        --numeric-hosts          don't resolve host names
+        --numeric-ports          don't resolve port names
+        --numeric-users          don't resolve user names
+        -N, --symbolic           resolve hardware names
+        -e, --extend             display other/more information
+        -p, --programs           display PID/Program name for sockets
+        -o, --timers             display timers
+        -c, --continuous         continuous listing
+
+        -l, --listening          display listening server sockets
+        -a, --all                display all sockets (default: connected)
+        -F, --fib                display Forwarding Information Base (default)
+        -C, --cache              display routing cache instead of FIB
+        -Z, --context            display SELinux security context for sockets
+
+  <Socket>={-t|--tcp} {-u|--udp} {-U|--udplite} {-S|--sctp} {-w|--raw}
+           {-x|--unix} --ax25 --ipx --netrom
+  <AF>=Use '-6|-4' or '-A <af>' or '--<af>'; default: inet
+  List of possible address families (which support routing):
+
+==================================================================
+## route — installed
+path:      /sbin/route
+real path: /usr/sbin/route
+package:   net-tools
+version:   net-tools 2.10   (flag: --version)
+man page:  yes
+help flag: -h
+flags found in help+man:
+-1 -4 -6 -A -C --cache -CFvnNee -e -ee --extend -F -FC --fib -h --help -host --inet6 -n -net -nNvee --numeric -v -V 
+--verbose --version 
+--- raw 'route -h' (first 60 lines) ---
+    inet (DARPA Internet) inet6 (IPv6) ax25 (AMPR AX.25) 
+    netrom (AMPR NET/ROM) rose (AMPR ROSE) ipx (Novell IPX) 
+    ddp (Appletalk DDP) x25 (CCITT X.25) 
+Usage: route [-nNvee] [-FC] [<AF>]           List kernel routing tables
+       route [-v] [-FC] {add|del|flush} ...  Modify routing table for AF.
+
+       route {-h|--help} [<AF>]              Detailed usage syntax for specified AF.
+       route {-V|--version}                  Display version/author and exit.
+
+        -v, --verbose            be verbose
+        -n, --numeric            don't resolve names
+        -e, --extend             display other/more information
+        -F, --fib                display Forwarding Information Base (default)
+        -C, --cache              display routing cache instead of FIB
+
+  <AF>=Use -4, -6, '-A <af>' or '--<af>'; default: inet
+  List of possible address families (which support routing):
