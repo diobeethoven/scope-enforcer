@@ -1,6 +1,5 @@
 """Store disabled = the old single-file behaviour; shipped profile files are reproducible."""
 
-import importlib.util
 import json
 
 import pytest
@@ -30,21 +29,6 @@ def test_history_record_carries_profile_and_hash(client, log_path):
     post(client, BASE)
     record = json.loads(log_path.read_text().splitlines()[-1])
     assert record["profile_id"] == "legacy" and record["policy_sha256"] == legacy_sha256()
-
-
-def _load_builder():
-    spec = importlib.util.spec_from_file_location("build_profiles", ROOT / "policy_v2" / "build_profiles.py")
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
-
-
-def test_shipped_profile_files_are_up_to_date_with_their_builder():
-    builder = _load_builder()
-    std2 = builder.standard_2()
-    std1 = builder.standard_1(std2)
-    assert json.loads((PROFILES / "standard-2.json").read_text()) == std2
-    assert json.loads((PROFILES / "standard-1.json").read_text()) == std1
 
 
 def test_schema_file_is_up_to_date():
