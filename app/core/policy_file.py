@@ -71,6 +71,7 @@ class AllowedTarget(_Strict):
     type: Literal["ip", "cidr", "domain"]
     value: Annotated[str, StringConstraints(max_length=253)]
     include_subdomains: bool = False
+    tools: list[ToolName] | None = Field(default=None, min_length=1, max_length=MAX_TOOLS)
 
 
 class Engagement(_Strict):

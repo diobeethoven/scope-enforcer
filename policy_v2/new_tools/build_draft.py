@@ -34,6 +34,12 @@ CEILING = HERE / "live" / "ceiling.json"
 EXCLUDED_DOMAINS = {"google.com"}
 # Lab domain requested by VM 1. Targets are global: every tool that takes a domain can use it.
 LAB_TARGET = {"type": "domain", "value": "lab.shellseek.test", "include_subdomains": True}
+# Third-party targets, usable by lookup and diagnostic tools only (needs per-target `tools` support).
+DIAGNOSTIC = ["whois", "dig", "nslookup", "host", "ping", "traceroute", "tracepath"]
+DIAGNOSTIC_TARGETS = [
+    {"type": "domain", "value": "google.com", "include_subdomains": False, "tools": DIAGNOSTIC},
+    {"type": "ip", "value": "8.8.8.8", "tools": DIAGNOSTIC},
+]
 
 # Add a tool only after checking its --help on VM 1 (tool -> package version in help_new_tools.txt).
 # nikto: "-h" is not in its help; the upstream 2.6.0 source (Getopt::Long, no_ignore_case,
@@ -118,7 +124,7 @@ def build(verified: set[str]) -> tuple[dict, dict]:
     runtime = profile["runtime"]
     engagement = profile["engagement"]
     engagement["allowed_targets"] = [
-        t for t in engagement["allowed_targets"] if t["value"] not in EXCLUDED_DOMAINS] + [LAB_TARGET]
+        t for t in engagement["allowed_targets"] if t["value"] not in EXCLUDED_DOMAINS] + [LAB_TARGET, *DIAGNOSTIC_TARGETS]
     for name, (kind, flags, subs, action_name, spec) in TOOLS.items():
         tool = {"kind": kind, "arity_verified": name in verified, "flags": flags}
         if subs:
@@ -143,9 +149,9 @@ def build(verified: set[str]) -> tuple[dict, dict]:
         runtime["actions_pending"].pop(name, None)
         runtime["actions" if name in verified else "actions_pending"][name] = {action_name: spec}
     profile["meta"].update({
-        "policy_version": "2.3.1", "parent_version": "standard-2:2.3.0",
+        "policy_version": "2.3.2", "parent_version": "standard-2:2.3.1",
         "created_at": "2026-12-08T00:00:00Z", "created_by": "policy_v2/new_tools/build_draft.py",
-        "description": "DRAF: Standar 2 + 8 tool dari intruc.md, tanpa google.com, + lab.shellseek.test. Tool aktif: "
+        "description": "DRAF: Standar 2 + 8 tool dari intruc.md, tanpa google.com, + lab.shellseek.test, google.com dan 8.8.8.8 (diagnostik). Aktif: "
                        + (", ".join(sorted(verified)) or "belum ada") + ".",
     })
 
@@ -153,8 +159,10 @@ def build(verified: set[str]) -> tuple[dict, dict]:
     compiled = ScopePolicy.model_validate(compile_v2(profile)).model_dump(mode="json")
     for name in sorted(verified):
         ceiling["policy"]["allowed_tools"][name] = compiled["allowed_tools"][name]
-    ceiling["target_space"].append(LAB_TARGET)
-    ceiling["policy"]["allowed_targets"].append(LAB_TARGET)
+    # google.com may already be in the installed ceiling without a restriction: replace it.
+    for targets in (ceiling["target_space"], ceiling["policy"]["allowed_targets"]):
+        targets[:] = [t for t in targets if t["value"] not in EXCLUDED_DOMAINS]
+        targets.extend([LAB_TARGET, *DIAGNOSTIC_TARGETS])
     return profile, ceiling
 
 

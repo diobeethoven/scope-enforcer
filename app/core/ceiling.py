@@ -290,4 +290,8 @@ def check_within(profile: ScopePolicy, ceiling: Ceiling, cpolicy: ScopePolicy) -
         if not _target_in_space(target, space):
             out.append(Violation("TARGET_OUTSIDE", "engagement.allowed_targets",
                                  "target di luar ruang target ceiling"))
+        elif any(s.tools is not None and s.overlaps(target)
+                 and (target.tools is None or not set(target.tools) <= set(s.tools)) for s in space):
+            out.append(Violation("TARGET_TOOLS", "engagement.allowed_targets",
+                                 "pembatasan tool target lebih longgar dari ceiling"))
     return out[:200]

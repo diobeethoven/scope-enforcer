@@ -326,15 +326,25 @@ The three tokens are **mutually invalid** on each other's endpoints.
   admin through `/admin/v1` (not by the LLM, not per request). Rollback = activating an earlier version.
 - A broken policy / hash mismatch / ceiling violation → every request is DENY (`POLICY_UNAVAILABLE`); the service stays up.
 
+A target may name the only tools that can use it (added with 2.3.2):
+
+```json
+{ "type": "ip", "value": "8.8.8.8", "tools": ["ping", "traceroute"] }
+```
+
+Without `tools`, every tool may use the target. If several rules touch the same target (including a CIDR that
+contains it), every restriction applies. A profile cannot drop or widen a restriction set in the ceiling.
+A denied tool gets the reason code `TARGET_OUT_OF_SCOPE`.
+
 Check a policy file before using it:
 
 ```bash
 venv/bin/python -m app.core.policy_check policy_v2/scope_rules.v2.json
 ```
 
-### 6.4 Additional tools (`standard-2` 2.3.0)
+### 6.4 Additional tools (`standard-2` 2.3.2)
 
-Version 2.3.0 lives in the policy store, not in the files above. The request is `[tool, ...parameters, target]`,
+Version 2.3.2 lives in the policy store, not in the files above. The request is `[tool, ...parameters, target]`,
 and anything not listed for a tool is DENY.
 
 | Tool | Action | Target | Parameters | Decision |
@@ -357,6 +367,8 @@ until it is activated.
 
 Known limitations of these tools:
 
+- A target without a `tools` list (see below) is open to every tool. The lab domain `lab.shellseek.test`
+  (added in 2.3.1 for the four domain-only tools) has no list, so other tools that accept a domain can use it.
 - `whatweb` and `wafw00f` follow redirects by default, so a target can send them to a host outside the scope.
   They are ALLOW without the no-redirect flag; this is an accepted risk.
 - URL targets are not supported. According to their upstream sources, `gobuster` adds `http://` to a bare host
@@ -416,7 +428,7 @@ tests/                      # pytest suite
 venv/bin/python -m pytest -q
 ```
 
-Last run on this repository: **1386 tests passed**. The tests use no real secrets, run no pentest tools, and
+Last run on this repository: **1400 tests passed**. The tests use no real secrets, run no pentest tools, and
 use no network.
 
 ---
@@ -440,7 +452,7 @@ use no network.
    still run with ShellSeek's privileges. Combine it with network/OS restrictions on VM 1.
 3. **Policy coverage is intentionally narrow.** The policy files in this repository cover 23 tools (whois,
    dig/nslookup/host, nmap, traceroute, ping, and basic local info commands) with lab targets `10.99.99.1` and
-   `192.0.2.1`. The deployed `standard-2` 2.3.0 adds 8 recon and web tools (see [6.4](#64-additional-tools-standard-2-230)).
+   `192.0.2.1`. The deployed `standard-2` 2.3.2 adds 8 recon and web tools (see [6.4](#64-additional-tools-standard-2-232)).
    Any other tool is DENY.
 4. **Policy quality depends on its author.** The sources behind each rule are not all verified as the basis for the
    *decision*; this is still follow-up work.

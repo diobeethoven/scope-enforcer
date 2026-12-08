@@ -56,6 +56,20 @@ class TargetRule(_Strict):
     type: TargetType
     value: str
     include_subdomains: bool = False
+    # None: every tool may use this target. A list: only these tools (strictest rule wins).
+    tools: list[str] | None = Field(default=None, min_length=1)
+
+    def covers_domain(self, domain: str) -> bool:
+        return self.type == "domain" and (
+            domain == self.value or (self.include_subdomains and domain.endswith("." + self.value)))
+
+    def overlaps(self, other: "TargetRule") -> bool:
+        """True if at least one concrete target is described by both rules."""
+        if (self.type == "domain") != (other.type == "domain"):
+            return False
+        if self.type == "domain":
+            return self.covers_domain(other.value) or other.covers_domain(self.value)
+        return ipaddress.ip_network(self.value).overlaps(ipaddress.ip_network(other.value))
 
     @model_validator(mode="after")
     def check_value(self) -> "TargetRule":

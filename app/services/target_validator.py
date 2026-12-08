@@ -8,6 +8,7 @@ allowed_targets pada kebijakan administrator.
   yang diizinkan (CIDR yang diminta tidak boleh lebih luas dari scope).
 - Domain: cocok persis, atau subdomain (label-based) jika include_subdomains.
   Tidak ada pencocokan substring dan tidak ada resolusi DNS.
+- Target dengan daftar `tools` hanya boleh dipakai tool tersebut.
 - Fail-closed: tidak pernah melempar exception; tidak pasti -> tidak valid.
 - Alasan tidak memuat nilai input pengguna.
 """
@@ -19,6 +20,7 @@ from app.core.policy import ScopePolicy, TargetRule, get_policy
 from app.services.command_parser import ParsedCommand
 
 OUT_OF_SCOPE = "target: di luar scope yang diizinkan."
+TOOL_NOT_FOR_TARGET = "target: tool ini tidak diizinkan untuk target tersebut."
 CANNOT_VERIFY = "target: tidak dapat diverifikasi terhadap scope."
 LOCAL_MATCH = "local"
 
@@ -52,6 +54,23 @@ def _match_domain(normalized: str, rules: list[TargetRule]) -> TargetRule | None
     return None
 
 
+def _tool_permitted(command: ParsedCommand, rules: list[TargetRule]) -> bool:
+    """Every restricted rule that touches the requested target must list the tool. A requested
+    CIDR that merely contains a restricted address is restricted too."""
+    tool = command.request.tool
+    target = command.normalized_target
+    for rule in rules:
+        if rule.tools is None or tool in rule.tools:
+            continue
+        if command.target_type == "domain":
+            if rule.covers_domain(target):
+                return False
+        elif rule.type != "domain" and ipaddress.ip_network(target).overlaps(
+                ipaddress.ip_network(rule.value)):
+            return False
+    return True
+
+
 def _validate(command: ParsedCommand, policy: ScopePolicy) -> TargetValidationResult:
     rules = policy.allowed_targets
     if command.target_type == "local":
@@ -67,6 +86,8 @@ def _validate(command: ParsedCommand, policy: ScopePolicy) -> TargetValidationRe
 
     if rule is None:
         return TargetValidationResult(False, None, (OUT_OF_SCOPE,))
+    if not _tool_permitted(command, rules):
+        return TargetValidationResult(False, None, (TOOL_NOT_FOR_TARGET,))
     return TargetValidationResult(True, f"{rule.type}:{rule.value}", ())
 
 

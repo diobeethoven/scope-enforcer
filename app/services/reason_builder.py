@@ -55,7 +55,8 @@ def _build(
         # target
         if isinstance(target, TargetValidationResult) and target.valid:
             passed("TARGET_IN_SCOPE")
-        elif isinstance(target, TargetValidationResult) and target_validator.OUT_OF_SCOPE in target.reasons:
+        elif isinstance(target, TargetValidationResult) and (
+                {target_validator.OUT_OF_SCOPE, target_validator.TOOL_NOT_FOR_TARGET} & set(target.reasons)):
             violation("TARGET_OUT_OF_SCOPE")
         else:
             violation("TARGET_UNVERIFIABLE")

@@ -149,6 +149,24 @@
           "default": false,
           "title": "Include Subdomains",
           "type": "boolean"
+        },
+        "tools": {
+          "anyOf": [
+            {
+              "items": {
+                "pattern": "^[a-z0-9_-]{1,32}$",
+                "type": "string"
+              },
+              "maxItems": 100,
+              "minItems": 1,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tools"
         }
       },
       "required": [
