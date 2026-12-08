@@ -1,0 +1,887 @@
+# Help evidence for the new tools, generated 2026-12-08T19:48:19+07:00
+
+==================================================================
+## whatweb — installed
+path:      /usr/bin/whatweb
+real path: /usr/bin/whatweb
+package:   whatweb
+version:   0.5.5-1
+--- whatweb --help ---
+
+.$$$     $.                                   .$$$     $.
+$$$$     $$. .$$$  $$$ .$$$$$$.  .$$$$$$$$$$. $$$$     $$. .$$$$$$$. .$$$$$$.
+$ $$     $$$ $ $$  $$$ $ $$$$$$. $$$$$ $$$$$$ $ $$     $$$ $ $$   $$ $ $$$$$$.
+$ `$     $$$ $ `$  $$$ $ `$  $$$ $$' $ `$ `$$ $ `$     $$$ $ `$      $ `$  $$$'
+$. $     $$$ $. $$$$$$ $. $$$$$$ `$  $. $  :' $. $     $$$ $. $$$$   $. $$$$$.
+$::$  .  $$$ $::$  $$$ $::$  $$$     $::$     $::$  .  $$$ $::$      $::$  $$$$
+$;;$ $$$ $$$ $;;$  $$$ $;;$  $$$     $;;$     $;;$ $$$ $$$ $;;$      $;;$  $$$$
+$$$$$$ $$$$$ $$$$  $$$ $$$$  $$$     $$$$     $$$$$$ $$$$$ $$$$$$$$$ $$$$$$$$$'
+
+
+WhatWeb - Next generation web scanner version 0.5.5.
+Developed by Andrew Horton (urbanadventurer) and Brendan Coles (bcoles).
+Homepage: https://www.morningstarsecurity.com/research/whatweb
+
+Usage: whatweb [options] <URLs>
+
+TARGET SELECTION:
+  <TARGETs>			Enter URLs, hostnames, IP addresses, filenames or
+  				IP ranges in CIDR, x.x.x-x, or x.x.x.x-x.x.x.x
+  				format.
+  --input-file=FILE, -i		Read targets from a file. You can pipe
+				hostnames or URLs directly with -i /dev/stdin.
+
+TARGET MODIFICATION:
+  --url-prefix			Add a prefix to target URLs.
+  --url-suffix			Add a suffix to target URLs.
+  --url-pattern			Insert the targets into a URL.
+				e.g. example.com/%insert%/robots.txt
+
+AGGRESSION:
+The aggression level controls the trade-off between speed/stealth and
+reliability.
+  --aggression, -a=LEVEL	Set the aggression level. Default: 1.
+  1. Stealthy			Makes one HTTP request per target and also
+  				follows redirects.
+  3. Aggressive			If a level 1 plugin is matched, additional
+  				requests will be made.
+  4. Heavy			Makes a lot of HTTP requests per target. URLs
+  				from all plugins are attempted.
+
+HTTP OPTIONS:
+  --user-agent, -U=AGENT	Identify as AGENT instead of WhatWeb/0.5.5.
+  --header, -H			Add an HTTP header. eg "Foo:Bar". Specifying a
+				default header will replace it. Specifying an
+				empty value, e.g. "User-Agent:" will remove it.
+  --follow-redirect=WHEN	Control when to follow redirects. WHEN may be
+				`never', `http-only', `meta-only', `same-site',
+				or `always'. Default: always.
+  --max-redirects=NUM		Maximum number of redirects. Default: 10.
+
+AUTHENTICATION:
+  --user, -u=<user:password>	HTTP basic authentication.
+  --cookie, -c=COOKIES		Use cookies, e.g. 'name=value; name2=value2'.
+  --cookie-jar=FILE		Read cookies from a file.
+
+PROXY:
+  --proxy			<hostname[:port]> Set proxy hostname and port.
+				Default: 8080.
+  --proxy-user			<username:password> Set proxy user and password.
+
+PLUGINS:
+  --list-plugins, -l		List all plugins.
+  --info-plugins, -I=[SEARCH]	List all plugins with detailed information.
+				Optionally search with keywords in a comma
+				delimited list.
+  --search-plugins=STRING	Search plugins for a keyword.
+  --plugins, -p=LIST		Select plugins. LIST is a comma delimited set
+				of selected plugins. Default is all.
+				Each element can be a directory, file or plugin
+				name and can optionally have a modifier, +/-.
+				Examples: +/tmp/moo.rb,+/tmp/foo.rb
+				title,md5,+./plugins-disabled/
+				./plugins-disabled,-md5
+				-p + is a shortcut for -p +plugins-disabled.
+  --grep, -g=STRING|REGEXP	Search for STRING or a Regular Expression. Shows
+				only the results that match.
+				Examples: --grep "hello"
+				--grep "/he[l]*o/"
+  --custom-plugin=DEFINITION	Define a custom plugin named Custom-Plugin,
+				Examples: ":text=>'powered by abc'"
+				":version=>/powered[ ]?by ab[0-9]/"
+				":ghdb=>'intitle:abc \"powered by abc\"'"
+				":md5=>'8666257030b94d3bdb46e05945f60b42'"
+				"{:text=>'powered by abc'}"
+  --dorks=PLUGIN		List Google dorks for the selected plugin.
+
+OUTPUT:
+  --verbose, -v			Verbose output includes plugin descriptions.
+				Use twice for debugging.
+  --colour,--color=WHEN		control whether colour is used. WHEN may be
+				`never', `always', or `auto'.
+  --quiet, -q			Do not display brief logging to STDOUT.
+  --no-errors			Suppress error messages.
+
+LOGGING:
+  --log-brief=FILE		Log brief, one-line output.
+  --log-verbose=FILE		Log verbose output.
+  --log-errors=FILE		Log errors.
+  --log-xml=FILE		Log XML format.
+  --log-json=FILE		Log JSON format.
+  --log-sql=FILE		Log SQL INSERT statements.
+  --log-sql-create=FILE		Create SQL database tables.
+  --log-json-verbose=FILE	Log JSON Verbose format.
+  --log-magictree=FILE		Log MagicTree XML format.
+  --log-object=FILE		Log Ruby object inspection format.
+  --log-mongo-database		Name of the MongoDB database.
+  --log-mongo-collection	Name of the MongoDB collection.
+				Default: whatweb.
+  --log-mongo-host		MongoDB hostname or IP address.
+				Default: 0.0.0.0.
+  --log-mongo-username		MongoDB username. Default: nil.
+  --log-mongo-password		MongoDB password. Default: nil.
+  --log-elastic-index		Name of the index to store results. Default: whatweb
+  --log-elastic-host		Host:port of the elastic http interface. Default: 127.0.0.1:9200
+
+PERFORMANCE & STABILITY:
+  --max-threads, -t		Number of simultaneous threads. Default: 25.
+  --open-timeout		Time in seconds. Default: 15.
+  --read-timeout		Time in seconds. Default: 30.
+  --wait=SECONDS		Wait SECONDS between connections.
+				This is useful when using a single thread.
+
+HELP & MISCELLANEOUS:
+  --short-help			Short usage help.
+  --help, -h			Complete usage help.
+  --debug			Raise errors in plugins.
+  --version			Display version information.
+
+EXAMPLE USAGE:
+* Scan example.com.
+  ./whatweb example.com
+
+* Scan reddit.com slashdot.org with verbose plugin descriptions.
+  ./whatweb -v reddit.com slashdot.org
+
+* An aggressive scan of wired.com detects the exact version of WordPress.
+  ./whatweb -a 3 www.wired.com
+
+* Scan the local network quickly and suppress errors.
+  whatweb --no-errors 192.168.0.0/24
+
+* Scan the local network for https websites.
+  whatweb --no-errors --url-prefix https:// 192.168.0.0/24
+
+* Scan for crossdomain policies in the Alexa Top 1000.
+  ./whatweb -i plugin-development/alexa-top-100.txt \
+  --url-suffix /crossdomain.xml -p crossdomain_xml
+
+--- exit: 0 ---
+
+==================================================================
+## wafw00f — installed
+path:      /usr/bin/wafw00f
+real path: /usr/bin/wafw00f
+package:   wafw00f
+version:   2.3.1-1
+--- wafw00f -h ---
+Usage: wafw00f url1 [url2 [url3 ... ]]
+example: wafw00f http://www.victim.org/
+
+Options:
+  -h, --help            show this help message and exit
+  -v, --verbose         Enable verbosity, multiple -v options increase
+                        verbosity
+  -a, --findall         Find all WAFs which match the signatures, do not stop
+                        testing on the first one
+  -r, --noredirect      Do not follow redirections given by 3xx responses
+  -t TEST, --test=TEST  Test for one specific WAF
+  -o OUTPUT, --output=OUTPUT
+                        Write output to csv, json or text file depending on
+                        file extension. For stdout, specify - as filename.
+  -f FORMAT, --format=FORMAT
+                        Force output format to csv, json or text.
+  -i INPUT, --input-file=INPUT
+                        Read targets from a file. Input format can be csv,
+                        json or text. For csv and json, a `url` column name or
+                        element is required.
+  -l, --list            List all WAFs that WAFW00F is able to detect
+  -p PROXY, --proxy=PROXY
+                        Use an HTTP proxy to perform requests, examples:
+                        http://hostname:8080, socks5://hostname:1080,
+                        http://user:pass@hostname:8080
+  -V, --version         Print out the current version of WafW00f and exit.
+  -H HEADERS, --headers=HEADERS
+                        Pass custom headers via a text file to overwrite the
+                        default header set.
+  -T TIMEOUT, --timeout=TIMEOUT
+                        Set the timeout for the requests.
+  --no-colors           Disable ANSI colors in output.
+--- exit: 0 ---
+
+==================================================================
+## theharvester — installed
+path:      /usr/bin/theharvester
+real path: /usr/bin/theharvester
+package:   theharvester
+version:   4.11.1-0parrot3
+--- theharvester -h ---
+this command is deprecated, use theHarvester instead
+Read proxies.yaml from /etc/theHarvester/proxies.yaml
+*******************************************************************
+*  _   _                                            _             *
+* | |_| |__   ___    /\  /\__ _ _ ____   _____  ___| |_ ___ _ __  *
+* | __|  _ \ / _ \  / /_/ / _` | '__\ \ / / _ \/ __| __/ _ \ '__| *
+* | |_| | | |  __/ / __  / (_| | |   \ V /  __/\__ \ ||  __/ |    *
+*  \__|_| |_|\___| \/ /_/ \__,_|_|    \_/ \___||___/\__\___|_|    *
+*                                                                 *
+* theHarvester 4.11.1                                             *
+* Coded by Christian Martorella                                   *
+* Edge-Security Research                                          *
+* cmartorella@edge-security.com                                   *
+*                                                                 *
+*******************************************************************
+usage: theHarvester [-h] -d DOMAIN [-l LIMIT] [-S START] [-p] [-s]
+                    [--screenshot SCREENSHOT] [-e DNS_SERVER] [-t]
+                    [-r [DNS_RESOLVE]] [-n] [-c] [-f FILENAME] [-w WORDLIST]
+                    [-a] [-q] [-b SOURCE]
+
+theHarvester is used to gather open source intelligence (OSINT) on a company
+or domain.
+
+options:
+  -h, --help            show this help message and exit
+  -d, --domain DOMAIN   Company name or domain to search.
+  -l, --limit LIMIT     Limit the number of search results, default=500.
+  -S, --start START     Start with result number X, default=0.
+  -p, --proxies         Use proxies for requests, enter proxies in
+                        proxies.yaml.
+  -s, --shodan          Use Shodan to query discovered hosts.
+  --screenshot SCREENSHOT
+                        Take screenshots of resolved domains specify output
+                        directory: --screenshot output_directory
+  -e, --dns-server DNS_SERVER
+                        DNS server to use for lookup.
+  -t, --take-over       Check for takeovers.
+  -r, --dns-resolve [DNS_RESOLVE]
+                        Perform DNS resolution on subdomains with a resolver
+                        list or passed in resolvers, default False.
+  -n, --dns-lookup      Enable DNS server lookup, default False.
+  -c, --dns-brute       Perform a DNS brute force on the domain.
+  -f, --filename FILENAME
+                        Save the results to an XML and JSON file.
+  -w, --wordlist WORDLIST
+                        Specify a wordlist for API endpoint scanning.
+  -a, --api-scan        Scan for API endpoints.
+  -q, --quiet           Suppress missing API key warnings and reading the api-
+                        keys file.
+  -b, --source SOURCE   baidu, bevigil, bitbucket, brave, bufferoverun,
+                        builtwith, censys, certspotter, chaos, commoncrawl,
+                        criminalip, crtsh, dehashed, dnsdumpster, duckduckgo,
+                        dymo, fofa, fullhunt, github-code, gitlab,
+                        hackertarget, haveibeenpwned, hudsonrock, hunter,
+                        hunterhow, intelx, leakix, leaklookup, mojeek, netlas,
+                        onyphe, otx, pentesttools, projectdiscovery, rapiddns,
+                        robtex, rocketreach, securityscorecard,
+                        securityTrails, sherlockeye, shodan, shodanInternetDB,
+                        subdomaincenter, subdomainfinderc99, thc, threatcrowd,
+                        tomba, urlscan, venacus, virustotal, waybackarchive,
+                        whoisxml, windvane, yahoo, zoomeye
+--- exit: 0 ---
+
+==================================================================
+## dnsrecon — installed
+path:      /usr/bin/dnsrecon
+real path: /usr/share/dnsrecon/dnsrecon.py
+package:   dnsrecon
+version:   1.2.0-3
+--- dnsrecon -h ---
+usage: dnsrecon [-h] [-d DOMAIN] [-n NS_SERVER] [-r RANGE] [-D DICTIONARY]
+                [-f] [-a] [-s] [-b] [-y] [-k] [-w] [-z] [--threads THREADS]
+                [--lifetime LIFETIME] [--tcp] [--db DB] [-x XML] [-c CSV]
+                [-j JSON] [--iw] [--disable_check_recursion]
+                [--disable_check_bindversion] [-V] [-v] [-t TYPE]
+
+options:
+  -h, --help            show this help message and exit
+  -d, --domain DOMAIN   Target domain.
+  -n, --name_server NS_SERVER
+                        Domain server to use. If none is given, the SOA of the target will be used. Multiple servers can be specified using a comma separated list.
+  -r, --range RANGE     IP range for reverse lookup brute force in formats   (first-last) or in (range/bitmask).
+  -D, --dictionary DICTIONARY
+                        Dictionary file of subdomain and hostnames to use for brute force.
+  -f                    Filter out of brute force domain lookup, records that resolve to the wildcard defined IP address when saving records.
+  -a                    Perform AXFR with standard enumeration.
+  -s                    Perform a reverse lookup of IPv4 ranges in the SPF record with standard enumeration.
+  -b                    Perform Bing enumeration with standard enumeration.
+  -y                    Perform Yandex enumeration with standard enumeration.
+  -k                    Perform crt.sh enumeration with standard enumeration.
+  -w                    Perform deep whois record analysis and reverse lookup of IP ranges found through Whois when doing a standard enumeration.
+  -z                    Performs a DNSSEC zone walk with standard enumeration.
+  --threads THREADS     Number of threads to use in reverse lookups, forward lookups, brute force and SRV record enumeration.
+  --lifetime LIFETIME   Time to wait for a server to respond to a query. default is 3.0
+  --tcp                 Use TCP protocol to make queries.
+  --db DB               SQLite 3 file to save found records.
+  -x, --xml XML         XML file to save found records.
+  -c, --csv CSV         Save output to a comma separated value file.
+  -j, --json JSON       save output to a JSON file.
+  --iw                  Continue brute forcing a domain even if a wildcard record is discovered.
+  --disable_check_recursion
+                        Disables check for recursion on name servers
+  --disable_check_bindversion
+                        Disables check for BIND version on name servers
+  -V, --version         Show DNSrecon version
+  -v, --verbose         Enable verbose
+  -t, --type TYPE       Type of enumeration to perform.
+                        Possible types:
+                            std:      SOA, NS, A, AAAA, MX and SRV.
+                            rvl:      Reverse lookup of a given CIDR or IP range.
+                            brt:      Brute force domains and hosts using a given dictionary.
+                            srv:      SRV records.
+                            axfr:     Test all NS servers for a zone transfer.
+                            bing:     Perform Bing search for subdomains and hosts.
+                            yand:     Perform Yandex search for subdomains and hosts.
+                            crt:      Perform crt.sh search for subdomains and hosts.
+                            snoop:    Perform cache snooping against all NS servers for a given domain, testing
+                                      all with file containing the domains, file given with -D option.
+                        
+                            tld:      Remove the TLD of given domain and test against all TLDs registered in IANA.
+                            zonewalk: Perform a DNSSEC zone walk using NSEC records.
+--- exit: 0 ---
+
+==================================================================
+## amass — installed
+path:      /usr/bin/amass
+real path: /usr/bin/amass
+package:   amass
+version:   4.1.0-0parrot1
+--- amass -h ---
+
+        .+++:.            :                             .+++.
+      +W@@@@@@8        &+W@#               o8W8:      +W@@@@@@#.   oW@@@W#+
+     &@#+   .o@##.    .@@@o@W.o@@o       :@@#&W8o    .@#:  .:oW+  .@#+++&#&
+    +@&        &@&     #@8 +@W@&8@+     :@W.   +@8   +@:          .@8
+    8@          @@     8@o  8@8  WW    .@W      W@+  .@W.          o@#:
+    WW          &@o    &@:  o@+  o@+   #@.      8@o   +W@#+.        +W@8:
+    #@          :@W    &@+  &@+   @8  :@o       o@o     oW@@W+        oW@8
+    o@+          @@&   &@+  &@+   #@  &@.      .W@W       .+#@&         o@W.
+     WW         +@W@8. &@+  :&    o@+ #@      :@W&@&         &@:  ..     :@o
+     :@W:      o@# +Wo &@+        :W: +@W&o++o@W. &@&  8@#o+&@W.  #@:    o@+
+      :W@@WWWW@@8       +              :&W@@@@&    &W  .o#@@W&.   :W@WWW@@&
+        +o&&&&+.                                                    +oooo.
+
+                                                                      v4.1.0
+                                           OWASP Amass Project - @owaspamass
+                         In-depth Attack Surface Mapping and Asset Discovery
+
+
+Usage: amass intel|enum|db [options]
+
+  -h	Show the program usage message
+  -help
+    	Show the program usage message
+  -version
+    	Print the version number of this Amass binary
+
+
+Subcommands: 
+
+	amass intel - Discover targets for enumerations
+	amass enum  - Perform enumerations and network mapping
+	amass db    - Manipulate the Amass graph database
+
+The user's guide can be found here: 
+https://github.com/owasp-amass/amass/blob/master/doc/user_guide.md
+
+An example configuration file can be found here: 
+https://github.com/owasp-amass/amass/blob/master/examples/config.yaml
+
+The Amass tutorial can be found here: 
+https://github.com/owasp-amass/amass/blob/master/doc/tutorial.md
+
+--- exit: 0 ---
+--- amass enum -h ---
+
+        .+++:.            :                             .+++.
+      +W@@@@@@8        &+W@#               o8W8:      +W@@@@@@#.   oW@@@W#+
+     &@#+   .o@##.    .@@@o@W.o@@o       :@@#&W8o    .@#:  .:oW+  .@#+++&#&
+    +@&        &@&     #@8 +@W@&8@+     :@W.   +@8   +@:          .@8
+    8@          @@     8@o  8@8  WW    .@W      W@+  .@W.          o@#:
+    WW          &@o    &@:  o@+  o@+   #@.      8@o   +W@#+.        +W@8:
+    #@          :@W    &@+  &@+   @8  :@o       o@o     oW@@W+        oW@8
+    o@+          @@&   &@+  &@+   #@  &@.      .W@W       .+#@&         o@W.
+     WW         +@W@8. &@+  :&    o@+ #@      :@W&@&         &@:  ..     :@o
+     :@W:      o@# +Wo &@+        :W: +@W&o++o@W. &@&  8@#o+&@W.  #@:    o@+
+      :W@@WWWW@@8       +              :&W@@@@&    &W  .o#@@W&.   :W@WWW@@&
+        +o&&&&+.                                                    +oooo.
+
+                                                                      v4.1.0
+                                           OWASP Amass Project - @owaspamass
+                         In-depth Attack Surface Mapping and Asset Discovery
+
+
+Usage: amass enum [options] -d DOMAIN
+
+  -active
+    	Attempt zone transfers and certificate name grabs
+  -addr value
+    	IPs and ranges (192.168.1.1-254) separated by commas
+  -alts
+    	Enable generation of altered names
+  -asn value
+    	ASNs separated by commas (can be used multiple times)
+  -aw value
+    	Path to a different wordlist file for alterations
+  -awm value
+    	"hashcat-style" wordlist masks for name alterations
+  -bl value
+    	Blacklist of subdomain names that will not be investigated
+  -blf string
+    	Path to a file providing blacklisted subdomains
+  -brute
+    	Execute brute forcing after searches
+  -cidr value
+    	CIDRs separated by commas (can be used multiple times)
+  -config string
+    	Path to the YAML configuration file. Additional details below
+  -d value
+    	Domain names separated by commas (can be used multiple times)
+  -demo
+    	Censor output to make it suitable for demonstrations
+  -df value
+    	Path to a file providing root domain names
+  -dir string
+    	Path to the directory containing the output files
+  -dns-qps int
+    	Maximum number of DNS queries per second across all resolvers
+  -ef string
+    	Path to a file providing data sources to exclude
+  -exclude value
+    	Data source names separated by commas to be excluded
+  -h	Show the program usage message
+  -help
+    	Show the program usage message
+  -if string
+    	Path to a file providing data sources to include
+  -iface string
+    	Provide the network interface to send traffic through
+  -include value
+    	Data source names separated by commas to be included
+  -list
+    	Print the names of all available data sources
+  -log string
+    	Path to the log file where errors will be written
+  -max-depth int
+    	Maximum number of subdomain labels for brute forcing
+  -max-dns-queries int
+    	Deprecated flag to be replaced by dns-qps in version 4.0
+  -min-for-recursive int
+    	Subdomain labels seen before recursive brute forcing (Default: 1) (default 1)
+  -nf value
+    	Path to a file providing already known subdomain names (from other tools/sources)
+  -nocolor
+    	Disable colorized output
+  -norecursive
+    	Turn off recursive brute forcing
+  -o string
+    	Path to the text file containing terminal stdout/stderr
+  -oA string
+    	Path prefix used for naming all output files
+  -p value
+    	Ports separated by commas (default: 80, 443)
+  -passive
+    	Disable DNS resolution of names and dependent features
+  -r value
+    	IP addresses of untrusted DNS resolvers (can be used multiple times)
+  -rf value
+    	Path to a file providing untrusted DNS resolvers
+  -rqps int
+    	Maximum number of DNS queries per second for each untrusted resolver
+  -scripts string
+    	Path to a directory containing ADS scripts
+  -silent
+    	Disable all output during execution
+  -timeout int
+    	Number of minutes to let enumeration run before quitting
+  -tr value
+    	IP addresses of trusted DNS resolvers (can be used multiple times)
+  -trf value
+    	Path to a file providing trusted DNS resolvers
+  -trqps int
+    	Maximum number of DNS queries per second for each trusted resolver
+  -v	Output status / debug / troubleshooting info
+  -w value
+    	Path to a different wordlist file for brute forcing
+  -wm value
+    	"hashcat-style" wordlist masks for DNS brute forcing
+
+
+The user's guide can be found here: 
+https://github.com/owasp-amass/amass/blob/master/doc/user_guide.md
+
+An example configuration file can be found here: 
+https://github.com/owasp-amass/amass/blob/master/examples/config.yaml
+
+The Amass tutorial can be found here: 
+https://github.com/owasp-amass/amass/blob/master/doc/tutorial.md
+
+--- exit: 0 ---
+
+==================================================================
+## subfinder — installed
+path:      /usr/bin/subfinder
+real path: /usr/bin/subfinder
+package:   subfinder
+version:   2.12.0-0parrot2
+--- subfinder -h ---
+Subfinder is a subdomain discovery tool that discovers subdomains for websites by using passive online sources.
+
+Usage:
+  /usr/bin/subfinder [flags]
+
+Flags:
+INPUT:
+   -d, -domain string[]  domains to find subdomains for
+   -dL, -list string     file containing list of domains for subdomain discovery
+
+SOURCE:
+   -s, -sources string[]           specific sources to use for discovery (-s crtsh,github). Use -ls to display all available sources.
+   -recursive                      use only sources that can handle subdomains recursively rather than both recursive and non-recursive sources
+   -all                            use all sources for enumeration (slow)
+   -es, -exclude-sources string[]  sources to exclude from enumeration (-es alienvault,zoomeyeapi)
+
+FILTER:
+   -m, -match string[]   subdomain or list of subdomain to match (file or comma separated)
+   -f, -filter string[]   subdomain or list of subdomain to filter (file or comma separated)
+
+RATE-LIMIT:
+   -rl, -rate-limit int      maximum number of http requests to send per second (global)
+   -rls, -rate-limits value  maximum number of http requests to send per second for providers in key=value format (-rls hackertarget=10/m) (default ["github=30/m", "fullhunt=60/m", "pugrecon=10/s", "robtex=18446744073709551615/ms", "securitytrails=1/s", "shodan=1/s", "virustotal=4/m", "hackertarget=2/s", "waybackarchive=15/m", "whoisxmlapi=50/s", "securitytrails=2/s", "sitedossier=8/m", "netlas=1/s", "github=83/m", "hudsonrock=5/s"])
+   -t int                    number of concurrent goroutines for resolving (-active only) (default 10)
+
+UPDATE:
+   -up, -update                 update subfinder to latest version
+   -duc, -disable-update-check  disable automatic subfinder update check
+
+OUTPUT:
+   -o, -output string       file to write output to
+   -oJ, -json               write output in JSONL(ines) format
+   -oD, -output-dir string  directory to write output (-dL only)
+   -cs, -collect-sources    include all sources in the output (-json only)
+   -oI, -ip                 include host IP in output (-active only)
+
+CONFIGURATION:
+   -config string                flag config file (default "/tmp/tmp.m7ql8wVxp5/subfinder/config.yaml")
+   -pc, -provider-config string  provider config file (default "/tmp/tmp.m7ql8wVxp5/subfinder/provider-config.yaml")
+   -r string[]                   comma separated list of resolvers to use
+   -rL, -rlist string            file containing list of resolvers to use
+   -nW, -active                  display active subdomains only
+   -proxy string                 http proxy to use with subfinder
+   -ei, -exclude-ip              exclude IPs from the list of domains
+
+DEBUG:
+   -silent             show only subdomains in output
+   -version            show version of subfinder
+   -v                  show verbose output
+   -nc, -no-color      disable color in output
+   -ls, -list-sources  list all available sources
+   -stats              report source statistics
+
+OPTIMIZATION:
+   -timeout int   seconds to wait before timing out (default 30)
+   -max-time int  minutes to wait for enumeration results (default 10)
+
+--- exit: 0 ---
+
+==================================================================
+## nikto — installed
+path:      /usr/bin/nikto
+real path: /usr/bin/nikto
+package:   nikto
+version:   1:2.6.0-0parrot2
+--- nikto -Help ---
+
+   Options:
+       -Add-header         Add HTTP headers (can be used multiple times, one per header pair)
+       -ask+               Whether to ask about submitting updates
+                               yes   Ask about each (default)
+                               no    Don't ask, don't send
+                               auto  Don't ask, just send
+       -check6             Check if IPv6 is working (connects to ipv6.google.com or value set in nikto.conf)
+       -Cgidirs+           Scan these CGI dirs: "none", "all", or values like "/cgi/ /cgi-a/"
+       -config+            Use this config file
+       -Display+           Turn on/off display outputs:
+                               1     Show redirects
+                               2     Show cookies received
+                               3     Show all 200/OK responses
+                               4     Show URLs which require authentication
+                               D     Debug output
+                               E     Display all HTTP errors
+                               P     Print progress to STDOUT
+                               S     Scrub output of IPs and hostnames
+                               V     Verbose output
+       -dbcheck           Check database and other key files for syntax errors
+       -evasion+          Encoding technique:
+                               1     Random URI encoding (non-UTF8)
+                               2     Directory self-reference (/./)
+                               3     Premature URL ending
+                               4     Prepend long random string
+                               5     Fake parameter
+                               6     TAB as request spacer
+                               7     Change the case of the URL
+                               8     Use Windows directory separator (\)
+                               A     Use a carriage return (0x0d) as a request spacer
+                               B     Use binary value 0x0b as a request spacer
+        -followredirects   Follow 3xx redirects to new location
+        -Format+           Save file (-o) format:
+                               csv   Comma-separated-value
+                               json  JSON Format
+                               htm   HTML Format
+                               sql   Generic SQL (see docs for schema)
+                               txt   Plain text
+                               xml   XML Format
+                               (if not specified the format will be taken from the file extension passed to -output)
+       -Help              This help information
+       -host+             Target host/URL
+       -id+               Host authentication to use, format is id:pass or id:pass:realm
+       -ipv4                 IPv4 Only
+       -ipv6                 IPv6 Only
+       -key+              Client certificate key file
+       -list-plugins      List all available plugins, perform no testing
+       -maxtime+          Maximum testing time per host (e.g., 1h, 60m, 3600s)
+       -mutate+           Guess additional file names:
+                               1     Test all files with all root directories
+                               2     Guess for password file names
+                               3     Enumerate user names via Apache (/~user type requests)
+                               4     Enumerate user names via cgiwrap (/cgi-bin/cgiwrap/~user type requests)
+                               6     Attempt to guess directory names from the supplied dictionary file
+       -mutate-options    Provide information for mutates
+       -nocheck           Don't check for updates on startup
+       -nocookies         Do not use cookies from responses in requests
+       -nointeractive     Disables interactive features
+       -nolookup          Disables DNS lookups
+       -nossl             Disables the use of SSL
+       -noslash           Strip trailing slash from URL (e.g., '/admin/' to '/admin')
+       -no404             Disables nikto attempting to guess a 404 page
+       -Option            Over-ride an option in nikto.conf, can be issued multiple times
+       -output+           Write output to this file ('.' for auto-name)
+       -Pause+            Pause between tests (seconds)
+       -Platform+         Platform of target (nix, win, all)
+       -Plugins+          List of plugins to run (default: ALL)
+       -port+             Port to use (default 80)
+       -RSAcert+          Client certificate file
+       -root+             Prepend root value to all requests, format is /directory
+       -Save              Save positive responses to this directory ('.' for auto-name)
+       -ssl               Force ssl mode on port
+       -Tuning+           Scan tuning:
+                               1     Interesting File / Seen in logs
+                               2     Misconfiguration / Default File
+                               3     Information Disclosure
+                               4     Injection (XSS/Script/HTML)
+                               5     Remote File Retrieval - Inside Web Root
+                               6     Denial of Service
+                               7     Remote File Retrieval - Server Wide
+                               8     Command Execution / Remote Shell
+                               9     SQL Injection
+                               0     File Upload
+                               a     Authentication Bypass
+                               b     Software Identification
+                               c     Remote Source Inclusion
+                               d     WebService
+                               e     Administrative Console
+                               x     Reverse Tuning Options (i.e., include all except specified)
+       -timeout+          Timeout for requests (default 10 seconds)
+       -Userdbs           Load only user databases, not the standard databases
+                               all   Disable standard dbs and load only user dbs
+                               tests Disable only db_tests and load udb_tests
+       -useragent         Force User-Agent instead of pulling from database
+       -url+              Target host/URL (alias of -host)
+       -useproxy          Use the proxy defined in nikto.conf, or argument http://server:port
+       -Version           Print plugin and database versions
+       -vhost+            Virtual host (for Host header)
+       -404code           Ignore these HTTP codes as negative responses (always). Format is "302,301".
+       -404string         Ignore this string in response body content as negative response (always). Can be a regular expression.
+   		+ requires a value
+
+--- exit: 0 ---
+--- nikto -H ---
+
+   Options:
+       -Add-header         Add HTTP headers (can be used multiple times, one per header pair)
+       -ask+               Whether to ask about submitting updates
+                               yes   Ask about each (default)
+                               no    Don't ask, don't send
+                               auto  Don't ask, just send
+       -check6             Check if IPv6 is working (connects to ipv6.google.com or value set in nikto.conf)
+       -Cgidirs+           Scan these CGI dirs: "none", "all", or values like "/cgi/ /cgi-a/"
+       -config+            Use this config file
+       -Display+           Turn on/off display outputs:
+                               1     Show redirects
+                               2     Show cookies received
+                               3     Show all 200/OK responses
+                               4     Show URLs which require authentication
+                               D     Debug output
+                               E     Display all HTTP errors
+                               P     Print progress to STDOUT
+                               S     Scrub output of IPs and hostnames
+                               V     Verbose output
+       -dbcheck           Check database and other key files for syntax errors
+       -evasion+          Encoding technique:
+                               1     Random URI encoding (non-UTF8)
+                               2     Directory self-reference (/./)
+                               3     Premature URL ending
+                               4     Prepend long random string
+                               5     Fake parameter
+                               6     TAB as request spacer
+                               7     Change the case of the URL
+                               8     Use Windows directory separator (\)
+                               A     Use a carriage return (0x0d) as a request spacer
+                               B     Use binary value 0x0b as a request spacer
+        -followredirects   Follow 3xx redirects to new location
+        -Format+           Save file (-o) format:
+                               csv   Comma-separated-value
+                               json  JSON Format
+                               htm   HTML Format
+                               sql   Generic SQL (see docs for schema)
+                               txt   Plain text
+                               xml   XML Format
+                               (if not specified the format will be taken from the file extension passed to -output)
+       -Help              This help information
+       -host+             Target host/URL
+       -id+               Host authentication to use, format is id:pass or id:pass:realm
+       -ipv4                 IPv4 Only
+       -ipv6                 IPv6 Only
+       -key+              Client certificate key file
+       -list-plugins      List all available plugins, perform no testing
+       -maxtime+          Maximum testing time per host (e.g., 1h, 60m, 3600s)
+       -mutate+           Guess additional file names:
+                               1     Test all files with all root directories
+                               2     Guess for password file names
+                               3     Enumerate user names via Apache (/~user type requests)
+                               4     Enumerate user names via cgiwrap (/cgi-bin/cgiwrap/~user type requests)
+                               6     Attempt to guess directory names from the supplied dictionary file
+       -mutate-options    Provide information for mutates
+       -nocheck           Don't check for updates on startup
+       -nocookies         Do not use cookies from responses in requests
+       -nointeractive     Disables interactive features
+       -nolookup          Disables DNS lookups
+       -nossl             Disables the use of SSL
+       -noslash           Strip trailing slash from URL (e.g., '/admin/' to '/admin')
+       -no404             Disables nikto attempting to guess a 404 page
+       -Option            Over-ride an option in nikto.conf, can be issued multiple times
+       -output+           Write output to this file ('.' for auto-name)
+       -Pause+            Pause between tests (seconds)
+       -Platform+         Platform of target (nix, win, all)
+       -Plugins+          List of plugins to run (default: ALL)
+       -port+             Port to use (default 80)
+       -RSAcert+          Client certificate file
+       -root+             Prepend root value to all requests, format is /directory
+       -Save              Save positive responses to this directory ('.' for auto-name)
+       -ssl               Force ssl mode on port
+       -Tuning+           Scan tuning:
+                               1     Interesting File / Seen in logs
+                               2     Misconfiguration / Default File
+                               3     Information Disclosure
+                               4     Injection (XSS/Script/HTML)
+                               5     Remote File Retrieval - Inside Web Root
+                               6     Denial of Service
+                               7     Remote File Retrieval - Server Wide
+                               8     Command Execution / Remote Shell
+                               9     SQL Injection
+                               0     File Upload
+                               a     Authentication Bypass
+                               b     Software Identification
+                               c     Remote Source Inclusion
+                               d     WebService
+                               e     Administrative Console
+                               x     Reverse Tuning Options (i.e., include all except specified)
+       -timeout+          Timeout for requests (default 10 seconds)
+       -Userdbs           Load only user databases, not the standard databases
+                               all   Disable standard dbs and load only user dbs
+                               tests Disable only db_tests and load udb_tests
+       -useragent         Force User-Agent instead of pulling from database
+       -url+              Target host/URL (alias of -host)
+       -useproxy          Use the proxy defined in nikto.conf, or argument http://server:port
+       -Version           Print plugin and database versions
+       -vhost+            Virtual host (for Host header)
+       -404code           Ignore these HTTP codes as negative responses (always). Format is "302,301".
+       -404string         Ignore this string in response body content as negative response (always). Can be a regular expression.
+   		+ requires a value
+
+--- exit: 0 ---
+
+==================================================================
+## gobuster — installed
+path:      /usr/bin/gobuster
+real path: /usr/bin/gobuster
+package:   gobuster
+version:   3.8.2-0parrot4
+--- gobuster --help ---
+NAME:
+   gobuster - the tool you love
+
+USAGE:
+   gobuster command [command options]
+
+VERSION:
+   3.8.2
+
+AUTHORS:
+   Christian Mehlmauer (@firefart)
+   OJ Reeves (@TheColonial)
+
+COMMANDS:
+   dir      Uses directory/file enumeration mode
+   vhost    Uses VHOST enumeration mode (you most probably want to use the IP address as the URL parameter)
+   dns      Uses DNS subdomain enumeration mode
+   fuzz     Uses fuzzing mode. Replaces the keyword FUZZ in the URL, Headers and the request body
+   tftp     Uses TFTP enumeration mode
+   s3       Uses aws bucket enumeration mode
+   gcs      Uses gcs bucket enumeration mode
+   help, h  Shows a list of commands or help for one command
+
+GLOBAL OPTIONS:
+   --help, -h     show help
+   --version, -v  print the version
+--- exit: 0 ---
+--- gobuster dir --help ---
+NAME:
+   gobuster dir - Uses directory/file enumeration mode
+
+USAGE:
+   gobuster dir [command options] [arguments...]
+
+OPTIONS:
+   --url value, -u value                                    The target URL
+   --cookies value, -c value                                Cookies to use for the requests
+   --username value, -U value                               Username for Basic Auth
+   --password value, -P value                               Password for Basic Auth
+   --follow-redirect, -r                                    Follow redirects (default: false)
+   --headers value, -H value [ --headers value, -H value ]  Specify HTTP headers, -H 'Header1: val1' -H 'Header2: val2'
+   --no-canonicalize-headers, --nch                         Do not canonicalize HTTP header names. If set header names are sent as is (default: false)
+   --method value, -m value                                 the password to the p12 file (default: "GET")
+   --useragent value, -a value                              Set the User-Agent string (default: "gobuster/3.8.2")
+   --random-agent, --rua                                    Use a random User-Agent string (default: false)
+   --proxy value                                            Proxy to use for requests [http(s)://host:port] or [socks5://host:port]
+   --timeout value, --to value                              HTTP Timeout (default: 10s)
+   --no-tls-validation, -k                                  Skip TLS certificate verification (default: false)
+   --retry                                                  Should retry on request timeout (default: false)
+   --retry-attempts value, --ra value                       Times to retry on request timeout (default: 3)
+   --client-cert-pem value, --ccp value                     public key in PEM format for optional TLS client certificates]
+   --client-cert-pem-key value, --ccpk value                private key in PEM format for optional TLS client certificates (this key needs to have no password)
+   --client-cert-p12 value, --ccp12 value                   a p12 file to use for options TLS client certificates
+   --client-cert-p12-password value, --ccp12p value         the password to the p12 file
+   --tls-renegotiation                                      Enable TLS renegotiation (default: false)
+   --interface value, --iface value                         specify network interface to use. Can't be used with local-ip
+   --local-ip value                                         specify local ip of network interface to use. Can't be used with interface
+   --wordlist value, -w value                               Path to the wordlist. Set to - to use STDIN.
+   --delay value, -d value                                  Time each thread waits between requests (e.g. 1500ms) (default: 0s)
+   --threads value, -t value                                Number of concurrent threads (default: 10)
+   --wordlist-offset value, --wo value                      Resume from a given position in the wordlist (default: 0)
+   --output value, -o value                                 Output file to write results to (defaults to stdout)
+   --quiet, -q                                              Don't print the banner and other noise (default: false)
+   --no-progress, --np                                      Don't display progress (default: false)
+   --no-error, --ne                                         Don't display errors (default: false)
+   --pattern value, -p value                                File containing replacement patterns
+   --discover-pattern value, --pd value                     File containing replacement patterns applied to successful guesses
+   --no-color, --nc                                         Disable color output (default: false)
+   --debug                                                  enable debug output (default: false)
+   --status-codes value, -s value                           Positive status codes (will be overwritten with status-codes-blacklist if set). Can also handle ranges like 200,300-400,404
+   --status-codes-blacklist value, -b value                 Negative status codes (will override status-codes if set). Can also handle ranges like 200,300-400,404. (default: "404")
+   --extensions value, -x value                             File extension(s) to search for
+   --extensions-file value, -X value                        Read file extension(s) to search from the file
+   --expanded, -e                                           Expanded mode, print full URLs (default: false)
+   --no-status, -n                                          Don't print status codes (default: false)
+   --hide-length, --hl                                      Hide the length of the body in the output (default: false)
+   --add-slash, -f                                          Append / to each request (default: false)
+   --discover-backup, --db                                  Upon finding a file search for backup files by appending multiple backup extensions (default: false)
+   --exclude-length value, --xl value                       exclude the following content lengths (completely ignores the status). You can separate multiple lengths by comma and it also supports ranges like 203-206
+   --force                                                  Continue even if the prechecks fail. Please only use this if you know what you are doing, it can lead to unexpected results. (default: false)
+   --help, -h                                               show help
+--- exit: 0 ---
+
+==================================================================
+## gobuster wordlist
+-rw-r--r-- 1 root root 35849 Nov 17  2014 /usr/share/wordlists/dirb/common.txt
+
+# end
