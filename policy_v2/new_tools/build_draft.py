@@ -34,10 +34,11 @@ CEILING = HERE / "live" / "ceiling.json"
 EXCLUDED_DOMAINS = {"google.com"}
 
 # Add a tool only after checking its --help on VM 1 (tool -> package version in help_new_tools.txt).
-# nikto is missing: its help does not list "-h", the flag VM 1 sends.
+# nikto: "-h" is not in its help; the upstream 2.6.0 source (Getopt::Long, no_ignore_case,
+# auto_abbrev) reads it as an abbreviation of "-host".
 VERSIONS = {"whatweb": "0.5.5-1", "wafw00f": "2.3.1-1", "theharvester": "4.11.1-0parrot3",
             "dnsrecon": "1.2.0-3", "amass": "4.1.0-0parrot1", "subfinder": "2.12.0-0parrot2",
-            "gobuster": "3.8.2-0parrot4"}
+            "nikto": "1:2.6.0-0parrot2", "gobuster": "3.8.2-0parrot4"}
 VERIFIED = set(VERSIONS)
 
 WORDLIST = "/usr/share/wordlists/dirb/common.txt"
@@ -131,11 +132,16 @@ def build(verified: set[str]) -> tuple[dict, dict]:
                     "note": "flag dan arity cocok dengan --help; bukan pembenaran keputusan",
                     "verified": True, "supports": "arity"}]}
                 for key, rule in flags.items()}
+            if name == "nikto":  # not in the help text: cite the source code instead
+                tool["flags"]["-h"]["sources"][-1] = {
+                    "type": "tool_doc", "supports": "arity", "verified": True,
+                    "ref": "https://github.com/sullo/nikto/blob/2.6.0/program/plugins/nikto_core.plugin",
+                    "note": "-h = singkatan -host (kode sumber upstream, bukan paket Parrot)"}
         profile["tools"][name] = tool
         runtime["actions_pending"].pop(name, None)
         runtime["actions" if name in verified else "actions_pending"][name] = {action_name: spec}
     profile["meta"].update({
-        "policy_version": "2.2.0", "parent_version": "standard-2:2.1.0",
+        "policy_version": "2.3.0", "parent_version": "standard-2:2.2.0",
         "created_at": "2026-12-08T00:00:00Z", "created_by": "policy_v2/new_tools/build_draft.py",
         "description": "DRAF: Standar 2 + 8 tool dari intruc.md, tanpa google.com. Tool aktif: "
                        + (", ".join(sorted(verified)) or "belum ada") + ".",
