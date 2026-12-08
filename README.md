@@ -332,6 +332,38 @@ Check a policy file before using it:
 venv/bin/python -m app.core.policy_check policy_v2/scope_rules.v2.json
 ```
 
+### 6.4 Additional tools (`standard-2` 2.3.0)
+
+Version 2.3.0 lives in the policy store, not in the files above. The request is `[tool, ...parameters, target]`,
+and anything not listed for a tool is DENY.
+
+| Tool | Action | Target | Parameters | Decision |
+|---|---|---|---|---|
+| `whatweb` | `web_fingerprint` | IP, domain | none (optional `-a 1`, `--follow-redirect=never`) | ALLOW (`-a 3` WARNING) |
+| `wafw00f` | `web_fingerprint` | IP, domain | none (optional `--noredirect`) | ALLOW |
+| `theharvester` | `osint_harvest` | domain | `-b <public source> -d` | ALLOW |
+| `dnsrecon` | `dns_enum` | domain | `-d` (optional `-t std`) | ALLOW |
+| `amass` | `subdomain_enum` | domain | `enum -passive -d` | ALLOW |
+| `subfinder` | `subdomain_enum` | domain | `-d` | ALLOW |
+| `nikto` | `web_scan` | IP, domain | `-h` | WARNING |
+| `gobuster` | `dir_enum` | IP, domain | `dir -w /usr/share/wordlists/dirb/common.txt -u` (optional `-t`) | WARNING (`-t` above 30 DENY) |
+
+`policy_v2/new_tools/build_draft.py` generates the profile and the matching ceiling. It needs copies of the
+active profile and the installed ceiling in `policy_v2/new_tools/live/` (not committed, they hold the real
+target list). Flags were checked against the help text in `policy_v2/new_tools/help_new_tools.txt`.
+
+Install order: ceiling (root) → "Check only" → upload → dry run → **activate**. An uploaded version is not used
+until it is activated.
+
+Known limitations of these tools:
+
+- `whatweb` and `wafw00f` follow redirects by default, so a target can send them to a host outside the scope.
+  They are ALLOW without the no-redirect flag; this is an accepted risk.
+- URL targets are not supported. According to their upstream sources, `gobuster` adds `http://` to a bare host
+  and `wafw00f` adds `https://`, so `wafw00f` cannot test an HTTP-only service this way.
+- `nikto -h` is not in the help text. It was verified as an abbreviation of `-host` from the upstream 2.6.0
+  source, not from the installed package.
+
 ---
 
 ## 7. Configuration
@@ -406,9 +438,10 @@ use no network.
    force VM 1 to verify the signature. If ShellSeek executes without verifying, the protection is gone.
 2. **It validates *structured* commands; it is not a sandbox.** There is no process or network isolation here; tools
    still run with ShellSeek's privileges. Combine it with network/OS restrictions on VM 1.
-3. **Policy coverage is intentionally narrow.** Currently 23 tools (whois, dig/nslookup/host, nmap, traceroute, ping,
-   and basic local info commands) with lab targets `10.99.99.1` and `192.0.2.1`. Any other tool is DENY. This is
-   safe, but it does not yet cover the wider set of web pentest tools.
+3. **Policy coverage is intentionally narrow.** The policy files in this repository cover 23 tools (whois,
+   dig/nslookup/host, nmap, traceroute, ping, and basic local info commands) with lab targets `10.99.99.1` and
+   `192.0.2.1`. The deployed `standard-2` 2.3.0 adds 8 recon and web tools (see [6.4](#64-additional-tools-standard-2-230)).
+   Any other tool is DENY.
 4. **Policy quality depends on its author.** The sources behind each rule are not all verified as the basis for the
    *decision*; this is still follow-up work.
 5. **There is no duration-based risk factor yet**, and every WARNING (other than DENY) can be approved by a human
