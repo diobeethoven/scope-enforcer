@@ -9,3 +9,6 @@ __pycache__/
 
 # Log runtime
 app/storage/history_log.jsonl
+
+# File swap editor
+*.swp
