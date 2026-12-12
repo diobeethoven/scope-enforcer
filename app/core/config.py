@@ -41,6 +41,15 @@ class Settings(BaseSettings):
     # Lokasi file kebijakan dan history
     scope_rules_path: Path = Path("policy_v2/scope_rules.v2.json")
     history_log_path: Path = Path("app/storage/history_log.jsonl")
+    # Rantai hash (HMAC) pada history log, agar perubahan terdeteksi. Off: format record tidak berubah.
+    history_hash_chain: bool = False
+
+    # Aturan berbasis sesi per requested_by (in-memory, satu proses). Off: setiap perintah dinilai sendiri.
+    session_rules_enabled: bool = False
+    session_window_seconds: int = Field(default=600, ge=10, le=86400)
+    session_max_requests: int = Field(default=30, ge=1, le=1000)
+    session_max_denials: int = Field(default=5, ge=1, le=1000)
+    session_max_targets: int = Field(default=5, ge=1, le=1000)
 
     # Konfigurasi server
     host: str = "127.0.0.1"

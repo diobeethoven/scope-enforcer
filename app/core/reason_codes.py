@@ -57,6 +57,13 @@ CODES: dict[str, CodeInfo] = {
     "HISTORY_LOG_FAILED": _v("request", "Pencatatan riwayat gagal; ditolak (fail-closed)."),
     # ---- violations: target / tool / action ----
     "TARGET_OUT_OF_SCOPE": _v("target", "Target berada di luar daftar target yang diizinkan."),
+    "TARGET_DNS_MISMATCH": _v("target", "Hasil DNS target tidak dapat diverifikasi atau berada di luar scope."),
+    "ENGAGEMENT_NOT_ACTIVE": _v("request", "Di luar masa berlaku engagement."),
+    "SESSION_RATE_LIMITED": _v("request", "Terlalu banyak permintaan dalam satu jendela sesi."),
+    "SESSION_REQUEST_REPLAYED": _v("request", "request_id sudah pernah dipakai dalam jendela sesi."),
+    "SESSION_UNVERIFIABLE": _v("request", "Aturan sesi tidak dapat diperiksa; ditolak (fail-closed)."),
+    "SESSION_REPEATED_DENIALS": _w("request", "Sesi ini berulang kali ditolak; perlu peninjauan manusia."),
+    "SESSION_TARGET_SPREAD": _w("request", "Sesi ini menyentuh terlalu banyak target; perlu peninjauan manusia."),
     "TARGET_UNVERIFIABLE": _v("target", "Target tidak dapat diverifikasi terhadap kebijakan."),
     "TOOL_NOT_ALLOWED": _v("tool", "Tool tidak ada dalam daftar yang diizinkan."),
     "ACTION_NOT_ALLOWED": _v("action", "Action tidak diizinkan untuk tool ini."),
@@ -103,7 +110,9 @@ def severity_of(code: str) -> str | None:
     return info.kind if info and info.kind in ("violation", "warning") else None
 
 
-# WARNING reason codes a human may NOT approve. Empty today: every existing warning code means
+# WARNING reason codes a human may NOT approve. Every command warning means
 # "needs human review". Add a code here to make such a WARNING non-approvable (approvable=false and
 # /api/v1/approve answers not_approvable). Never contains violation codes (those are DENY).
-NOT_APPROVABLE_CODES: frozenset[str] = frozenset()
+# Session warnings are not approvable: /api/v1/approve evaluates the command without session state, so it
+# could not confirm them. The block ends when the session window has passed.
+NOT_APPROVABLE_CODES: frozenset[str] = frozenset({"SESSION_REPEATED_DENIALS", "SESSION_TARGET_SPREAD"})

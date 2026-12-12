@@ -316,6 +316,7 @@ def compile_v2(data: dict) -> dict[str, Any]:
         "default_policy": runtime["default_policy"],
         "global_rules": runtime["global_rules"],
         "allowed_targets": data["engagement"]["allowed_targets"],
+        **{k: data["engagement"][k] for k in ("valid_from", "valid_until") if data["engagement"].get(k)},
         "allowed_tools": tools,
         "risk_policy": runtime["risk_policy"],
     }

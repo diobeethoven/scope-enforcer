@@ -7,13 +7,18 @@ allowed_targets pada kebijakan administrator.
 - IP/CIDR: target diperlakukan sebagai jaringan; harus subnet_of jaringan
   yang diizinkan (CIDR yang diminta tidak boleh lebih luas dari scope).
 - Domain: cocok persis, atau subdomain (label-based) jika include_subdomains.
-  Tidak ada pencocokan substring dan tidak ada resolusi DNS.
+  Tidak ada pencocokan substring.
+- Domain dengan `resolves_to`: nama di-resolve (IPv4 dan IPv6) dan SEMUA alamat harus berada di
+  dalam jaringan itu; gagal atau melewati batas waktu -> tidak valid. Tool di VM 1 me-resolve
+  sendiri, jadi ini tidak menahan DNS rebinding. Tanpa `resolves_to` tidak ada resolusi DNS.
 - Target dengan daftar `tools` hanya boleh dipakai tool tersebut.
 - Fail-closed: tidak pernah melempar exception; tidak pasti -> tidak valid.
 - Alasan tidak memuat nilai input pengguna.
 """
 
 import ipaddress
+import socket
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 
 from app.core.policy import ScopePolicy, TargetRule, get_policy
@@ -22,7 +27,10 @@ from app.services.command_parser import ParsedCommand
 OUT_OF_SCOPE = "target: di luar scope yang diizinkan."
 TOOL_NOT_FOR_TARGET = "target: tool ini tidak diizinkan untuk target tersebut."
 CANNOT_VERIFY = "target: tidak dapat diverifikasi terhadap scope."
+DNS_MISMATCH = "target: hasil DNS tidak dapat diverifikasi atau berada di luar scope."
 LOCAL_MATCH = "local"
+DNS_TIMEOUT_SECONDS = 3.0
+_resolver = ThreadPoolExecutor(max_workers=4, thread_name_prefix="dns")
 
 
 @dataclass(frozen=True)
@@ -71,6 +79,28 @@ def _tool_permitted(command: ParsedCommand, rules: list[TargetRule]) -> bool:
     return True
 
 
+def _lookup(domain: str) -> list[str]:
+    return [info[4][0] for info in socket.getaddrinfo(domain, None, type=socket.SOCK_STREAM)]
+
+
+def resolve(domain: str) -> list[str]:
+    """Semua alamat domain. Gagal atau terlalu lama -> exception."""
+    return _resolver.submit(_lookup, domain).result(timeout=DNS_TIMEOUT_SECONDS)
+
+
+def _dns_permitted(domain: str, rules: list[TargetRule]) -> bool:
+    pins = [rule.resolves_to for rule in rules if rule.resolves_to and rule.covers_domain(domain)]
+    if not pins:
+        return True
+    try:
+        addresses = [ipaddress.ip_address(a) for a in resolve(domain)]
+        return bool(addresses) and all(
+            any(address in ipaddress.ip_network(net) for net in pin)
+            for pin in pins for address in addresses)
+    except Exception:
+        return False
+
+
 def _validate(command: ParsedCommand, policy: ScopePolicy) -> TargetValidationResult:
     rules = policy.allowed_targets
     if command.target_type == "local":
@@ -88,6 +118,8 @@ def _validate(command: ParsedCommand, policy: ScopePolicy) -> TargetValidationRe
         return TargetValidationResult(False, None, (OUT_OF_SCOPE,))
     if not _tool_permitted(command, rules):
         return TargetValidationResult(False, None, (TOOL_NOT_FOR_TARGET,))
+    if command.target_type == "domain" and not _dns_permitted(command.normalized_target, rules):
+        return TargetValidationResult(False, None, (DNS_MISMATCH,))
     return TargetValidationResult(True, f"{rule.type}:{rule.value}", ())
 
 

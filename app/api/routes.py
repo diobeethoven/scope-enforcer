@@ -31,6 +31,7 @@ from app.schemas.response_schema import (
 )
 from app.services.decision_engine import evaluate, policy_unavailable_outcome
 from app.services.history_logger import log_outcome
+from app.services.session_guard import apply_session_rules
 
 router = APIRouter()
 
@@ -127,7 +128,7 @@ def _approval_enabled() -> bool:
 
 
 def _process(data: Any):
-    outcome = _evaluate(data)
+    outcome = apply_session_rules(_evaluate(data), data)   # hanya memperketat; off = tidak berubah
     response = log_outcome(outcome)
     response = _sign_if_allowed(outcome, response)
     if response.decision == Decision.WARNING and _approval_enabled():

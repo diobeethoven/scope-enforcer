@@ -14,7 +14,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field, ValidationError, model_validator
+from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, ValidationError, model_validator
 
 from app.core.config import get_settings
 from app.schemas.response_schema import Decision, RiskLevel
@@ -58,6 +58,8 @@ class TargetRule(_Strict):
     include_subdomains: bool = False
     # None: every tool may use this target. A list: only these tools (strictest rule wins).
     tools: list[str] | None = Field(default=None, min_length=1)
+    # Domain only: every address the domain resolves to must be inside one of these IPv4 networks.
+    resolves_to: list[str] | None = Field(default=None, min_length=1)
 
     def covers_domain(self, domain: str) -> bool:
         return self.type == "domain" and (
@@ -73,6 +75,12 @@ class TargetRule(_Strict):
 
     @model_validator(mode="after")
     def check_value(self) -> "TargetRule":
+        if self.resolves_to is not None:
+            if self.type != "domain":
+                raise ValueError("resolves_to hanya untuk domain.")
+            for item in self.resolves_to:
+                if ipaddress.ip_network(item, strict=True).version != 4:
+                    raise ValueError("hanya IPv4 yang didukung.")
         if self.type == "ip":
             if ipaddress.ip_address(self.value).version != 4:
                 raise ValueError("hanya IPv4 yang didukung.")
@@ -318,6 +326,9 @@ class ScopePolicy(_Strict):
     policy_version: str = Field(min_length=1)
     profile_id: str | None = None      # set for policies that come from the policy store
     scope_name: str = Field(min_length=1)
+    # Masa berlaku engagement (opsional). Di luar jendela ini semua permintaan DENY.
+    valid_from: AwareDatetime | None = None
+    valid_until: AwareDatetime | None = None
     default_policy: Literal["DENY"]  # kebijakan default WAJIB DENY
     global_rules: GlobalRules
     # Daftar kosong adalah kebijakan VALID: semua target di luar scope -> DENY.
@@ -325,6 +336,12 @@ class ScopePolicy(_Strict):
     allowed_tools: dict[str, ToolRule] = Field(min_length=1)
     risk_policy: dict[RiskLevel, Decision]
     explicit_deny_tools: dict[str, ExplicitDenyRule] = Field(default_factory=dict)
+
+    @model_validator(mode="after")
+    def check_validity_window(self) -> "ScopePolicy":
+        if self.valid_from and self.valid_until and self.valid_until <= self.valid_from:
+            raise ValueError("valid_until harus setelah valid_from.")
+        return self
 
     @model_validator(mode="after")
     def check_explicit_deny(self) -> "ScopePolicy":

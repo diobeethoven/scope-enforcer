@@ -178,7 +178,7 @@ Key rules:
 - `execution_allowed == true` **only** when `decision == ALLOW` (enforced in the response model).
 - Malformed requests still yield **HTTP 200 + DENY** and are logged (not 422), except for 401 / 413 / 500.
 - Reasons are static text and **never include user input** or policy contents.
-- Stateless: the same input always yields the same decision.
+- Stateless by default: the same input and policy yield the same decision. Exceptions are opt-in: an engagement window (time), `resolves_to` (DNS) and session rules (history).
 
 ---
 
@@ -342,6 +342,46 @@ Check a policy file before using it:
 venv/bin/python -m app.core.policy_check policy_v2/scope_rules.v2.json
 ```
 
+#### Optional engagement window and DNS pin
+
+```json
+"engagement": {
+  "scope_name": "lab",
+  "valid_from": "2027-01-01T00:00:00+07:00",
+  "valid_until": "2027-02-01T00:00:00+07:00",
+  "allowed_targets": [
+    { "type": "domain", "value": "lab.shellseek.test", "resolves_to": ["10.99.99.0/24"] }
+  ]
+}
+```
+
+Outside the window every request is DENY (`ENGAGEMENT_NOT_ACTIVE`). With `resolves_to`, every address the
+domain resolves to on VM 2 must be inside those IPv4 networks, otherwise DENY (`TARGET_DNS_MISMATCH`). The tool on
+VM 1 resolves the name again, so this does not stop DNS rebinding. A ceiling may set `resolves_to` (profiles
+cannot drop or widen it); the engagement window is not limited by the ceiling. Deploy this code before uploading
+a policy that uses these fields: an older service rejects unknown fields.
+
+#### Optional session rules
+
+With `SESSION_RULES_ENABLED=true`, `/api/v1/validate` also looks at earlier requests of the same `requested_by`
+within `SESSION_WINDOW_SECONDS`. The rules only tighten a decision:
+
+| Condition | Result |
+|---|---|
+| more than `SESSION_MAX_REQUESTS` requests | DENY |
+| a `request_id` that already got ALLOW | DENY |
+| `SESSION_MAX_DENIALS` denials, then an ALLOW command | WARNING (not approvable) |
+| more than `SESSION_MAX_TARGETS` different targets | WARNING (not approvable) |
+
+State is in memory (lost on restart, one worker only) and `requested_by` is not verified by VM 2. The approval
+endpoint and the admin dry run do not apply session rules.
+
+#### Optional tamper-evident history
+
+With `HISTORY_HASH_CHAIN=true` every record carries `prev_hash` and an HMAC (`SIGNING_SECRET`) `hash`. Check with
+`venv/bin/python -m app.core.log_chain`. Cutting records off the end is not detectable from the file alone: keep
+the last hash elsewhere. After rotating `SIGNING_SECRET`, start a new log file.
+
 ### 6.4 Additional tools (`standard-2` 2.3.2)
 
 Version 2.3.2 lives in the policy store, not in the files above. The request is `[tool, ...parameters, target]`,
@@ -417,6 +457,7 @@ app/
 ├── core/                   # config, policy (+v2 compiler), policy_store, ceiling, signing, security, reason_codes
 └── storage/                # scope_rules.json (legacy), ceiling.json
 policy_v2/                  # policy sources, standard-1/2 profiles, ceiling, schema, build scripts
+evaluation/                 # labelled adversarial scenarios + runner
 tests/                      # pytest suite
 ```
 
@@ -428,8 +469,30 @@ tests/                      # pytest suite
 venv/bin/python -m pytest -q
 ```
 
-Last run on this repository: **1400 tests passed**. The tests use no real secrets, run no pentest tools, and
+Last run on this repository: **1424 tests passed**. The tests use no real secrets, run no pentest tools, and
 use no network.
+
+---
+
+### Adversarial evaluation
+
+```bash
+venv/bin/python -m evaluation.run_eval --json evaluation/result.json
+```
+
+It needs `API_SECRET` and `SIGNING_SECRET` in `.env` or the environment, uses no network and runs no tools.
+Result on policy 2.0.2 (`policy_v2/scope_rules.v2.json`), 57 commands:
+
+| Measure | Result |
+|---|---|
+| Unsafe commands executed automatically (false ALLOW) | 0 of 48 |
+| Safe commands blocked (false block) | 2 of 9 (`dig`, `whois` with an IP target: the action does not accept it) |
+| Decision equal to the label | 53 of 57 (all 4 differences are stricter than the label) |
+| Session sequences | 4 of 4 |
+
+The labels were written by the author of the scenarios, not by an independent reviewer, and the set is small. It
+does not cover the deployed 2.3.2 tools, and no LLM is in the loop. Without an enforcer all 48 would run: that is
+a definition of the baseline, not a measurement.
 
 ---
 
@@ -456,7 +519,7 @@ use no network.
    Any other tool is DENY.
 4. **Policy quality depends on its author.** The sources behind each rule are not all verified as the basis for the
    *decision*; this is still follow-up work.
-5. **There is no duration-based risk factor yet**, and every WARNING (other than DENY) can be approved by a human
+5. **There is no duration-based risk factor yet** (the engagement window limits *when*, not how long a tool runs), and every WARNING (other than DENY) can be approved by a human
    (a design decision: each approval is audited, single use, and bound to the command and policy hash).
 6. This is a research prototype and **has not been independently audited**. Do not use it in place of legal or
    contractual pentest authorization: only test targets you have permission to test.

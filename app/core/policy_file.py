@@ -72,11 +72,15 @@ class AllowedTarget(_Strict):
     value: Annotated[str, StringConstraints(max_length=253)]
     include_subdomains: bool = False
     tools: list[ToolName] | None = Field(default=None, min_length=1, max_length=MAX_TOOLS)
+    resolves_to: list[Annotated[str, StringConstraints(max_length=18)]] | None = Field(
+        default=None, min_length=1, max_length=50)
 
 
 class Engagement(_Strict):
     allowed_targets: list[AllowedTarget] = Field(max_length=200)
     scope_name: Short
+    valid_from: Annotated[str, StringConstraints(max_length=32)] | None = None
+    valid_until: Annotated[str, StringConstraints(max_length=32)] | None = None
 
 
 class Defaults(_Strict):

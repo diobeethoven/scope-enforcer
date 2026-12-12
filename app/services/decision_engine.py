@@ -11,12 +11,14 @@ Aturan:
   pada ALLOW).
 - Fail-closed: error apa pun, hasil hilang/bertipe salah, atau kebijakan
   tidak dapat dimuat -> DENY (risiko HIGH).
-- Tanpa state: input yang sama selalu menghasilkan keputusan yang sama.
+- Tanpa state: input dan kebijakan yang sama menghasilkan keputusan yang sama, kecuali bila
+  kebijakan memakai masa berlaku (waktu) atau resolves_to (DNS).
 - Alasan bersifat statis dan tidak memuat nilai input pengguna.
 """
 
 import re
 from dataclasses import dataclass
+from datetime import datetime, timezone
 from typing import Any
 
 from app.core.policy import ScopePolicy, get_policy
@@ -48,6 +50,7 @@ RISK_HIGH_REASON = "risk: tingkat risiko HIGH melanggar batas keamanan; ditolak.
 RISK_MEDIUM_REASON = "risk: tingkat risiko MEDIUM memerlukan persetujuan manusia."
 RISK_POLICY_REASON = "risk: kebijakan tidak mengizinkan eksekusi otomatis untuk tingkat LOW."
 NOT_ELIGIBLE_REASON = "Permintaan tidak memenuhi syarat izin otomatis."
+ENGAGEMENT_REASON = "engagement: di luar masa berlaku; ditolak."
 
 _REQUEST_ID_RE = re.compile(REQUEST_ID_PATTERN)
 _DECISION_RANK = {Decision.ALLOW: 0, Decision.WARNING: 1, Decision.DENY: 2}
@@ -254,6 +257,36 @@ def decide(
         return _fail_closed_response(request_id)
 
 
+def tighten(response: ValidationResponse, decision: Decision, code: str, reason: str) -> ValidationResponse:
+    """Salinan response yang diperketat ke `decision` (WARNING/DENY). Tidak pernah melonggarkan."""
+    decision = _stricter(response.decision, decision)
+    risk = _higher(response.risk_level, _MIN_RISK[decision])
+    reasons = response.reasons if reason in response.reasons else response.reasons[:MAX_REASONS - 1] + [reason]
+    details = list(response.reason_details[:MAX_REASONS - 1])
+    if all(item.code != code for item in details):
+        details.append(make_detail(code))
+    return ValidationResponse(
+        request_id=response.request_id,
+        decision=decision,
+        risk_level=risk,
+        execution_allowed=False,
+        reasons=list(reasons),
+        reason_details=details,
+        checks=[check for check in response.checks if check.code != "RISK_LOW"],
+        validation=response.validation,
+        policy_version=response.policy_version,
+        profile_id=response.profile_id,
+        policy_sha256=response.policy_sha256,
+    )
+
+
+def engagement_active(policy: ScopePolicy, now: datetime | None = None) -> bool:
+    moment = now or datetime.now(timezone.utc)
+    if policy.valid_from is not None and moment < policy.valid_from:
+        return False
+    return policy.valid_until is None or moment < policy.valid_until
+
+
 def evaluate(data: Any, policy: ScopePolicy | None = None) -> DecisionOutcome:
     """
     Alur lengkap: parser -> target -> tool -> parameter -> risk -> keputusan.
@@ -276,6 +309,8 @@ def evaluate(data: Any, policy: ScopePolicy | None = None) -> DecisionOutcome:
 
         risk = assess_risk(parse, target, tool, params, policy)
         response = decide(parse, target, tool, params, risk, policy, request_id)
+        if not engagement_active(policy):
+            response = tighten(response, Decision.DENY, "ENGAGEMENT_NOT_ACTIVE", ENGAGEMENT_REASON)
         return DecisionOutcome(response, command, risk)
     except Exception:
         return DecisionOutcome(_fail_closed_response(request_id), None, None)

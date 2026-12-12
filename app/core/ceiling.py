@@ -242,6 +242,12 @@ def _target_in_space(rule: TargetRule, space: list[TargetRule]) -> bool:
                for s in space)
 
 
+def _pin_within(pin: list[str] | None, allowed: list[str]) -> bool:
+    """True if the profile pins DNS answers at least as tightly as the ceiling."""
+    return pin is not None and all(
+        any(ipaddress.ip_network(p).subnet_of(ipaddress.ip_network(a)) for a in allowed) for p in pin)
+
+
 def check_within(profile: ScopePolicy, ceiling: Ceiling, cpolicy: ScopePolicy) -> list[Violation]:
     """All places where `profile` is looser than the ceiling (empty list = acceptable)."""
     out: list[Violation] = []
@@ -294,4 +300,8 @@ def check_within(profile: ScopePolicy, ceiling: Ceiling, cpolicy: ScopePolicy) -
                  and (target.tools is None or not set(target.tools) <= set(s.tools)) for s in space):
             out.append(Violation("TARGET_TOOLS", "engagement.allowed_targets",
                                  "pembatasan tool target lebih longgar dari ceiling"))
+        elif any(s.resolves_to is not None and s.overlaps(target)
+                 and not _pin_within(target.resolves_to, s.resolves_to) for s in space):
+            out.append(Violation("TARGET_RESOLVE", "engagement.allowed_targets",
+                                 "pembatasan DNS target lebih longgar dari ceiling"))
     return out[:200]

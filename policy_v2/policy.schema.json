@@ -167,6 +167,24 @@
           ],
           "default": null,
           "title": "Tools"
+        },
+        "resolves_to": {
+          "anyOf": [
+            {
+              "items": {
+                "maxLength": 18,
+                "type": "string"
+              },
+              "maxItems": 50,
+              "minItems": 1,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Resolves To"
         }
       },
       "required": [
@@ -346,6 +364,32 @@
           "maxLength": 300,
           "title": "Scope Name",
           "type": "string"
+        },
+        "valid_from": {
+          "anyOf": [
+            {
+              "maxLength": 32,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valid From"
+        },
+        "valid_until": {
+          "anyOf": [
+            {
+              "maxLength": 32,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valid Until"
         }
       },
       "required": [

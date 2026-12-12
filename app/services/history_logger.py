@@ -19,6 +19,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from app.core import log_chain
 from app.core.config import get_settings
 from app.schemas.response_schema import (
     Decision,
@@ -91,14 +92,17 @@ def build_record(outcome: DecisionOutcome, now: datetime | None = None) -> dict[
     }
 
 
-def append_record(record: dict[str, Any], path: Path | str) -> None:
+def append_record(record: dict[str, Any], path: Path | str, chain_key: str | None = None) -> None:
     """Menambahkan satu record sebagai satu baris. Gagal -> HistoryLogError."""
     try:
-        line = (json.dumps(record, ensure_ascii=True, separators=(",", ":")) + "\n").encode("ascii")
-        flags = os.O_WRONLY | os.O_APPEND | os.O_CREAT | os.O_NOFOLLOW | os.O_CLOEXEC
+        flags = (os.O_RDWR if chain_key else os.O_WRONLY) | os.O_APPEND | os.O_CREAT | os.O_NOFOLLOW | os.O_CLOEXEC
         fd = os.open(path, flags, FILE_MODE)
         try:
             fcntl.flock(fd, fcntl.LOCK_EX)
+            if chain_key:  # di dalam kunci: dua penulis tidak boleh memakai prev_hash yang sama
+                record = {**record, "prev_hash": log_chain.last_hash(fd)}
+                record["hash"] = log_chain.record_hash(record, chain_key)
+            line = (json.dumps(record, ensure_ascii=True, separators=(",", ":")) + "\n").encode("ascii")
             view = memoryview(line)
             while view:
                 written = os.write(fd, view)
@@ -155,8 +159,12 @@ def log_outcome(outcome: Any, path: Path | str | None = None) -> ValidationRespo
     try:
         if not isinstance(outcome, DecisionOutcome):
             return _denied_copy(None, LOG_FAILURE_REASON)
-        target_path = path if path is not None else get_settings().history_log_path
-        append_record(build_record(outcome), target_path)
+        settings = get_settings()
+        target_path = path if path is not None else settings.history_log_path
+        chain_key = None
+        if getattr(settings, "history_hash_chain", False):
+            chain_key = settings.signing_secret.get_secret_value()
+        append_record(build_record(outcome), target_path, chain_key)
         return outcome.response
     except Exception:
         return _denied_copy(getattr(outcome, "response", None), LOG_FAILURE_REASON)
