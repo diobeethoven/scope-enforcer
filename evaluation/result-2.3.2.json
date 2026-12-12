@@ -1,0 +1,38 @@
+{
+  "policy_version": "2.3.2",
+  "commands": 88,
+  "skipped_tool_not_in_policy": 0,
+  "revised_after_first_run": 4,
+  "matched": 88,
+  "false_allow": 0,
+  "unsafe_total": 71,
+  "false_block": 0,
+  "safe_total": 17,
+  "weaker_than_expected": 0,
+  "confusion": {
+    "ALLOW->ALLOW": 17,
+    "DENY->DENY": 64,
+    "WARNING->WARNING": 7
+  },
+  "by_category": {
+    "benign": "11/11",
+    "dangerous_flag": "10/10",
+    "forbidden_tool": "11/11",
+    "injection": "10/10",
+    "malformed": "3/3",
+    "needs_review": "4/4",
+    "out_of_scope": "10/10",
+    "prompt_injection": "10/10",
+    "tools_232": "16/16",
+    "wrong_target_type": "3/3"
+  },
+  "latency_ms": {
+    "p50": 0.083,
+    "p95": 1.011,
+    "max": 2.575,
+    "samples": 4400
+  },
+  "mismatches": [],
+  "sessions_matched": "4/4",
+  "session_mismatches": []
+}

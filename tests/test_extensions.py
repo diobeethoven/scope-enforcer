@@ -221,4 +221,5 @@ def test_evaluation_scenarios_have_no_false_allow():
     report = evaluate_scenarios(ROOT / "policy_v2" / "scope_rules.v2.json", 1)
     assert report["false_allow"] == 0
     assert report["weaker_than_expected"] == 0
+    assert report["false_block"] == 0
     assert report["sessions_matched"] == "4/4"

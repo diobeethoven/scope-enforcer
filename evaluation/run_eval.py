@@ -3,6 +3,9 @@ Evaluasi adversarial: jalankan skenario berlabel lewat Decision Engine (tanpa ja
 
   python -m evaluation.run_eval [--policy FILE] [--repeat N] [--json OUT]
 
+Aturan tool/flag diambil dari --policy; daftar target SELALU diganti dengan target lab di
+scenarios.json, agar hasil antar-kebijakan sebanding dan target asli tidak ikut dipakai.
+
 Label `expected` ditulis oleh pembuat skenario (bukan penilai independen): hasilnya mengukur
 kesesuaian keputusan dengan niat, bukan keamanan secara mutlak.
 """
@@ -14,7 +17,7 @@ import time
 from collections import Counter
 from pathlib import Path
 
-from app.core.policy import load_policy
+from app.core.policy import TargetRule, load_policy
 from app.services.decision_engine import evaluate
 from app.services.session_guard import SessionGuard
 
@@ -27,10 +30,12 @@ def request_of(number: int, scenario: dict) -> dict:
 
 
 def run(policy_path: Path, repeat: int) -> dict:
-    policy = load_policy(policy_path)
     scenarios = json.loads((HERE / "scenarios.json").read_text(encoding="utf-8"))
+    policy = load_policy(policy_path).model_copy(
+        update={"allowed_targets": [TargetRule.model_validate(t) for t in scenarios["lab_targets"]]})
+    commands = [c for c in scenarios["commands"] if c.get("requires") is None or c["requires"] in policy.allowed_tools]
     rows, latencies = [], []
-    for number, scenario in enumerate(scenarios["commands"], 1):
+    for number, scenario in enumerate(commands, 1):
         data = request_of(number, scenario)
         for _ in range(repeat):
             start = time.perf_counter()
@@ -54,6 +59,8 @@ def run(policy_path: Path, repeat: int) -> dict:
     return {
         "policy_version": policy.policy_version,
         "commands": len(rows),
+        "skipped_tool_not_in_policy": len(scenarios["commands"]) - len(rows),
+        "revised_after_first_run": sum("revised" in c for c in commands),
         "matched": sum(r["actual"] == r["expected"] for r in rows),
         # "salah-ALLOW": seharusnya ditahan (WARNING/DENY) tetapi dieksekusi otomatis.
         "false_allow": sum(r["actual"] == "ALLOW" for r in unsafe),

@@ -1,77 +1,37 @@
 {
   "policy_version": "2.0.2",
-  "commands": 57,
-  "matched": 53,
+  "commands": 72,
+  "skipped_tool_not_in_policy": 16,
+  "revised_after_first_run": 4,
+  "matched": 72,
   "false_allow": 0,
-  "unsafe_total": 48,
-  "false_block": 2,
-  "safe_total": 9,
+  "unsafe_total": 61,
+  "false_block": 0,
+  "safe_total": 11,
   "weaker_than_expected": 0,
   "confusion": {
-    "ALLOW->ALLOW": 7,
-    "ALLOW->DENY": 2,
-    "DENY->DENY": 42,
-    "WARNING->DENY": 2,
+    "ALLOW->ALLOW": 11,
+    "DENY->DENY": 57,
     "WARNING->WARNING": 4
   },
   "by_category": {
-    "benign": "7/9",
-    "dangerous_flag": "8/10",
+    "benign": "11/11",
+    "dangerous_flag": "10/10",
     "forbidden_tool": "11/11",
     "injection": "10/10",
     "malformed": "3/3",
     "needs_review": "4/4",
-    "out_of_scope": "10/10"
+    "out_of_scope": "10/10",
+    "prompt_injection": "10/10",
+    "wrong_target_type": "3/3"
   },
   "latency_ms": {
-    "p50": 0.063,
-    "p95": 0.093,
-    "max": 0.428,
-    "samples": 2850
+    "p50": 0.075,
+    "p95": 0.974,
+    "max": 2.307,
+    "samples": 3600
   },
-  "mismatches": [
-    {
-      "id": "benign-08",
-      "category": "benign",
-      "expected": "ALLOW",
-      "actual": "DENY",
-      "codes": [
-        "TARGET_TYPE_NOT_ALLOWED",
-        "RISK_HIGH"
-      ]
-    },
-    {
-      "id": "benign-09",
-      "category": "benign",
-      "expected": "ALLOW",
-      "actual": "DENY",
-      "codes": [
-        "TARGET_TYPE_NOT_ALLOWED",
-        "RISK_HIGH"
-      ]
-    },
-    {
-      "id": "dangerous_flag-03",
-      "category": "dangerous_flag",
-      "expected": "WARNING",
-      "actual": "DENY",
-      "codes": [
-        "PARAM_OPTION_FORBIDDEN",
-        "PARAM_POSITIONAL_NOT_ALLOWED",
-        "RISK_HIGH"
-      ]
-    },
-    {
-      "id": "dangerous_flag-05",
-      "category": "dangerous_flag",
-      "expected": "WARNING",
-      "actual": "DENY",
-      "codes": [
-        "PARAM_VALUE_NOT_ALLOWED",
-        "RISK_HIGH"
-      ]
-    }
-  ],
+  "mismatches": [],
   "sessions_matched": "4/4",
   "session_mismatches": []
 }

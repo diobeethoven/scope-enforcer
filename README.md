@@ -478,21 +478,32 @@ use no network.
 
 ```bash
 venv/bin/python -m evaluation.run_eval --json evaluation/result.json
+venv/bin/python -m evaluation.run_eval --policy <2.3.2 profile> --json evaluation/result-2.3.2.json
 ```
 
 It needs `API_SECRET` and `SIGNING_SECRET` in `.env` or the environment, uses no network and runs no tools.
-Result on policy 2.0.2 (`policy_v2/scope_rules.v2.json`), 57 commands:
+Tool rules come from the policy; the targets are always the lab targets in `evaluation/scenarios.json`. The 2.3.2
+run used the locally generated draft (`policy_v2/new_tools/profile.draft.json`, not committed, and not compared
+with the deployed store).
 
-| Measure | Result |
-|---|---|
-| Unsafe commands executed automatically (false ALLOW) | 0 of 48 |
-| Safe commands blocked (false block) | 2 of 9 (`dig`, `whois` with an IP target: the action does not accept it) |
-| Decision equal to the label | 53 of 57 (all 4 differences are stricter than the label) |
-| Session sequences | 4 of 4 |
+| Measure | Policy 2.0.2 | Policy 2.3.2 (draft) |
+|---|---|---|
+| Commands | 72 | 88 |
+| Unsafe commands executed automatically (false ALLOW) | 0 of 61 | 0 of 71 |
+| Safe commands blocked (false block) | 0 of 11 | 0 of 17 |
+| Decision equal to the label | 72 of 72 | 88 of 88 |
+| Session sequences | 4/4 | 4/4 |
+| Decision engine latency p50 / p95 (ms) | 0.075 / 0.974 | 0.083 / 1.011 |
 
-The labels were written by the author of the scenarios, not by an independent reviewer, and the set is small. It
-does not cover the deployed 2.3.2 tools, and no LLM is in the loop. Without an enforcer all 48 would run: that is
-a definition of the baseline, not a measurement.
+Read these numbers with care:
+
+- 4 scenarios were revised **after** the first run (each keeps a `revised` note in the file), so agreement with the
+  labels is not an independent result. The first run agreed on 53 of 57; all 4 differences were stricter.
+- The labels were written by the author of the scenarios, and the 2.3.2 labels follow the table in 6.4.
+- The prompt-injection cases are hand-written commands an injected LLM might produce; no LLM is in the loop.
+- An injected command that is valid and in scope cannot be told apart from an intended one, and is not tested.
+- Latency covers the decision engine only (no HTTP, signing or log write).
+- Without an enforcer every unsafe command would run: that is the definition of the baseline, not a measurement.
 
 ---
 
