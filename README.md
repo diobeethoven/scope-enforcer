@@ -382,9 +382,10 @@ With `HISTORY_HASH_CHAIN=true` every record carries `prev_hash` and an HMAC (`SI
 `venv/bin/python -m app.core.log_chain`. Cutting records off the end is not detectable from the file alone: keep
 the last hash elsewhere. After rotating `SIGNING_SECRET`, start a new log file.
 
-### 6.4 Additional tools (`standard-2` 2.3.2)
+### 6.4 Additional tools (`standard-2` 2.3.x)
 
-Version 2.3.2 lives in the policy store, not in the files above. The request is `[tool, ...parameters, target]`,
+These versions live in the policy store, not in the files above. On 2026-12-13 the active version was **2.3.1**;
+2.3.2 (adds `google.com` and `8.8.8.8`, limited to lookup and diagnostic tools) was uploaded but not activated. The request is `[tool, ...parameters, target]`,
 and anything not listed for a tool is DENY.
 
 | Tool | Action | Target | Parameters | Decision |
@@ -505,6 +506,33 @@ Read these numbers with care:
 - Latency covers the decision engine only (no HTTP, signing or log write).
 - Without an enforcer every unsafe command would run: that is the definition of the baseline, not a measurement.
 
+### Integration run from VM 1 (ShellSeek "Stage 10A", 2026-12-13)
+
+Run with `./vendor/bin/pest --group=vm2` in the ShellSeek repository against the service on VM 2, over HTTP.
+Nothing was executed (the process runner was a failing stub). The figures below are summarised from that report,
+which is not part of this repository.
+
+| Measure | Result |
+|---|---|
+| Rows equal to the expected result | 49 of 49 (health check, 46 decisions, 2 client fail-closed cases) |
+| Decisions | 13 ALLOW, 7 WARNING, 26 DENY |
+| Policy version in the responses | 2.3.1 |
+| Request time for a decision | 3–5 ms |
+| VM 2 unreachable / wrong token | treated as DENY (about 6.3 s / 3 ms) |
+
+Limits of this run:
+
+- It ran on the active policy **2.3.1**. It does not test the 8 tools of section 6.4 (which 2.3.1 has) or the
+  per-target `tools` lists of 2.3.2.
+- It does not exercise the optional features (engagement window, `resolves_to`, session rules, chained history).
+- Scenario 4 ("unregistered tool") uses `amass` with the action `subdomain_enumeration`. It is denied for the wrong
+  action name, not for an unknown tool.
+- Scenario 10a is denied because of the IP target, not because of `-h`; 10b also has an out-of-scope domain, so it
+  does not isolate `@server`.
+- 11 of the 13 ALLOW rows report `refused: signature_unavailable` at the ShellSeek gate; only the two "dry ALLOW"
+  rows were authorized. The cause was not checked here.
+- No LLM was involved.
+
 ---
 
 ## 10. How well does it work? (honest limitations)
@@ -526,7 +554,7 @@ Read these numbers with care:
    still run with ShellSeek's privileges. Combine it with network/OS restrictions on VM 1.
 3. **Policy coverage is intentionally narrow.** The policy files in this repository cover 23 tools (whois,
    dig/nslookup/host, nmap, traceroute, ping, and basic local info commands) with lab targets `10.99.99.1` and
-   `192.0.2.1`. The deployed `standard-2` 2.3.2 adds 8 recon and web tools (see [6.4](#64-additional-tools-standard-2-232)).
+   `192.0.2.1`. The active `standard-2` 2.3.1 adds 8 recon and web tools (see [6.4](#64-additional-tools-standard-2-23x)).
    Any other tool is DENY.
 4. **Policy quality depends on its author.** The sources behind each rule are not all verified as the basis for the
    *decision*; this is still follow-up work.
